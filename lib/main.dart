@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'dart:ui';
 
 void main() {
   runApp(const OrkiApp());
@@ -357,7 +356,7 @@ class MessageTab extends StatelessWidget {
   }
 }
 
-// ---------------- ME TAB (Settings & Theme toggle) ----------------
+// ---------------- ME TAB ----------------
 class MeTab extends StatelessWidget {
   const MeTab({super.key});
   @override
@@ -408,7 +407,7 @@ class MeTab extends StatelessWidget {
               activeColor: Colors.purpleAccent,
               onChanged: (val) {
                 OrkiApp.of(context).changeTheme(val ? ThemeMode.dark : ThemeMode.light);
-                Navigator.pop(context); // Close modal to refresh
+                Navigator.pop(context);
               },
             ),
           ],
@@ -418,7 +417,7 @@ class MeTab extends StatelessWidget {
   }
 }
 
-// ---------------- VOICE ROOM (The Masterpiece) ----------------
+// ---------------- VOICE ROOM ----------------
 class VoiceRoomScreen extends StatefulWidget {
   const VoiceRoomScreen({super.key});
   @override
@@ -446,7 +445,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                 _buildTopBar(isDark),
                 const SizedBox(height: 20),
                 
-                // Seats
                 Column(
                   children: [
                     Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [_buildSeat(0, isDark), _buildSeat(1, isDark), _buildSeat(2, isDark)]),
@@ -457,7 +455,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                 
                 const SizedBox(height: 20),
                 
-                // Chat Tabs
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(children: [
@@ -467,7 +464,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   ]),
                 ),
                 
-                // System Chat Box
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -482,7 +478,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   ),
                 ),
 
-                // Bottom Action Bar
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                   decoration: BoxDecoration(color: isDark ? const Color(0xFF0F091A) : Colors.white, borderRadius: const BorderRadius.vertical(top: Radius.circular(20)), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10)]),
@@ -520,7 +515,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     );
   }
 
-  // --- TOP BAR ---
   Widget _buildTopBar(bool isDark) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -529,15 +523,11 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
         children: [
           GestureDetector(onTap: () => _showRoomProfile(isDark), child: const CircleAvatar(radius: 20, backgroundImage: AssetImage('assets/bg.jpg'))),
           const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('~ZODIAC~', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
-              const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 12)),
-            ],
-          ),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('~ZODIAC~', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
+            const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 12)),
+          ]),
           const Spacer(),
-          // User List Button
           GestureDetector(
             onTap: () => _showUserList(isDark),
             child: Container(
@@ -547,11 +537,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          // Expand Menu
-          GestureDetector(
-            onTap: () => _showRoomMenu(isDark),
-            child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24)),
-          ),
+          GestureDetector(onTap: () => _showRoomMenu(isDark), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24))),
           const SizedBox(width: 10),
           GestureDetector(onTap: () => Navigator.pop(context), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.close, color: Colors.white, size: 20))),
         ],
@@ -559,24 +545,20 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     );
   }
 
-  // --- SEATS ---
   Widget _buildSeat(int index, bool isDark) {
     bool isMe = mySeat == index;
     return GestureDetector(
       onTap: () => isMe ? _showProfilePopup(isDark) : _showSeatMenu(index, isDark),
       child: Column(
         children: [
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(width: 65, height: 65, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.amber, width: 3), boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.3), blurRadius: 10, spreadRadius: 2)])),
-              Container(
-                width: 55, height: 55,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: isMe ? Colors.purpleAccent : Colors.black, image: isMe ? null : const DecorationImage(image: AssetImage('assets/bg.jpg'), fit: BoxFit.cover)),
-                child: isMe ? Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.white, size: 30) : null,
-              ),
-            ],
-          ),
+          Stack(alignment: Alignment.center, children: [
+            Container(width: 65, height: 65, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.amber, width: 3), boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.3), blurRadius: 10, spreadRadius: 2)])),
+            Container(
+              width: 55, height: 55,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: isMe ? Colors.purpleAccent : Colors.black, image: isMe ? null : const DecorationImage(image: AssetImage('assets/bg.jpg'), fit: BoxFit.cover)),
+              child: isMe ? Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.white, size: 30) : null,
+            ),
+          ]),
           const SizedBox(height: 5),
           Text(isMe ? 'You' : 'Seat ${index + 1}', style: TextStyle(color: isMe ? Colors.amber : Colors.grey, fontSize: 12)),
         ],
@@ -595,7 +577,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     );
   }
 
-  // --- MODALS (Bottom Sheets) ---
+  // --- MODALS ---
   
   void _showRoomMenu(bool isDark) {
     showModalBottomSheet(context: context, backgroundColor: Colors.black.withOpacity(0.9), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
@@ -632,56 +614,84 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   void _showProfilePopup(bool isDark) {
     showModalBottomSheet(context: context, backgroundColor: Colors.black.withOpacity(0.85), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return Container(
-        padding: const EdgeInsets.all(20),
-        height: 350,
-        child: Column(
-          children: [
-            const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/bg.jpg')),
-            const SizedBox(height: 10),
-            const Text('ORKO', style: TextStyle(color: Colors.amber, fontSize: 22, fontWeight: FontWeight.bold)),
-            const Text('ID: 256711 | Bangladesh', style: TextStyle(color: Colors.grey)),
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              onPressed: () => Navigator.pop(context), 
-              icon: const Icon(Icons.card_giftcard, color: Colors.white), 
-              label: const Text('Send Gifts', style: TextStyle(color: Colors.white)), 
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)))
-            ),
-            const Spacer(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                IconButton(icon: const Icon(Icons.mic_off, color: Colors.white, size: 30), onPressed: () => Navigator.pop(context)),
-                IconButton(icon: const Icon(Icons.exit_to_app, color: Colors.redAccent, size: 30), onPressed: () { setState(() => mySeat = -1); Navigator.pop(context); }),
-              ],
-            )
-          ],
-        ),
-      );
-    });
-  }
-
-  void _showPartyTools(bool isDark) {
-    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
-      return Container(
-        padding: const EdgeInsets.all(20),
-        height: 400,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Party Tools', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+        padding: const EdgeInsets.all(20), height: 350,
+        child: Column(children: [
+          const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/bg.jpg')),
+          const SizedBox(height: 10),
+          const Text('ORKO', style: TextStyle(color: Colors.amber, fontSize: 22, fontWeight: FontWeight.bold)),
+          const Text('ID: 256711 | Bangladesh', style: TextStyle(color: Colors.grey)),
           const SizedBox(height: 20),
-          Expanded(child: GridView.count(crossAxisCount: 4, mainAxisSpacing: 15, crossAxisSpacing: 15, children: [
-            _toolIcon(Icons.campaign, 'Broadcast'), _toolIcon(Icons.flag, 'Gathering'), _toolIcon(Icons.donut_large, 'Wheel'), _toolIcon(Icons.back_hand, 'Mora'),
-            _toolIcon(Icons.card_giftcard, 'Treasure'), _toolIcon(Icons.music_note, 'Music'), _toolIcon(Icons.sports_kabaddi, 'Room PK'), _toolIcon(Icons.flash_on, 'PK'),
-            _toolIcon(Icons.calculate, 'Calculator'), _toolIcon(Icons.play_circle, 'Video'), _toolIcon(Icons.cleaning_services, 'Clean'), _toolIcon(Icons.sports_esports, 'Games', color: Colors.amber),
-          ])),
+          ElevatedButton.icon(
+            onPressed: () => Navigator.pop(context), 
+            icon: const Icon(Icons.card_giftcard, color: Colors.white), 
+            label: const Text('Send Gifts', style: TextStyle(color: Colors.white)), 
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)))
+          ),
+          const Spacer(),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            IconButton(icon: const Icon(Icons.mic_off, color: Colors.white, size: 30), onPressed: () => Navigator.pop(context)),
+            IconButton(icon: const Icon(Icons.exit_to_app, color: Colors.redAccent, size: 30), onPressed: () { setState(() => mySeat = -1); Navigator.pop(context); }),
+          ]),
         ]),
       );
     });
   }
-  Widget _toolIcon(IconData icon, String label, {Color? color}) {
+
+  // --- PARTY TOOLS (UPDATED UI) ---
+  void _showPartyTools(bool isDark) {
+    showModalBottomSheet(
+      context: context, 
+      backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, 
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), 
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.all(20),
+          height: 420, // Fixed height to prevent overflow
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Party Tools', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 20),
+            Expanded(
+              child: GridView.count(
+                crossAxisCount: 4, 
+                mainAxisSpacing: 15, 
+                crossAxisSpacing: 15,
+                childAspectRatio: 0.75, // Adjusted to fit text
+                children: [
+                  _toolIcon('📢', 'Broadcast', [Colors.blue, Colors.lightBlueAccent]),
+                  _toolIcon('🚩', 'Gathering', [Colors.green, Colors.lightGreenAccent]),
+                  _toolIcon('🎡', 'Wheel', [Colors.orange, Colors.amber]),
+                  _toolIcon('✊', 'Mora', [Colors.redAccent, Colors.red]),
+                  _toolIcon('🎁', 'Treasure', [Colors.pinkAccent, Colors.pink]),
+                  _toolIcon('🎵', 'Music', [Colors.yellowAccent, Colors.amber]),
+                  _toolIcon('PK', 'Room PK', [Colors.blue, Colors.redAccent]),
+                  _toolIcon('VS', 'PK', [Colors.blue, Colors.redAccent]),
+                  _toolIcon('💎', 'Calculator', [Colors.amber, Colors.orange]),
+                  _toolIcon('📺', 'Video', [Colors.blue, Colors.purpleAccent]),
+                  _toolIcon('🧹', 'Clean', [Colors.blue, Colors.lightBlue]),
+                  _toolIcon('🎮', 'Games', [Colors.purple, Colors.deepPurpleAccent]),
+                ],
+              ),
+            ),
+          ]),
+        );
+      }
+    );
+  }
+
+  Widget _toolIcon(String iconText, String label, List<Color> colors) {
     return Column(children: [
-      Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: color ?? Colors.blueAccent, borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: Colors.white, size: 30)),
-      const SizedBox(height: 5), Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12), textAlign: TextAlign.center, overflow: TextOverflow.ellipsis)
+      Container(
+        width: 55,
+        height: 55,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: colors, begin: Alignment.topLeft, end: Alignment.bottomRight),
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [BoxShadow(color: colors.first.withOpacity(0.5), blurRadius: 8, offset: const Offset(0, 4))],
+        ),
+        child: Center(child: Text(iconText, style: const TextStyle(fontSize: 24))),
+      ),
+      const SizedBox(height: 8), 
+      Text(label, style: const TextStyle(color: Colors.grey, fontSize: 11), textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, maxLines: 1)
     ]);
   }
 
@@ -701,8 +711,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   void _showEmojiPanel(bool isDark) {
     showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return Container(
-        padding: const EdgeInsets.all(15),
-        height: 250,
+        padding: const EdgeInsets.all(15), height: 250,
         child: GridView.count(crossAxisCount: 6, mainAxisSpacing: 10, crossAxisSpacing: 10, children: ['😂','😍','😘','😋','😎','🤩','🥳','😴','🤤','😇','🤔','😅'].map((e) => Center(child: Text(e, style: const TextStyle(fontSize: 30)))).toList()),
       );
     });
@@ -711,8 +720,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   void _showGiftPanel(bool isDark) {
     showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return Container(
-        padding: const EdgeInsets.all(15),
-        height: 300,
+        padding: const EdgeInsets.all(15), height: 300,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Send Gift', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 15),
@@ -731,8 +739,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   void _showUserList(bool isDark) {
     showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: isDark ? const Color(0xFF0F091A) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return DraggableScrollableSheet(
-        initialChildSize: 0.9, maxChildSize: 0.9, minChildSize: 0.5,
-        expand: false,
+        initialChildSize: 0.9, maxChildSize: 0.9, minChildSize: 0.5, expand: false,
         builder: (context, scrollController) => Column(children: [
           Padding(padding: const EdgeInsets.all(15), child: Row(children: [
             IconButton(icon: Icon(Icons.arrow_back, color: isDark ? Colors.white : Colors.black), onPressed: () => Navigator.pop(context)),
@@ -761,12 +768,12 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
       return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Room Profile', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
-        Text('Level 22', style: const TextStyle(color: Colors.green, fontSize: 16, fontWeight: FontWeight.bold)),
+        const Text('Level 22', style: TextStyle(color: Colors.green, fontSize: 16, fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
         const Text('Medals:', style: TextStyle(color: Colors.grey)),
         const SizedBox(height: 10),
         Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-          Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)), // Dummy medal
+          Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
           Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
           Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
         ]),
