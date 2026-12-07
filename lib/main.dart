@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
 
 void main() {
   runApp(const OrkiApp());
@@ -21,8 +22,32 @@ class OrkiApp extends StatelessWidget {
   }
 }
 
-class LoginScreen extends StatelessWidget {
+// We use StatefulWidget to run the animation
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    // This creates the looping animation
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3), // 3 seconds for one pulse
+    )..repeat(reverse: true); // Repeats back and forth
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,16 +91,58 @@ class LoginScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Spacer(),
-                    // Logo Placeholder (Here you can put your 3D logo image later)
-                    const Text(
-                      'Orki',
-                      style: TextStyle(fontSize: 65, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 2),
+                    
+                    // ANIMATED CIRCLE LOGO
+                    AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, child) {
+                        return Transform.scale(
+                          scale: 1.0 + (_controller.value * 0.1), // Scales from 1.0 to 1.1
+                          child: Container(
+                            width: 220,
+                            height: 220,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.amber.withOpacity(0.5 + (_controller.value * 0.5)),
+                                width: 4,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.purple.withOpacity(0.3 + (_controller.value * 0.3)),
+                                  blurRadius: 30 + (_controller.value * 20),
+                                  spreadRadius: 10 + (_controller.value * 10),
+                                ),
+                              ],
+                            ),
+                            child: Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: const [
+                                  Text(
+                                    'Orki',
+                                    style: TextStyle(
+                                        fontSize: 55,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                        letterSpacing: 2),
+                                  ),
+                                  SizedBox(height: 5),
+                                  Text(
+                                    'Voice Party',
+                                    style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.amber),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                    const SizedBox(height: 5),
-                    const Text(
-                      'Voice Party',
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500, color: Colors.amber),
-                    ),
+                    
                     const Spacer(),
                     
                     // Google Button
