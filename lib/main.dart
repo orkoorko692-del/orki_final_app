@@ -637,7 +637,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     });
   }
 
-  // --- PARTY TOOLS (UPDATED UI) ---
   void _showPartyTools(bool isDark) {
     showModalBottomSheet(
       context: context, 
@@ -695,17 +694,100 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     ]);
   }
 
+  // --- UPDATED SOUND & EFFECT (StatefulBuilder for working toggles) ---
   void _showSoundEffects(bool isDark) {
-    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
-      return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Sound & Effect', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        SwitchListTile(title: Text('Noise Reduction', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
-        SwitchListTile(title: Text('Mount Effect', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
-        SwitchListTile(title: Text('Gift Effect', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
-        SwitchListTile(title: Text('Text on', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
-      ]));
-    });
+    // Initial states
+    bool isNoiseReductionOn = true;
+    bool isMountEffectOn = true;
+    bool isGiftEffectOn = true;
+    bool isRocketEffectOn = true;
+    bool isTextOn = true;
+
+    showModalBottomSheet(
+      context: context, 
+      backgroundColor: Colors.transparent, // Transparent for glass effect
+      isScrollControlled: true,
+      builder: (context) {
+        return StatefulBuilder( // StatefulBuilder allows the toggles to update UI
+          builder: (context, setModalState) {
+            return Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.85), // Glassmorphism background
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min, 
+                crossAxisAlignment: CrossAxisAlignment.start, 
+                children: [
+                  const Text('Sound & Effect', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 20),
+                  
+                  // Top Icons (Mic & Noise Reduction)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Column(
+                        children: [
+                          const Icon(Icons.mic, color: Colors.white, size: 30),
+                          const SizedBox(height: 5),
+                          Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12)),
+                        ]
+                      ),
+                      Column(
+                        children: [
+                          Icon(Icons.hearing_disabled, color: isNoiseReductionOn ? Colors.green : Colors.grey, size: 30),
+                          const SizedBox(height: 5),
+                          Text('Noise Reduction', style: TextStyle(color: Colors.grey[400], fontSize: 12)),
+                        ]
+                      ),
+                    ],
+                  ),
+                  
+                  const SizedBox(height: 15),
+                  const Divider(color: Colors.grey, height: 1),
+                  const SizedBox(height: 10),
+
+                  // Working Toggles
+                  _buildEffectToggle('Mount Effect', isMountEffectOn, (val) {
+                    setModalState(() => isMountEffectOn = val);
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Mount Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
+                  }),
+                  _buildEffectToggle('Gift Effect', isGiftEffectOn, (val) {
+                    setModalState(() => isGiftEffectOn = val);
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gift Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
+                  }),
+                  _buildEffectToggle('Rocket effect', isRocketEffectOn, (val) {
+                    setModalState(() => isRocketEffectOn = val);
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rocket Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
+                  }),
+                  _buildEffectToggle('Text on', isTextOn, (val) {
+                    setModalState(() => isTextOn = val);
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Chat Text: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
+                  }, subtitle: 'Allow users to send messages.'),
+                ],
+              ),
+            );
+          },
+        );
+      }
+    );
+  }
+
+  Widget _buildEffectToggle(String title, bool currentValue, Function(bool) onChanged, {String? subtitle}) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16)),
+      subtitle: subtitle != null ? Text(subtitle, style: const TextStyle(color: Colors.grey, fontSize: 12)) : null,
+      trailing: Switch(
+        value: currentValue,
+        onChanged: onChanged,
+        activeColor: Colors.white,
+        activeTrackColor: Colors.green,
+        inactiveThumbColor: Colors.white,
+        inactiveTrackColor: Colors.grey[700],
+      ),
+    );
   }
 
   void _showEmojiPanel(bool isDark) {
