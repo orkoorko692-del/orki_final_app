@@ -1,52 +1,64 @@
 import 'package:flutter/material.dart';
+import 'dart:async';
+import 'dart:ui';
 
 void main() {
   runApp(const OrkiApp());
 }
 
-class OrkiApp extends StatelessWidget {
+class OrkiApp extends StatefulWidget {
   const OrkiApp({super.key});
+  static _OrkiAppState of(BuildContext context) => context.findAncestorStateOfType<_OrkiAppState>()!;
+  @override
+  State<OrkiApp> createState() => _OrkiAppState();
+}
+
+class _OrkiAppState extends State<OrkiApp> {
+  ThemeMode _themeMode = ThemeMode.dark;
+
+  void changeTheme(ThemeMode mode) {
+    setState(() { _themeMode = mode; });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Orki Voice Party',
+      themeMode: _themeMode,
       theme: ThemeData(
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+        primaryColor: const Color(0xFF6A0DAD),
+        appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: Colors.black),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(backgroundColor: Colors.white, selectedItemColor: Colors.purple, unselectedItemColor: Colors.grey),
+      ),
+      darkTheme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF0F091A),
         primaryColor: const Color(0xFF6A0DAD),
+        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF0F091A), foregroundColor: Colors.white),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(backgroundColor: Color(0xFF1E1B4B), selectedItemColor: Colors.amber, unselectedItemColor: Colors.grey),
       ),
       home: const LoginScreen(),
     );
   }
 }
 
-// ---------------- 1. LOGIN SCREEN ----------------
+// ---------------- LOGIN SCREEN ----------------
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
           Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover)),
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.6), Colors.black.withOpacity(0.95)],
-                  stops: const [0.5, 0.7, 1.0],
-                ),
-              ),
-            ),
-          ),
+          Positioned.fill(child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black.withOpacity(0.8), Colors.black])))),
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 30.0),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -63,63 +75,48 @@ class LoginScreen extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildLoginButton(BuildContext context, IconData icon, String text, Color color, Color textColor) {
     return GestureDetector(
       onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const MainScreen())),
       child: Container(
         width: double.infinity, height: 55,
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(30)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Row(
-            children: [
-              Icon(icon, color: textColor, size: 30),
-              Expanded(child: Center(child: Text(text, style: TextStyle(color: textColor, fontSize: 16, fontWeight: FontWeight.w500)))),
-              Icon(Icons.arrow_forward_ios, color: textColor.withOpacity(0.7), size: 16),
-            ],
-          ),
-        ),
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(30), boxShadow: [BoxShadow(color: color.withOpacity(0.3), blurRadius: 10, offset: const Offset(0, 5))]),
+        child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20.0), child: Row(children: [
+          Icon(icon, color: textColor, size: 30),
+          Expanded(child: Center(child: Text(text, style: TextStyle(color: textColor, fontSize: 16, fontWeight: FontWeight.w600)))),
+          Icon(Icons.arrow_forward_ios, color: textColor.withOpacity(0.7), size: 16),
+        ])),
       ),
     );
   }
 }
 
-// ---------------- 2. MAIN SCREEN (BOTTOM NAV) ----------------
+// ---------------- MAIN SCREEN (BOTTOM NAV) ----------------
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
   @override
   State<MainScreen> createState() => _MainScreenState();
 }
-
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
-  
-  String userName = "Orki User";
-  String userId = "71523407";
-  String userAge = "25";
-  String userLocation = "Dhaka, BD";
+  List<String> roomHistory = ["Chai Time Adda", "Gaming Zone"];
+
+  void addHistory(String roomName) {
+    setState(() { if (!roomHistory.contains(roomName)) roomHistory.insert(0, roomName); });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> tabs = [
-      const HomeTab(),
-      const GameTab(), // Game UI Added
-      const MessageTab(), // Message UI Added
-      MeTab( // Profile UI Added
-        name: userName, id: userId, age: userAge, location: userLocation,
-        onUpdateProfile: (newName, newAge, newLocation) {
-          setState(() { userName = newName; userAge = newAge; userLocation = newLocation; });
-        },
-      ),
+    final tabs = [
+      HomeTab(onRoomEnter: addHistory, history: roomHistory),
+      const Center(child: Text('Games Tab Coming Soon')),
+      const MessageTab(),
+      const MeTab(),
     ];
 
     return Scaffold(
       body: tabs[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const Color(0xFF1E1B4B),
-        selectedItemColor: Colors.amber,
-        unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
@@ -134,444 +131,675 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
-// ---------------- 3. HOME TAB (Room Cards UI) ----------------
+// ---------------- HOME TAB ----------------
 class HomeTab extends StatefulWidget {
-  const HomeTab({super.key});
+  final Function(String) onRoomEnter;
+  final List<String> history;
+  const HomeTab({super.key, required this.onRoomEnter, required this.history});
   @override
   State<HomeTab> createState() => _HomeTabState();
 }
-
 class _HomeTabState extends State<HomeTab> {
-  // Dummy Data to show how rooms will look
-  List<Map<String, String>> dummyRooms = [
-    {'name': 'Chai Time Adda', 'id': '102', 'flag': '🇧🇩', 'users': '12'},
-    {'name': 'Gaming Zone', 'id': '205', 'flag': '🇵🇰', 'users': '8'},
+  bool isMineTab = false; 
+  bool isPopularTab = true;
+  final PageController _pageController = PageController(initialPage: 0);
+  int _currentBannerPage = 0;
+  Timer? _timer;
+
+  final List<String> events = ["Welcome to Orki Community!", "Big Win Weekend is Live!", "New Year Special Gifts!"];
+  final List<Map<String, dynamic>> rooms = [
+    {'name': 'new user room', 'id': '6', 'users': '3', 'flag': '🇧🇩'},
+    {'name': 'Explain 🥂', 'id': '1', 'users': '3', 'flag': '🇧🇩'},
+    {'name': 'KVT', 'id': '5', 'users': '3', 'flag': '🇧🇩'},
+    {'name': 'রিচার্জ পয়েন্ট', 'id': '13', 'users': '4', 'flag': '🇧🇩', 'tag': 'Merchant'},
   ];
-  
-  List<Map<String, String>> myRooms = [];
 
-  void _showCreateRoomDialog() {
-    TextEditingController roomNameController = TextEditingController();
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF1E1B4B),
-          title: const Text('Create New Room', style: TextStyle(color: Colors.white)),
-          content: TextField(
-            controller: roomNameController,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(hintText: 'Enter Room Name', hintStyle: TextStyle(color: Colors.grey)),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel', style: TextStyle(color: Colors.grey))),
-            ElevatedButton(
-              onPressed: () {
-                if (roomNameController.text.isNotEmpty) {
-                  setState(() {
-                    myRooms.add({
-                      'name': roomNameController.text,
-                      'id': DateTime.now().millisecondsSinceEpoch.toString().substring(7),
-                      'flag': '🇧🇩', 'users': '1'
-                    });
-                  });
-                  Navigator.pop(context);
-                }
-              },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.purpleAccent),
-              child: const Text('Create'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    List<Map<String, String>> allRooms = [...myRooms, ...dummyRooms];
-
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0F091A),
-        title: const Text('Orki Party', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
-        actions: [IconButton(icon: const Icon(Icons.add_circle, color: Colors.purpleAccent, size: 30), onPressed: _showCreateRoomDialog)],
-      ),
-      body: allRooms.isEmpty
-          ? const Center(child: Text('No rooms available', style: TextStyle(color: Colors.grey)))
-          : GridView.builder(
-              padding: const EdgeInsets.all(16),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2, crossAxisSpacing: 15, mainAxisSpacing: 15, childAspectRatio: 0.8
-              ),
-              itemCount: allRooms.length,
-              itemBuilder: (context, index) {
-                final room = allRooms[index];
-                return GestureDetector(
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => VoiceRoomScreen(roomName: room['name']!, roomId: room['id']!))),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      image: const DecorationImage(image: AssetImage('assets/bg.jpg'), fit: BoxFit.cover),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: Colors.black.withOpacity(0.4),
-                      ),
-                      padding: const EdgeInsets.all(10),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(10)),
-                                child: Text('ID: ${room['id']}', style: const TextStyle(color: Colors.white, fontSize: 10)),
-                              ),
-                              Row(
-                                children: [
-                                  const Icon(Icons.mic, color: Colors.green, size: 14),
-                                  const SizedBox(width: 4),
-                                  Text(room['users']!, style: const TextStyle(color: Colors.white, fontSize: 12)),
-                                ],
-                              )
-                            ],
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('${room['flag']} ${room['name']}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
-                            ],
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-    );
-  }
-}
-
-// ---------------- 4. GAME TAB ----------------
-class GameTab extends StatelessWidget {
-  const GameTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(backgroundColor: const Color(0xFF0F091A), title: const Text('Games', style: TextStyle(color: Colors.amber))),
-      body: GridView.count(
-        crossAxisCount: 2, padding: const EdgeInsets.all(16), crossAxisSpacing: 15, mainAxisSpacing: 15,
-        children: [
-          _buildGameCard('Ludo', Icons.casino, Colors.green),
-          _buildGameCard('Uno', Icons.style, Colors.red),
-          _buildGameCard('Dart', Icons.gps_fixed, Colors.blue),
-          _buildGameCard('Billiard', Icons.sports_bar, Colors.orange),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGameCard(String title, IconData icon, Color color) {
-    return Container(
-      decoration: BoxDecoration(color: const Color(0xFF1E1B4B), borderRadius: BorderRadius.circular(15), border: Border.all(color: color.withOpacity(0.5), width: 2)),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 60, color: color),
-          const SizedBox(height: 10),
-          Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------- 5. MESSAGE TAB ----------------
-class MessageTab extends StatelessWidget {
-  const MessageTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(backgroundColor: const Color(0xFF0F091A), title: const Text('Messages', style: TextStyle(color: Colors.amber))),
-      body: ListView(
-        children: [
-          _buildMessageTile(Icons.notifications, 'System Notifications', 'Welcome to Orki!', Colors.purpleAccent),
-          _buildMessageTile(Icons.message, 'Interactive Messages', 'No notification yet', Colors.pink),
-          _buildMessageTile(Icons.star, 'Activity Notifications', 'No notification yet', Colors.amber),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMessageTile(IconData icon, String title, String subtitle, Color iconColor) {
-    return ListTile(
-      leading: CircleAvatar(backgroundColor: iconColor.withOpacity(0.2), child: Icon(icon, color: iconColor)),
-      title: Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-      subtitle: Text(subtitle, style: const TextStyle(color: Colors.grey)),
-      trailing: const Text('Just now', style: TextStyle(color: Colors.grey, fontSize: 12)),
-    );
-  }
-}
-
-// ---------------- 6. ME TAB & EDIT PROFILE ----------------
-class MeTab extends StatelessWidget {
-  final String name, id, age, location;
-  final Function(String, String, String) onUpdateProfile;
-
-  const MeTab({super.key, required this.name, required this.id, required this.age, required this.location, required this.onUpdateProfile});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(backgroundColor: const Color(0xFF0F091A), title: const Text('Me', style: TextStyle(color: Colors.amber))),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              color: const Color(0xFF1E1B4B),
-              child: Row(
-                children: [
-                  const CircleAvatar(radius: 40, backgroundColor: Colors.purpleAccent, child: Icon(Icons.person, size: 45, color: Colors.white)),
-                  const SizedBox(width: 15),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(name, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
-                        Text('ID: $id', style: const TextStyle(color: Colors.grey, fontSize: 14)),
-                        Text('$age yrs • $location', style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.edit, color: Colors.amber),
-                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => EditProfileScreen(currentName: name, currentAge: age, currentLocation: location, onSave: onUpdateProfile))),
-                  )
-                ],
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.all(16), padding: const EdgeInsets.symmetric(vertical: 15),
-              decoration: BoxDecoration(color: const Color(0xFF1E1B4B), borderRadius: BorderRadius.circular(15)),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _buildStat('0', 'Following'), _buildStat('0', 'Fans'), _buildStat('0', 'Visitors'),
-                ],
-              ),
-            ),
-            _buildMenuTile(Icons.account_balance_wallet, 'Wallet'),
-            _buildMenuTile(Icons.diamond, 'SVIP'),
-            _buildMenuTile(Icons.favorite, 'CP (Couple)'),
-            _buildMenuTile(Icons.card_giftcard, 'Invite Friends'),
-            _buildMenuTile(Icons.emoji_events, 'Medal'),
-            _buildMenuTile(Icons.shopping_bag, 'Backpack'),
-            _buildMenuTile(Icons.settings, 'Settings'),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStat(String count, String label) {
-    return Column(children: [Text(count, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)), Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12))]);
-  }
-
-  Widget _buildMenuTile(IconData icon, String title) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-      decoration: BoxDecoration(color: const Color(0xFF1E1B4B), borderRadius: BorderRadius.circular(10)),
-      child: ListTile(
-        leading: Icon(icon, color: Colors.purpleAccent),
-        title: Text(title, style: const TextStyle(color: Colors.white)),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
-        onTap: () {},
-      ),
-    );
-  }
-}
-
-class EditProfileScreen extends StatefulWidget {
-  final String currentName, currentAge, currentLocation;
-  final Function(String, String, String) onSave;
-  const EditProfileScreen({super.key, required this.currentName, required this.currentAge, required this.currentLocation, required this.onSave});
-
-  @override
-  State<EditProfileScreen> createState() => _EditProfileScreenState();
-}
-
-class _EditProfileScreenState extends State<EditProfileScreen> {
-  late TextEditingController _name, _age, _location;
   @override
   void initState() {
     super.initState();
-    _name = TextEditingController(text: widget.currentName);
-    _age = TextEditingController(text: widget.currentAge);
-    _location = TextEditingController(text: widget.currentLocation);
+    _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
+      if (_currentBannerPage < events.length - 1) { _currentBannerPage++; } else { _currentBannerPage = 0; }
+      if (_pageController.hasClients) _pageController.animateToPage(_currentBannerPage, duration: const Duration(milliseconds: 350), curve: Curves.easeIn);
+    });
+  }
+
+  @override
+  void dispose() { _timer?.cancel(); _pageController.dispose(); super.dispose(); }
+
+  void _showSearchDialog() {
+    showDialog(context: context, builder: (context) => AlertDialog(
+      title: const Text('Search User by ID'),
+      content: const TextField(decoration: InputDecoration(hintText: 'Enter User ID')),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')), ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text('Search'))],
+    ));
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar: AppBar(backgroundColor: const Color(0xFF1E1B4B), title: const Text('Edit Profile')),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      body: SafeArea(
         child: Column(
           children: [
-            const CircleAvatar(radius: 50, backgroundColor: Colors.purpleAccent, child: Icon(Icons.person, size: 60, color: Colors.white)),
-            const SizedBox(height: 30),
-            TextField(controller: _name, style: const TextStyle(color: Colors.white), decoration: const InputDecoration(labelText: 'Name', labelStyle: TextStyle(color: Colors.grey))),
-            TextField(controller: _age, keyboardType: TextInputType.number, style: const TextStyle(color: Colors.white), decoration: const InputDecoration(labelText: 'Age', labelStyle: TextStyle(color: Colors.grey))),
-            TextField(controller: _location, style: const TextStyle(color: Colors.white), decoration: const InputDecoration(labelText: 'Location', labelStyle: TextStyle(color: Colors.grey))),
-            const SizedBox(height: 30),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.purpleAccent, minimumSize: const Size(double.infinity, 50)),
-              onPressed: () { widget.onSave(_name.text, _age.text, _location.text); Navigator.pop(context); },
-              child: const Text('Save Changes'),
-            )
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+              child: Row(
+                children: [
+                  GestureDetector(onTap: () => setState(() => isMineTab = true), child: Text('Mine', style: TextStyle(color: isMineTab ? (isDark ? Colors.white : Colors.black) : Colors.grey, fontSize: 22, fontWeight: FontWeight.w500))),
+                  const SizedBox(width: 20),
+                  GestureDetector(
+                    onTap: () => setState(() => isMineTab = false),
+                    child: Column(children: [
+                      Text('Hot', style: TextStyle(color: !isMineTab ? (isDark ? Colors.white : Colors.black) : Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+                      if (!isMineTab) Container(height: 3, width: 30, decoration: BoxDecoration(color: Colors.amber, borderRadius: BorderRadius.circular(10))),
+                    ]),
+                  ),
+                  const Spacer(),
+                  IconButton(icon: Icon(Icons.search, color: isDark ? Colors.white : Colors.black, size: 28), onPressed: _showSearchDialog),
+                  Icon(Icons.menu, color: isDark ? Colors.white : Colors.black, size: 28),
+                ],
+              ),
+            ),
+            Expanded(child: isMineTab ? _buildMineView(isDark) : _buildHotView(isDark)),
           ],
         ),
       ),
     );
   }
-}
 
-// ---------------- 7. VOICE ROOM (With Functions) ----------------
-class VoiceRoomScreen extends StatefulWidget {
-  final String roomName, roomId;
-  const VoiceRoomScreen({super.key, required this.roomName, required this.roomId});
-
-  @override
-  State<VoiceRoomScreen> createState() => _VoiceRoomScreenState();
-}
-
-class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
-  bool isMicOn = false;
-  int mySeat = -1; 
-  bool showChat = false;
-
-  void _showGiftPanel() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF1E1B4B),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (context) {
-        return Container(
-          height: 300, padding: const EdgeInsets.all(15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Send Gift', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 15),
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, crossAxisSpacing: 10, mainAxisSpacing: 10),
-                  itemCount: 8,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      decoration: BoxDecoration(color: const Color(0xFF2A1352), borderRadius: BorderRadius.circular(10)),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.card_giftcard, color: Colors.amber, size: 40),
-                          const SizedBox(height: 5),
-                          Text('${(index + 1) * 100} Coins', style: const TextStyle(color: Colors.white, fontSize: 10)),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              )
-            ],
-          ),
-        );
-      }
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF0F091A),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF1E1B4B),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.roomName, style: const TextStyle(color: Colors.white, fontSize: 16)),
-            Text('ID: ${widget.roomId}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
-          ],
-        ),
-        actions: [IconButton(icon: const Icon(Icons.exit_to_app, color: Colors.redAccent), onPressed: () => Navigator.pop(context))],
-      ),
-      body: Column(
+  Widget _buildHotView(bool isDark) {
+    return SingleChildScrollView(
+      child: Column(
         children: [
-          Expanded(
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), height: 120,
+            child: PageView.builder(
+              controller: _pageController, itemCount: events.length, onPageChanged: (index) => setState(() => _currentBannerPage = index),
+              itemBuilder: (context, index) => Container(
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), gradient: const LinearGradient(colors: [Color(0xFF00BCD4), Color(0xFF3F51B5)]), boxShadow: [BoxShadow(color: const Color(0xFF00BCD4).withOpacity(0.3), blurRadius: 15, offset: const Offset(0, 5))]),
+                child: Center(child: Text(events[index], style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold))),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildSpecialCard('CONTRIBUTION', const [Color(0xFFFFD700), Color(0xFFFFA500)], isDark),
+                _buildSpecialCard('CP', const [Color(0xFFFF69B4), Color(0xFFDA70D6)], isDark),
+                _buildSpecialCard('ROOM', const [Color(0xFF00BFFF), Color(0xFF1E90FF)], isDark),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+            child: Row(
+              children: [
+                GestureDetector(onTap: () => setState(() => isPopularTab = true), child: Text('Popular', style: TextStyle(color: isPopularTab ? (isDark ? Colors.white : Colors.black) : Colors.grey, fontSize: 20, fontWeight: FontWeight.bold))),
+                const SizedBox(width: 20),
+                GestureDetector(onTap: () => setState(() => isPopularTab = false), child: Text('Pick Me', style: TextStyle(color: !isPopularTab ? (isDark ? Colors.white : Colors.black) : Colors.grey, fontSize: 18))),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: GridView.builder(
-              padding: const EdgeInsets.all(20),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, crossAxisSpacing: 15, mainAxisSpacing: 20, childAspectRatio: 0.7),
-              itemCount: 8,
+              shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 15, mainAxisSpacing: 15, childAspectRatio: 0.85),
+              itemCount: rooms.length,
               itemBuilder: (context, index) {
-                bool isMe = mySeat == index;
+                final room = rooms[index];
                 return GestureDetector(
-                  onTap: () => setState(() { mySeat = (mySeat == index) ? -1 : index; }),
+                  onTap: () { widget.onRoomEnter(room['name']); Navigator.push(context, MaterialPageRoute(builder: (context) => const VoiceRoomScreen())); },
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 65, height: 65,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: isMe ? const Color(0xFF6A0DAD) : const Color(0xFF2A1352),
-                          border: Border.all(color: isMe ? Colors.amber : Colors.purpleAccent, width: 2),
-                          boxShadow: isMe ? [const BoxShadow(color: Colors.amber, blurRadius: 10)] : [],
+                      Expanded(
+                        child: Stack(
+                          children: [
+                            Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Image.asset('assets/bg.jpg', fit: BoxFit.cover))),
+                            Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black.withOpacity(0.7)]))))),
+                            Positioned(top: 8, left: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.amber, width: 1.5)), child: Text(room['id'], style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)))),
+                            Positioned(top: 8, right: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(15)), child: Row(children: [const Icon(Icons.mic, color: Colors.green, size: 14), const SizedBox(width: 4), Text(room['users'], style: const TextStyle(color: Colors.white, fontSize: 12))]))),
+                          ],
                         ),
-                        child: Center(child: isMe ? Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.white, size: 30) : const Icon(Icons.person, color: Colors.grey, size: 30)),
                       ),
                       const SizedBox(height: 8),
-                      Text(isMe ? 'You' : 'Seat ${index + 1}', style: TextStyle(color: isMe ? Colors.amber : Colors.white70, fontSize: 12)),
+                      Row(children: [Text(room['flag'], style: const TextStyle(fontSize: 14)), const SizedBox(width: 5), Expanded(child: Text(room['name'], style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 14, fontWeight: FontWeight.w500), overflow: TextOverflow.ellipsis))])
                     ],
                   ),
                 );
               },
             ),
           ),
-          if (showChat)
-            Container(
-              height: 150, color: const Color(0xFF1E1B4B).withOpacity(0.8), padding: const EdgeInsets.all(10),
-              child: const Center(child: Text('Chat messages will appear here...', style: TextStyle(color: Colors.grey))),
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMineView(bool isDark) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GestureDetector(
+            onTap: () => _showCreateRoomDialog(),
+            child: Container(
+              width: double.infinity, height: 60,
+              decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF6A0DAD), Color(0xFF9B30FF)]), borderRadius: BorderRadius.circular(15), boxShadow: [BoxShadow(color: const Color(0xFF6A0DAD).withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 5))]),
+              child: const Center(child: Text('+ Create New Room', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold))),
             ),
+          ),
+          const SizedBox(height: 30),
+          const Text('Recently Visited Rooms', style: TextStyle(color: Colors.amber, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 15),
+          widget.history.isEmpty 
+            ? const Center(child: Text('No history yet. Join a room!'))
+            : ListView.builder(
+                shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), itemCount: widget.history.length,
+                itemBuilder: (context, index) => Card(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: ListTile(leading: const Icon(Icons.history, color: Colors.purpleAccent), title: Text(widget.history[index]), trailing: const Icon(Icons.arrow_forward_ios, size: 14)),
+                ),
+              )
+        ],
+      ),
+    );
+  }
+
+  void _showCreateRoomDialog() {
+    showDialog(context: context, builder: (context) => AlertDialog(
+      title: const Text('Create New Room'),
+      content: const TextField(decoration: InputDecoration(hintText: 'Enter Room Name')),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')), ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text('Create'))],
+    ));
+  }
+
+  Widget _buildSpecialCard(String title, List<Color> colors, bool isDark) {
+    return Container(
+      width: 105, height: 75,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), gradient: LinearGradient(colors: colors), boxShadow: [BoxShadow(color: colors.first.withOpacity(0.4), blurRadius: 10)]),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Text(title, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 5),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildAvatar('assets/bg.jpg'), Transform.translate(offset: const Offset(-10, 0), child: _buildAvatar('assets/bg.jpg')), Transform.translate(offset: const Offset(-20, 0), child: _buildAvatar('assets/bg.jpg'))
+        ])
+      ]),
+    );
+  }
+  Widget _buildAvatar(String image) => Container(width: 25, height: 25, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5), image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover)));
+}
+
+// ---------------- MESSAGE TAB ----------------
+class MessageTab extends StatelessWidget {
+  const MessageTab({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Messages', style: TextStyle(fontWeight: FontWeight.bold))),
+      body: ListView(
+        children: [
+          const Padding(padding: EdgeInsets.all(16), child: Text('Friend Requests', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold))),
+          _buildMessageTile(Icons.person_add, 'New Friend Request', 'User #5566 wants to be your friend', Colors.greenAccent),
+          const Padding(padding: EdgeInsets.all(16), child: Text('System & Admin', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold))),
+          _buildMessageTile(Icons.admin_panel_settings, 'Orki App Authority', 'Welcome to Orki! Update to v1.0.1', Colors.redAccent),
+          _buildMessageTile(Icons.campaign, 'Admin Broadcast', 'Room rules updated.', Colors.orangeAccent),
+        ],
+      ),
+    );
+  }
+  Widget _buildMessageTile(IconData icon, String title, String subtitle, Color iconColor) {
+    return ListTile(leading: CircleAvatar(backgroundColor: iconColor.withOpacity(0.2), child: Icon(icon, color: iconColor)), title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(subtitle), trailing: const Text('Just now', style: TextStyle(fontSize: 12)));
+  }
+}
+
+// ---------------- ME TAB (Settings & Theme toggle) ----------------
+class MeTab extends StatelessWidget {
+  const MeTab({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Me', style: TextStyle(color: Colors.amber))),
+      body: Column(
+        children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-            decoration: const BoxDecoration(color: Color(0xFF1E1B4B)),
+            padding: const EdgeInsets.all(20), color: isDark ? const Color(0xFF1E1B4B) : Colors.white,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                IconButton(icon: Icon(showChat ? Icons.chat : Icons.chat_outlined, color: Colors.white), onPressed: () => setState(() => showChat = !showChat)),
-                GestureDetector(
-                  onTap: () {
-                    if (mySeat != -1) { setState(() => isMicOn = !isMicOn); } 
-                    else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Take a seat first!'))); }
-                  },
-                  child: CircleAvatar(
-                    radius: 30, backgroundColor: isMicOn ? Colors.green : Colors.redAccent,
-                    child: Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.white, size: 30),
+                const CircleAvatar(radius: 35, backgroundColor: Colors.purpleAccent, child: Icon(Icons.person, size: 40, color: Colors.white)),
+                const SizedBox(width: 15),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text("Orki Owner", style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+                  const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 14)),
+                ])),
+                const Icon(Icons.edit, color: Colors.amber),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          ListTile(
+            leading: const Icon(Icons.settings, color: Colors.purpleAccent),
+            title: Text('Settings', style: TextStyle(color: isDark ? Colors.white : Colors.black)),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () => _showUserSettings(context, isDark),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showUserSettings(BuildContext context, bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('User Settings', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 20),
+            SwitchListTile(
+              title: Text('Dark Mode', style: TextStyle(color: isDark ? Colors.white : Colors.black)),
+              value: isDark,
+              activeColor: Colors.purpleAccent,
+              onChanged: (val) {
+                OrkiApp.of(context).changeTheme(val ? ThemeMode.dark : ThemeMode.light);
+                Navigator.pop(context); // Close modal to refresh
+              },
+            ),
+          ],
+        ),
+      );
+    });
+  }
+}
+
+// ---------------- VOICE ROOM (The Masterpiece) ----------------
+class VoiceRoomScreen extends StatefulWidget {
+  const VoiceRoomScreen({super.key});
+  @override
+  State<VoiceRoomScreen> createState() => _VoiceRoomScreenState();
+}
+
+class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
+  bool isMicOn = false;
+  int mySeat = 1; 
+  bool showChat = false;
+  bool isRoomMuted = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Scaffold(
+      backgroundColor: isDark ? const Color(0xFF0F091A) : Colors.grey[200],
+      body: Stack(
+        children: [
+          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover, opacity: const AlwaysStoppedAnimation(0.1))),
+          
+          SafeArea(
+            child: Column(
+              children: [
+                _buildTopBar(isDark),
+                const SizedBox(height: 20),
+                
+                // Seats
+                Column(
+                  children: [
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [_buildSeat(0, isDark), _buildSeat(1, isDark), _buildSeat(2, isDark)]),
+                    const SizedBox(height: 20),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [_buildSeat(3, isDark), _buildSeat(4, isDark)]),
+                  ],
+                ),
+                
+                const SizedBox(height: 20),
+                
+                // Chat Tabs
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(children: [
+                    Text('All', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 16, fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 20),
+                    const Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 16)),
+                  ]),
+                ),
+                
+                // System Chat Box
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(color: isDark ? Colors.black54 : Colors.white70, borderRadius: BorderRadius.circular(10)),
+                        child: Text('Welcome to Orki. Please respect each other and chat in a decent manner.', style: TextStyle(color: isDark ? Colors.grey : Colors.black87, fontSize: 12)),
+                      ),
+                    ),
                   ),
                 ),
-                IconButton(icon: const Icon(Icons.card_giftcard, color: Colors.amber, size: 30), onPressed: _showGiftPanel),
+
+                // Bottom Action Bar
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                  decoration: BoxDecoration(color: isDark ? const Color(0xFF0F091A) : Colors.white, borderRadius: const BorderRadius.vertical(top: Radius.circular(20)), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10)]),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          _buildActionBtn(Icons.grid_view, () => _showPartyTools(isDark)),
+                          const SizedBox(width: 10),
+                          _buildActionBtn(isRoomMuted ? Icons.volume_off : Icons.volume_up, () => setState(() => isRoomMuted = !isRoomMuted), color: isRoomMuted ? Colors.red : null),
+                          const SizedBox(width: 10),
+                          _buildActionBtn(Icons.auto_fix_high, () => _showSoundEffects(isDark)),
+                          const SizedBox(width: 10),
+                          _buildActionBtn(Icons.chat_bubble, () => setState(() => showChat = !showChat)),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          _buildActionBtn(Icons.emoji_emotions, () => _showEmojiPanel(isDark)),
+                          const SizedBox(width: 10),
+                          _buildActionBtn(Icons.card_giftcard, () => _showGiftPanel(isDark), iconColor: Colors.amber),
+                          const SizedBox(width: 10),
+                          _buildActionBtn(Icons.sports_esports, () => _showGames(isDark), iconColor: Colors.green),
+                        ],
+                      )
+                    ],
+                  ),
+                )
               ],
             ),
           )
         ],
       ),
     );
+  }
+
+  // --- TOP BAR ---
+  Widget _buildTopBar(bool isDark) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.black.withOpacity(0.8), Colors.transparent], begin: Alignment.topCenter, end: Alignment.bottomCenter)),
+      child: Row(
+        children: [
+          GestureDetector(onTap: () => _showRoomProfile(isDark), child: const CircleAvatar(radius: 20, backgroundImage: AssetImage('assets/bg.jpg'))),
+          const SizedBox(width: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('~ZODIAC~', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
+              const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 12)),
+            ],
+          ),
+          const Spacer(),
+          // User List Button
+          GestureDetector(
+            onTap: () => _showUserList(isDark),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(color: Colors.black45, borderRadius: BorderRadius.circular(15)),
+              child: const Row(children: [Icon(Icons.people, color: Colors.greenAccent, size: 14), SizedBox(width: 4), Text('241', style: TextStyle(color: Colors.white, fontSize: 12))]),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Expand Menu
+          GestureDetector(
+            onTap: () => _showRoomMenu(isDark),
+            child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24)),
+          ),
+          const SizedBox(width: 10),
+          GestureDetector(onTap: () => Navigator.pop(context), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.close, color: Colors.white, size: 20))),
+        ],
+      ),
+    );
+  }
+
+  // --- SEATS ---
+  Widget _buildSeat(int index, bool isDark) {
+    bool isMe = mySeat == index;
+    return GestureDetector(
+      onTap: () => isMe ? _showProfilePopup(isDark) : _showSeatMenu(index, isDark),
+      child: Column(
+        children: [
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(width: 65, height: 65, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.amber, width: 3), boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.3), blurRadius: 10, spreadRadius: 2)])),
+              Container(
+                width: 55, height: 55,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: isMe ? Colors.purpleAccent : Colors.black, image: isMe ? null : const DecorationImage(image: AssetImage('assets/bg.jpg'), fit: BoxFit.cover)),
+                child: isMe ? Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.white, size: 30) : null,
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
+          Text(isMe ? 'You' : 'Seat ${index + 1}', style: TextStyle(color: isMe ? Colors.amber : Colors.grey, fontSize: 12)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionBtn(IconData icon, VoidCallback onTap, {Color? color, Color? iconColor}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: color ?? const Color(0xFF2A1352)),
+        child: Icon(icon, color: iconColor ?? Colors.white, size: 24),
+      ),
+    );
+  }
+
+  // --- MODALS (Bottom Sheets) ---
+  
+  void _showRoomMenu(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: Colors.black.withOpacity(0.9), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Padding(
+        padding: const EdgeInsets.all(20),
+        child: Wrap(spacing: 30, runSpacing: 30, alignment: WrapAlignment.center, children: [
+          _menuBtn(Icons.color_lens, 'Theme'), _menuBtn(Icons.settings, 'Setting'), _menuBtn(Icons.share, 'Share'),
+          _menuBtn(Icons.crop_square, 'Keep'), _menuBtn(Icons.power_settings_new, 'Exit', onTap: () => Navigator.pop(context)),
+        ]),
+      );
+    });
+  }
+
+  Widget _menuBtn(IconData icon, String label, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap ?? () {},
+      child: Column(children: [
+        Container(padding: const EdgeInsets.all(15), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.green), child: Icon(icon, color: Colors.white, size: 30)),
+        const SizedBox(height: 8), Text(label, style: const TextStyle(color: Colors.white, fontSize: 14)),
+      ]),
+    );
+  }
+
+  void _showSeatMenu(int index, bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, children: [
+        ListTile(title: Text('Take the mic', style: TextStyle(color: isDark ? Colors.white : Colors.black)), onTap: () { setState(() { mySeat = index; }); Navigator.pop(context); }),
+        ListTile(title: Text('Lock the mic', style: TextStyle(color: isDark ? Colors.white : Colors.black)), onTap: () => Navigator.pop(context)),
+        ListTile(title: Text('Invite to the mic', style: TextStyle(color: isDark ? Colors.white : Colors.black)), onTap: () => Navigator.pop(context)),
+      ]));
+    });
+  }
+
+  void _showProfilePopup(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: Colors.black.withOpacity(0.85), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Container(
+        padding: const EdgeInsets.all(20),
+        height: 350,
+        child: Column(
+          children: [
+            const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/bg.jpg')),
+            const SizedBox(height: 10),
+            const Text('ORKO', style: TextStyle(color: Colors.amber, fontSize: 22, fontWeight: FontWeight.bold)),
+            const Text('ID: 256711 | Bangladesh', style: TextStyle(color: Colors.grey)),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () => Navigator.pop(context), 
+              icon: const Icon(Icons.card_giftcard, color: Colors.white), 
+              label: const Text('Send Gifts', style: TextStyle(color: Colors.white)), 
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)))
+            ),
+            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                IconButton(icon: const Icon(Icons.mic_off, color: Colors.white, size: 30), onPressed: () => Navigator.pop(context)),
+                IconButton(icon: const Icon(Icons.exit_to_app, color: Colors.redAccent, size: 30), onPressed: () { setState(() => mySeat = -1); Navigator.pop(context); }),
+              ],
+            )
+          ],
+        ),
+      );
+    });
+  }
+
+  void _showPartyTools(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Container(
+        padding: const EdgeInsets.all(20),
+        height: 400,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Party Tools', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 20),
+          Expanded(child: GridView.count(crossAxisCount: 4, mainAxisSpacing: 15, crossAxisSpacing: 15, children: [
+            _toolIcon(Icons.campaign, 'Broadcast'), _toolIcon(Icons.flag, 'Gathering'), _toolIcon(Icons.donut_large, 'Wheel'), _toolIcon(Icons.back_hand, 'Mora'),
+            _toolIcon(Icons.card_giftcard, 'Treasure'), _toolIcon(Icons.music_note, 'Music'), _toolIcon(Icons.sports_kabaddi, 'Room PK'), _toolIcon(Icons.flash_on, 'PK'),
+            _toolIcon(Icons.calculate, 'Calculator'), _toolIcon(Icons.play_circle, 'Video'), _toolIcon(Icons.cleaning_services, 'Clean'), _toolIcon(Icons.sports_esports, 'Games', color: Colors.amber),
+          ])),
+        ]),
+      );
+    });
+  }
+  Widget _toolIcon(IconData icon, String label, {Color? color}) {
+    return Column(children: [
+      Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: color ?? Colors.blueAccent, borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: Colors.white, size: 30)),
+      const SizedBox(height: 5), Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12), textAlign: TextAlign.center, overflow: TextOverflow.ellipsis)
+    ]);
+  }
+
+  void _showSoundEffects(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Sound & Effect', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 10),
+        SwitchListTile(title: Text('Noise Reduction', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
+        SwitchListTile(title: Text('Mount Effect', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
+        SwitchListTile(title: Text('Gift Effect', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
+        SwitchListTile(title: Text('Text on', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, activeColor: Colors.green, onChanged: (v) {}),
+      ]));
+    });
+  }
+
+  void _showEmojiPanel(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Container(
+        padding: const EdgeInsets.all(15),
+        height: 250,
+        child: GridView.count(crossAxisCount: 6, mainAxisSpacing: 10, crossAxisSpacing: 10, children: ['😂','😍','😘','😋','😎','🤩','🥳','😴','🤤','😇','🤔','😅'].map((e) => Center(child: Text(e, style: const TextStyle(fontSize: 30)))).toList()),
+      );
+    });
+  }
+
+  void _showGiftPanel(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Container(
+        padding: const EdgeInsets.all(15),
+        height: 300,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Send Gift', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 15),
+          Expanded(child: GridView.count(crossAxisCount: 4, mainAxisSpacing: 10, crossAxisSpacing: 10, children: List.generate(8, (index) => Container(
+            decoration: BoxDecoration(color: isDark ? Colors.black26 : Colors.grey[200], borderRadius: BorderRadius.circular(10)),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const Icon(Icons.card_giftcard, color: Colors.amber, size: 30),
+              const SizedBox(height: 5), Text('${(index + 1) * 300000}', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 10)),
+            ]),
+          )))),
+        ]),
+      );
+    });
+  }
+
+  void _showUserList(bool isDark) {
+    showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: isDark ? const Color(0xFF0F091A) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return DraggableScrollableSheet(
+        initialChildSize: 0.9, maxChildSize: 0.9, minChildSize: 0.5,
+        expand: false,
+        builder: (context, scrollController) => Column(children: [
+          Padding(padding: const EdgeInsets.all(15), child: Row(children: [
+            IconButton(icon: Icon(Icons.arrow_back, color: isDark ? Colors.white : Colors.black), onPressed: () => Navigator.pop(context)),
+            Text('Users (1/241)', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+          ])),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: TextField(decoration: InputDecoration(hintText: 'Search user ID', prefixIcon: const Icon(Icons.search), filled: true, fillColor: isDark ? Colors.black26 : Colors.grey[200], border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none))),
+          ),
+          const SizedBox(height: 10),
+          Expanded(child: ListView.builder(controller: scrollController, itemCount: 10, itemBuilder: (context, index) {
+            return ListTile(
+              leading: const CircleAvatar(backgroundImage: AssetImage('assets/bg.jpg')),
+              title: Text('User ${index + 1}', style: TextStyle(color: isDark ? Colors.white : Colors.black)),
+              subtitle: const Row(children: [Icon(Icons.monetization_on, color: Colors.amber, size: 14), Text(' 999  '), Icon(Icons.diamond, color: Colors.pink, size: 14), Text(' 99')]),
+              trailing: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.green, shape: BoxShape.circle)),
+            );
+          })),
+        ]),
+      );
+    });
+  }
+
+  void _showRoomProfile(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Room Profile', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 10),
+        Text('Level 22', style: const TextStyle(color: Colors.green, fontSize: 16, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 10),
+        const Text('Medals:', style: TextStyle(color: Colors.grey)),
+        const SizedBox(height: 10),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+          Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)), // Dummy medal
+          Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
+          Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
+        ]),
+        const SizedBox(height: 20),
+        ElevatedButton(onPressed: () { Navigator.pop(context); _showRoomSettings(isDark); }, child: const Text('Open Settings'))
+      ]));
+    });
+  }
+
+  void _showRoomSettings(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Text('Room Settings', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+        SwitchListTile(title: Text('Only members can enter', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: false, onChanged: (v) {}),
+        SwitchListTile(title: Text('Permission for guest mic', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, onChanged: (v) {}),
+        ListTile(title: Text('Password', style: TextStyle(color: isDark ? Colors.white : Colors.black)), trailing: const Icon(Icons.arrow_forward_ios, size: 16), onTap: () {}),
+      ]));
+    });
+  }
+
+  void _showGames(bool isDark) {
+    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+      return Container(
+        padding: const EdgeInsets.all(15), height: 300,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Lucky Games', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 15),
+          Expanded(child: GridView.count(crossAxisCount: 4, mainAxisSpacing: 10, crossAxisSpacing: 10, children: List.generate(8, (index) => Container(
+            decoration: BoxDecoration(color: Colors.purpleAccent.withOpacity(0.2), borderRadius: BorderRadius.circular(10)),
+            child: Center(child: Text('Game ${index+1}', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 10))),
+          )))),
+        ]),
+      );
+    });
   }
 }
