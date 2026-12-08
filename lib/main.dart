@@ -668,7 +668,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   _buildImageIcon('assets/calculator.png', 'Calculator'),
                   _buildImageIcon('assets/video.png', 'Video'),
                   _buildImageIcon('assets/clean.png', 'Clean'),
-                  _buildImageIcon('assets/games.png', 'Games'),
+                  _buildImageIcon('assets/aliflayla.png', 'Aliflayla'),
                 ],
               ),
             ),

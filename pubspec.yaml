@@ -31,4 +31,8 @@ flutter:
     - assets/calculator.png
     - assets/video.png
     - assets/clean.png
-    - assets/games.png
+    - assets/nav_home.png
+    - assets/nav_game.png
+    - assets/nav_message.png
+    - assets/nav_me.png
+    - assets/aliflayla.png
