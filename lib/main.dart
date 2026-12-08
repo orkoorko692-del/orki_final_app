@@ -90,7 +90,7 @@ class LoginScreen extends StatelessWidget {
   }
 }
 
-// ---------------- MAIN SCREEN (BOTTOM NAV) ----------------
+// ---------------- MAIN SCREEN ----------------
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
   @override
@@ -108,11 +108,12 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final tabs = [
       HomeTab(onRoomEnter: addHistory, history: roomHistory),
-      const Center(child: Text('Games Tab Coming Soon')),
+      const Center(child: Text('Video Tab Coming Soon')),
       const MessageTab(),
       const MeTab(),
     ];
 
+    // নিচের মেনু বার আগের মতোই রাখা হলো (আপনি বলেছেন এটা পরে করবেন)
     return Scaffold(
       body: tabs[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
@@ -121,7 +122,7 @@ class _MainScreenState extends State<MainScreen> {
         onTap: (index) => setState(() => _currentIndex = index),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.gamepad), label: 'Game'),
+          BottomNavigationBarItem(icon: Icon(Icons.video_library), label: 'Video'),
           BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Message'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Me'),
         ],
@@ -637,7 +638,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     });
   }
 
-  // --- PARTY TOOLS WITH REAL PNG IMAGES ---
+  // --- PARTY TOOLS (শুধুমাত্র এই অংশে ছবি বসানো হয়েছে) ---
   void _showPartyTools(bool isDark) {
     showModalBottomSheet(
       context: context, 
@@ -646,16 +647,13 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
       builder: (context) {
         return Container(
           padding: const EdgeInsets.all(20),
-          height: 420, // Fixed height to prevent overflow
+          height: 420, 
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Party Tools', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 20),
             Expanded(
               child: GridView.count(
-                crossAxisCount: 4, 
-                mainAxisSpacing: 15, 
-                crossAxisSpacing: 15,
-                childAspectRatio: 0.75, // Adjusted to fit text
+                crossAxisCount: 4, mainAxisSpacing: 15, crossAxisSpacing: 15, childAspectRatio: 0.75, 
                 children: [
                   _buildImageIcon('assets/broadcast.png', 'Broadcast'),
                   _buildImageIcon('assets/gathering.png', 'Gathering'),
@@ -668,7 +666,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   _buildImageIcon('assets/calculator.png', 'Calculator'),
                   _buildImageIcon('assets/video.png', 'Video'),
                   _buildImageIcon('assets/clean.png', 'Clean'),
-                  _buildImageIcon('assets/aliflayla.png', 'Aliflayla'),
+                  _buildImageIcon('assets/aliflayla.png', 'Aliflayla'), // একদম শেষে আলিফ লায়লা
                 ],
               ),
             ),
@@ -678,23 +676,14 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     );
   }
 
-  // Helper method for PNG Images
   Widget _buildImageIcon(String imagePath, String label) {
     return Column(children: [
       Container(
-        width: 55,
-        height: 55,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 5, offset: const Offset(0, 2))],
-        ),
+        width: 55, height: 55,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 5, offset: const Offset(0, 2))]),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(15),
-          child: Image.asset(
-            imagePath,
-            fit: BoxFit.contain, // contain ensures the 3D image isn't cut off
-            errorBuilder: (context, error, stackTrace) => const Center(child: Icon(Icons.image_not_supported, color: Colors.red)),
-          ),
+          child: Image.asset(imagePath, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => const Center(child: Icon(Icons.image_not_supported, color: Colors.red))),
         ),
       ),
       const SizedBox(height: 8), 
@@ -702,7 +691,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     ]);
   }
 
-  // --- UPDATED SOUND & EFFECT (StatefulBuilder for working toggles) ---
   void _showSoundEffects(bool isDark) {
     bool isNoiseReductionOn = true;
     bool isMountEffectOn = true;
@@ -711,65 +699,27 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     bool isTextOn = true;
 
     showModalBottomSheet(
-      context: context, 
-      backgroundColor: Colors.transparent, 
-      isScrollControlled: true,
+      context: context, backgroundColor: Colors.transparent, isScrollControlled: true,
       builder: (context) {
         return StatefulBuilder( 
           builder: (context, setModalState) {
             return Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.85),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-              ),
+              decoration: BoxDecoration(color: Colors.black.withOpacity(0.85), borderRadius: const BorderRadius.vertical(top: Radius.circular(20))),
               child: Column(
-                mainAxisSize: MainAxisSize.min, 
-                crossAxisAlignment: CrossAxisAlignment.start, 
+                mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, 
                 children: [
                   const Text('Sound & Effect', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 20),
-                  
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Column(
-                        children: [
-                          const Icon(Icons.mic, color: Colors.white, size: 30),
-                          const SizedBox(height: 5),
-                          Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12)),
-                        ]
-                      ),
-                      Column(
-                        children: [
-                          Icon(Icons.hearing_disabled, color: isNoiseReductionOn ? Colors.green : Colors.grey, size: 30),
-                          const SizedBox(height: 5),
-                          Text('Noise Reduction', style: TextStyle(color: Colors.grey[400], fontSize: 12)),
-                        ]
-                      ),
-                    ],
-                  ),
-                  
-                  const SizedBox(height: 15),
-                  const Divider(color: Colors.grey, height: 1),
-                  const SizedBox(height: 10),
-
-                  _buildEffectToggle('Mount Effect', isMountEffectOn, (val) {
-                    setModalState(() => isMountEffectOn = val);
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Mount Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
-                  }),
-                  _buildEffectToggle('Gift Effect', isGiftEffectOn, (val) {
-                    setModalState(() => isGiftEffectOn = val);
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gift Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
-                  }),
-                  _buildEffectToggle('Rocket effect', isRocketEffectOn, (val) {
-                    setModalState(() => isRocketEffectOn = val);
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rocket Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
-                  }),
-                  _buildEffectToggle('Text on', isTextOn, (val) {
-                    setModalState(() => isTextOn = val);
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Chat Text: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));
-                  }, subtitle: 'Allow users to send messages.'),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+                    Column(children: [const Icon(Icons.mic, color: Colors.white, size: 30), const SizedBox(height: 5), Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
+                    Column(children: [Icon(Icons.hearing_disabled, color: isNoiseReductionOn ? Colors.green : Colors.grey, size: 30), const SizedBox(height: 5), Text('Noise Reduction', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
+                  ]),
+                  const SizedBox(height: 15), const Divider(color: Colors.grey, height: 1), const SizedBox(height: 10),
+                  _buildEffectToggle('Mount Effect', isMountEffectOn, (val) { setModalState(() => isMountEffectOn = val); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Mount Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1))); }),
+                  _buildEffectToggle('Gift Effect', isGiftEffectOn, (val) { setModalState(() => isGiftEffectOn = val); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gift Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1))); }),
+                  _buildEffectToggle('Rocket effect', isRocketEffectOn, (val) { setModalState(() => isRocketEffectOn = val); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rocket Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1))); }),
+                  _buildEffectToggle('Text on', isTextOn, (val) { setModalState(() => isTextOn = val); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Chat Text: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1))); }, subtitle: 'Allow users to send messages.'),
                 ],
               ),
             );
@@ -784,14 +734,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
       contentPadding: EdgeInsets.zero,
       title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16)),
       subtitle: subtitle != null ? Text(subtitle, style: const TextStyle(color: Colors.grey, fontSize: 12)) : null,
-      trailing: Switch(
-        value: currentValue,
-        onChanged: onChanged,
-        activeColor: Colors.white,
-        activeTrackColor: Colors.green,
-        inactiveThumbColor: Colors.white,
-        inactiveTrackColor: Colors.grey[700],
-      ),
+      trailing: Switch(value: currentValue, onChanged: onChanged, activeColor: Colors.white, activeTrackColor: Colors.green, inactiveThumbColor: Colors.white, inactiveTrackColor: Colors.grey[700]),
     );
   }
 
@@ -854,18 +797,15 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Room Profile', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        const Text('Level 22', style: TextStyle(color: Colors.green, fontSize: 16, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        const Text('Medals:', style: TextStyle(color: Colors.grey)),
+        const SizedBox(height: 10), const Text('Level 22', style: TextStyle(color: Colors.green, fontSize: 16, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 10), const Text('Medals:', style: TextStyle(color: Colors.grey)),
         const SizedBox(height: 10),
         Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
           Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
           Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
           Container(width: 50, height: 50, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
         ]),
-        const SizedBox(height: 20),
-        ElevatedButton(onPressed: () { Navigator.pop(context); _showRoomSettings(isDark); }, child: const Text('Open Settings'))
+        const SizedBox(height: 20), ElevatedButton(onPressed: () { Navigator.pop(context); _showRoomSettings(isDark); }, child: const Text('Open Settings'))
       ]));
     });
   }
