@@ -113,42 +113,17 @@ class _MainScreenState extends State<MainScreen> {
       const MeTab(),
     ];
 
-    // এখানে নিচের মেনু বারে আপনার কাস্টম ছবিগুলো বসানো হলো
     return Scaffold(
       body: tabs[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
-        items: [
-          BottomNavigationBarItem(
-            icon: Padding(
-              padding: const EdgeInsets.only(bottom: 4.0),
-              child: Image.asset("assets/nav_home.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.home)),
-            ),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Padding(
-              padding: const EdgeInsets.only(bottom: 4.0),
-              child: Image.asset("assets/nav_game.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.gamepad)),
-            ),
-            label: "Game",
-          ),
-          BottomNavigationBarItem(
-            icon: Padding(
-              padding: const EdgeInsets.only(bottom: 4.0),
-              child: Image.asset("assets/nav_message.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.message)),
-            ),
-            label: "Message",
-          ),
-          BottomNavigationBarItem(
-            icon: Padding(
-              padding: const EdgeInsets.only(bottom: 4.0),
-              child: Image.asset("assets/nav_me.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.person)),
-            ),
-            label: "Me",
-          ),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.video_library), label: 'Video'),
+          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Message'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Me'),
         ],
       ),
     );
@@ -503,30 +478,34 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   ),
                 ),
 
+                // এখানে নিচের বার সম্পূর্ণ আপনার ৩ডি ছবি দিয়ে পরিবর্তন করা হলো
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-                  decoration: BoxDecoration(color: isDark ? const Color(0xFF0F091A) : Colors.white, borderRadius: const BorderRadius.vertical(top: Radius.circular(20)), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10)]),
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.6), 
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                  ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
                         children: [
-                          _buildActionBtn(Icons.grid_view, () => _showPartyTools(isDark)),
-                          const SizedBox(width: 10),
-                          _buildActionBtn(isRoomMuted ? Icons.volume_off : Icons.volume_up, () => setState(() => isRoomMuted = !isRoomMuted), color: isRoomMuted ? Colors.red : null),
-                          const SizedBox(width: 10),
-                          _buildActionBtn(Icons.auto_fix_high, () => _showSoundEffects(isDark)),
-                          const SizedBox(width: 10),
-                          _buildActionBtn(Icons.chat_bubble, () => setState(() => showChat = !showChat)),
+                          _buildNewActionBtn('assets/bar_grid.png', () => _showPartyTools(isDark)),
+                          const SizedBox(width: 12),
+                          _buildNewActionBtn(isRoomMuted ? 'assets/bar_volume.png' : 'assets/bar_volume.png', () => setState(() => isRoomMuted = !isRoomMuted)),
+                          const SizedBox(width: 12),
+                          _buildNewActionBtn('assets/bar_wand.png', () => _showSoundEffects(isDark)),
+                          const SizedBox(width: 12),
+                          _buildNewActionBtn('assets/bar_chat.png', () => setState(() => showChat = !showChat)),
                         ],
                       ),
                       Row(
                         children: [
-                          _buildActionBtn(Icons.emoji_emotions, () => _showEmojiPanel(isDark)),
-                          const SizedBox(width: 10),
-                          _buildActionBtn(Icons.card_giftcard, () => _showGiftPanel(isDark), iconColor: Colors.amber),
-                          const SizedBox(width: 10),
-                          _buildActionBtn(Icons.sports_esports, () => _showGames(isDark), iconColor: Colors.green),
+                          _buildNewActionBtn('assets/bar_emoji.png', () => _showEmojiPanel(isDark)),
+                          const SizedBox(width: 12),
+                          _buildNewActionBtn('assets/bar_gift.png', () => _showGiftPanel(isDark)),
+                          const SizedBox(width: 12),
+                          _buildNewActionBtn('assets/bar_game.png', () => _showGames(isDark)),
                         ],
                       )
                     ],
@@ -536,6 +515,25 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
             ),
           )
         ],
+      ),
+    );
+  }
+
+  Widget _buildNewActionBtn(String imagePath, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Image.asset(
+        imagePath,
+        width: 45,
+        height: 45,
+        errorBuilder: (context, error, stackTrace) {
+          // যদি ছবি না থাকে, তবে একটি লাল আইকন দেখাবে (যাতে বোঝা যায় ছবি মিসিং)
+          return Container(
+            width: 45, height: 45,
+            decoration: BoxDecoration(color: Colors.red.withOpacity(0.3), shape: BoxShape.circle),
+            child: const Icon(Icons.image_not_supported, color: Colors.red, size: 24),
+          );
+        },
       ),
     );
   }
@@ -587,17 +585,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
           const SizedBox(height: 5),
           Text(isMe ? 'You' : 'Seat ${index + 1}', style: TextStyle(color: isMe ? Colors.amber : Colors.grey, fontSize: 12)),
         ],
-      ),
-    );
-  }
-
-  Widget _buildActionBtn(IconData icon, VoidCallback onTap, {Color? color, Color? iconColor}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(shape: BoxShape.circle, color: color ?? const Color(0xFF2A1352)),
-        child: Icon(icon, color: iconColor ?? Colors.white, size: 24),
       ),
     );
   }
@@ -662,7 +649,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     });
   }
 
-  // --- PARTY TOOLS ---
   void _showPartyTools(bool isDark) {
     showModalBottomSheet(
       context: context, 
@@ -690,7 +676,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   _buildImageIcon('assets/calculator.png', 'Calculator'),
                   _buildImageIcon('assets/video.png', 'Video'),
                   _buildImageIcon('assets/clean.png', 'Clean'),
-                  _buildImageIcon('assets/aliflayla.png', 'Aliflayla'), // একদম শেষে আলিফ লায়লা
+                  _buildImageIcon('assets/aliflayla.png', 'Aliflayla'),
                 ],
               ),
             ),
