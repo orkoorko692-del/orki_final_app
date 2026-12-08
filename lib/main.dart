@@ -14,10 +14,7 @@ class OrkiApp extends StatefulWidget {
 
 class _OrkiAppState extends State<OrkiApp> {
   ThemeMode _themeMode = ThemeMode.dark;
-
-  void changeTheme(ThemeMode mode) {
-    setState(() { _themeMode = mode; });
-  }
+  void changeTheme(ThemeMode mode) => setState(() => _themeMode = mode);
 
   @override
   Widget build(BuildContext context) {
@@ -356,64 +353,251 @@ class MessageTab extends StatelessWidget {
   }
 }
 
-// ---------------- ME TAB ----------------
+// ---------------- ME TAB (PREMIUM PROFILE UI) ----------------
 class MeTab extends StatelessWidget {
   const MeTab({super.key});
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar: AppBar(title: const Text('Me', style: TextStyle(color: Colors.amber))),
-      body: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20), color: isDark ? const Color(0xFF1E1B4B) : Colors.white,
-            child: Row(
-              children: [
-                const CircleAvatar(radius: 35, backgroundColor: Colors.purpleAccent, child: Icon(Icons.person, size: 40, color: Colors.white)),
-                const SizedBox(width: 15),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text("Orki Owner", style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
-                  const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 14)),
-                ])),
-                const Icon(Icons.edit, color: Colors.amber),
-              ],
+      appBar: AppBar(
+        title: const Text('Me', style: TextStyle(color: Colors.amber, fontSize: 24, fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // ১. প্রোফাইল হেডার
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: Row(
+                children: [
+                  const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/bg.jpg')),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(children: [
+                          Text("ORKO", style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 22, fontWeight: FontWeight.bold)),
+                          const SizedBox(width: 5),
+                          const Icon(Icons.verified, color: Colors.blue, size: 16),
+                        ]),
+                        const SizedBox(height: 5),
+                        Row(children: [
+                          Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: Colors.purple[800], borderRadius: BorderRadius.circular(10)), child: const Text('Lord', style: TextStyle(color: Colors.white, fontSize: 10))),
+                          const SizedBox(width: 10),
+                          const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                        ]),
+                      ],
+                    ),
+                  ),
+                  IconButton(icon: const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 18), onPressed: () {}),
+                ],
+              ),
             ),
-          ),
+            // ২. স্ট্যাটস
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildStatItem('16', 'Follow', isDark),
+                  _buildStatItem('1.0K', 'Fans', isDark),
+                  _buildStatItem('25.5K', 'Visitors', isDark),
+                ],
+              ),
+            ),
+            // ৩. কুইক অ্যাকশন
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildQuickAction(Icons.fact_check, 'Task', Colors.green),
+                  _buildQuickAction(Icons.hexagon, 'Level', Colors.purple),
+                  _buildQuickAction(Icons.shopping_bag, 'Store', Colors.orange),
+                  _buildQuickAction(Icons.shield, 'Honor Wall', Colors.blue),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            // ৪. ওয়ালেট
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 15), padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(color: isDark ? const Color(0xFF1E1B4B) : Colors.white, borderRadius: BorderRadius.circular(15), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Row(children: [const Icon(Icons.account_balance_wallet, color: Colors.orange), const SizedBox(width: 10), Text('Wallet', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 16, fontWeight: FontWeight.bold))]),
+                    const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                  ]),
+                  const SizedBox(height: 15),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF4E342E), Color(0xFF8D6E63)]), borderRadius: BorderRadius.circular(10)),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('SVIP', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)), Row(children: [Text('Check now ', style: TextStyle(color: Colors.white70, fontSize: 10)), Icon(Icons.check_circle, color: Colors.amber, size: 10)])]),
+                            Container(width: 30, height: 30, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
+                          ]),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF1B5E20), Color(0xFF4CAF50)]), borderRadius: BorderRadius.circular(10)),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Aristocracy', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)), Row(children: [Text('Join now ', style: TextStyle(color: Colors.white70, fontSize: 10)), Icon(Icons.check_circle, color: Colors.amber, size: 10)])]),
+                            Container(width: 30, height: 30, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red)),
+                          ]),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            // ৫. মেনু লিস্ট
+            _buildMenuTile(Icons.mail, 'Invite Friends to Earn Coins', isDark, iconColor: Colors.blue, trailingIcon: Icons.monetization_on),
+            _buildMenuTile(Icons.family_restroom, 'Family', isDark, iconColor: Colors.orange),
+            _buildMenuTile(Icons.sports_esports, 'Game Level', isDark, iconColor: Colors.blue),
+            _buildMenuTile(Icons.favorite, 'Relationship', isDark, iconColor: Colors.pink),
+            _buildMenuTile(Icons.star, 'Official Room', isDark, iconColor: Colors.green),
+            _buildMenuTile(Icons.settings, 'Settings', isDark, iconColor: Colors.blue, onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsScreen()));
+            }),
+            const SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatItem(String count, String label, bool isDark) {
+    return Column(children: [Text(count, style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 18, fontWeight: FontWeight.bold)), const SizedBox(height: 4), Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12))]);
+  }
+
+  Widget _buildQuickAction(IconData icon, String label, Color color) {
+    return Column(children: [
+      Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: color.withOpacity(0.2), borderRadius: BorderRadius.circular(15)), child: Icon(icon, color: color, size: 30)),
+      const SizedBox(height: 8),
+      Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+    ]);
+  }
+
+  Widget _buildMenuTile(IconData icon, String title, bool isDark, {required Color iconColor, IconData? trailingIcon, VoidCallback? onTap}) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 6),
+      decoration: BoxDecoration(color: isDark ? const Color(0xFF1E1B4B) : Colors.white, borderRadius: BorderRadius.circular(12)),
+      child: ListTile(
+        leading: Icon(icon, color: iconColor, size: 26),
+        title: Text(title, style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 15)),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (trailingIcon != null) Icon(trailingIcon, color: Colors.amber, size: 20),
+          const SizedBox(width: 5),
+          const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
+        ]),
+        onTap: onTap ?? () {},
+      ),
+    );
+  }
+}
+
+// ---------------- SETTINGS SCREEN (NEW PAGE) ----------------
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool isMsgNotifOn = true;
+  bool isFollowedOnlyOn = true;
+  bool isShowAvatarOn = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDark ? const Color(0xFF0F091A) : Colors.white;
+    final textColor = isDark ? Colors.white : Colors.black;
+    final dividerColor = isDark ? Colors.grey[800] : Colors.grey[200];
+
+    return Scaffold(
+      backgroundColor: bgColor,
+      appBar: AppBar(
+        backgroundColor: bgColor,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, color: textColor, size: 20),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text('Setting', style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 18)),
+        centerTitle: true,
+      ),
+      body: ListView(
+        children: [
+          _buildListItem('Account', textColor, trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)),
+          Divider(height: 1, color: dividerColor),
+          
+          _buildSwitchItem('Message Notification', isMsgNotifOn, (val) => setState(() => isMsgNotifOn = val), textColor),
+          
+          _buildListItem('Received Gift notification', textColor, trailing: Row(mainAxisSize: MainAxisSize.min, children: [const Text('Off', style: TextStyle(color: Colors.grey)), const SizedBox(width: 5), const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)])),
+          
+          _buildSwitchItem('Only the people you followed can go after you', isFollowedOnlyOn, (val) => setState(() => isFollowedOnlyOn = val), textColor),
+          
+          _buildSwitchItem('Show user avatar on the room list', isShowAvatarOn, (val) => setState(() => isShowAvatarOn = val), textColor),
+          
+          _buildListItem('Blocked List', textColor, trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)),
+          Divider(height: 1, color: dividerColor),
+          
+          _buildListItem('Clear Cache', textColor, trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)),
+          Divider(height: 1, color: dividerColor),
+          
+          _buildListItem('About', textColor, trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)),
+          Divider(height: 1, color: dividerColor),
+          
           const SizedBox(height: 20),
-          ListTile(
-            leading: const Icon(Icons.settings, color: Colors.purpleAccent),
-            title: Text('Settings', style: TextStyle(color: isDark ? Colors.white : Colors.black)),
-            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-            onTap: () => _showUserSettings(context, isDark),
+          // Exit Button
+          InkWell(
+            onTap: () {
+              // Clear all routes and go back to Login
+              Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => const LoginScreen()), (Route<dynamic> route) => false);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              alignment: Alignment.center,
+              child: const Text('Exit', style: TextStyle(color: Colors.redAccent, fontSize: 16, fontWeight: FontWeight.w500)),
+            ),
           ),
         ],
       ),
     );
   }
 
-  void _showUserSettings(BuildContext context, bool isDark) {
-    showModalBottomSheet(context: context, backgroundColor: isDark ? const Color(0xFF1E1B4B) : Colors.white, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
-      return Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('User Settings', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 20),
-            SwitchListTile(
-              title: Text('Dark Mode', style: TextStyle(color: isDark ? Colors.white : Colors.black)),
-              value: isDark,
-              activeColor: Colors.purpleAccent,
-              onChanged: (val) {
-                OrkiApp.of(context).changeTheme(val ? ThemeMode.dark : ThemeMode.light);
-                Navigator.pop(context);
-              },
-            ),
-          ],
-        ),
-      );
-    });
+  Widget _buildListItem(String title, Color textColor, {required Widget trailing}) {
+    return ListTile(
+      title: Text(title, style: TextStyle(color: textColor, fontSize: 15)),
+      trailing: trailing,
+      onTap: () {},
+    );
+  }
+
+  Widget _buildSwitchItem(String title, bool value, Function(bool) onChanged, Color textColor) {
+    return SwitchListTile(
+      title: Text(title, style: TextStyle(color: textColor, fontSize: 15)),
+      value: value,
+      onChanged: onChanged,
+      activeColor: Colors.white,
+      activeTrackColor: Colors.green,
+    );
   }
 }
 
@@ -478,7 +662,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   ),
                 ),
 
-                // এখানে নিচের বার সম্পূর্ণ আপনার ৩ডি ছবি দিয়ে পরিবর্তন করা হলো
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
                   decoration: BoxDecoration(
@@ -523,17 +706,12 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Image.asset(
-        imagePath,
-        width: 45,
-        height: 45,
-        errorBuilder: (context, error, stackTrace) {
-          // যদি ছবি না থাকে, তবে একটি লাল আইকন দেখাবে (যাতে বোঝা যায় ছবি মিসিং)
-          return Container(
-            width: 45, height: 45,
-            decoration: BoxDecoration(color: Colors.red.withOpacity(0.3), shape: BoxShape.circle),
-            child: const Icon(Icons.image_not_supported, color: Colors.red, size: 24),
-          );
-        },
+        imagePath, width: 45, height: 45,
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: 45, height: 45,
+          decoration: BoxDecoration(color: Colors.red.withOpacity(0.3), shape: BoxShape.circle),
+          child: const Icon(Icons.image_not_supported, color: Colors.red, size: 24),
+        ),
       ),
     );
   }
