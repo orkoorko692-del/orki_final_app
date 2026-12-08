@@ -637,6 +637,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     });
   }
 
+  // --- PARTY TOOLS WITH REAL PNG IMAGES ---
   void _showPartyTools(bool isDark) {
     showModalBottomSheet(
       context: context, 
@@ -656,18 +657,18 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                 crossAxisSpacing: 15,
                 childAspectRatio: 0.75, // Adjusted to fit text
                 children: [
-                  _toolIcon('📢', 'Broadcast', [Colors.blue, Colors.lightBlueAccent]),
-                  _toolIcon('🚩', 'Gathering', [Colors.green, Colors.lightGreenAccent]),
-                  _toolIcon('🎡', 'Wheel', [Colors.orange, Colors.amber]),
-                  _toolIcon('✊', 'Mora', [Colors.redAccent, Colors.red]),
-                  _toolIcon('🎁', 'Treasure', [Colors.pinkAccent, Colors.pink]),
-                  _toolIcon('🎵', 'Music', [Colors.yellowAccent, Colors.amber]),
-                  _toolIcon('PK', 'Room PK', [Colors.blue, Colors.redAccent]),
-                  _toolIcon('VS', 'PK', [Colors.blue, Colors.redAccent]),
-                  _toolIcon('💎', 'Calculator', [Colors.amber, Colors.orange]),
-                  _toolIcon('📺', 'Video', [Colors.blue, Colors.purpleAccent]),
-                  _toolIcon('🧹', 'Clean', [Colors.blue, Colors.lightBlue]),
-                  _toolIcon('🎮', 'Games', [Colors.purple, Colors.deepPurpleAccent]),
+                  _buildImageIcon('assets/broadcast.png', 'Broadcast'),
+                  _buildImageIcon('assets/gathering.png', 'Gathering'),
+                  _buildImageIcon('assets/wheel.png', 'Wheel'),
+                  _buildImageIcon('assets/mora.png', 'Mora'),
+                  _buildImageIcon('assets/treasure.png', 'Treasure'),
+                  _buildImageIcon('assets/music.png', 'Music'),
+                  _buildImageIcon('assets/room_pk.png', 'Room PK'),
+                  _buildImageIcon('assets/pk.png', 'PK'),
+                  _buildImageIcon('assets/calculator.png', 'Calculator'),
+                  _buildImageIcon('assets/video.png', 'Video'),
+                  _buildImageIcon('assets/clean.png', 'Clean'),
+                  _buildImageIcon('assets/games.png', 'Games'),
                 ],
               ),
             ),
@@ -677,17 +678,24 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     );
   }
 
-  Widget _toolIcon(String iconText, String label, List<Color> colors) {
+  // Helper method for PNG Images
+  Widget _buildImageIcon(String imagePath, String label) {
     return Column(children: [
       Container(
         width: 55,
         height: 55,
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: colors, begin: Alignment.topLeft, end: Alignment.bottomRight),
           borderRadius: BorderRadius.circular(15),
-          boxShadow: [BoxShadow(color: colors.first.withOpacity(0.5), blurRadius: 8, offset: const Offset(0, 4))],
+          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 5, offset: const Offset(0, 2))],
         ),
-        child: Center(child: Text(iconText, style: const TextStyle(fontSize: 24))),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(15),
+          child: Image.asset(
+            imagePath,
+            fit: BoxFit.contain, // contain ensures the 3D image isn't cut off
+            errorBuilder: (context, error, stackTrace) => const Center(child: Icon(Icons.image_not_supported, color: Colors.red)),
+          ),
+        ),
       ),
       const SizedBox(height: 8), 
       Text(label, style: const TextStyle(color: Colors.grey, fontSize: 11), textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, maxLines: 1)
@@ -696,7 +704,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
 
   // --- UPDATED SOUND & EFFECT (StatefulBuilder for working toggles) ---
   void _showSoundEffects(bool isDark) {
-    // Initial states
     bool isNoiseReductionOn = true;
     bool isMountEffectOn = true;
     bool isGiftEffectOn = true;
@@ -705,15 +712,15 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
 
     showModalBottomSheet(
       context: context, 
-      backgroundColor: Colors.transparent, // Transparent for glass effect
+      backgroundColor: Colors.transparent, 
       isScrollControlled: true,
       builder: (context) {
-        return StatefulBuilder( // StatefulBuilder allows the toggles to update UI
+        return StatefulBuilder( 
           builder: (context, setModalState) {
             return Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.85), // Glassmorphism background
+                color: Colors.black.withOpacity(0.85),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: Column(
@@ -723,7 +730,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   const Text('Sound & Effect', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 20),
                   
-                  // Top Icons (Mic & Noise Reduction)
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -748,7 +754,6 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   const Divider(color: Colors.grey, height: 1),
                   const SizedBox(height: 10),
 
-                  // Working Toggles
                   _buildEffectToggle('Mount Effect', isMountEffectOn, (val) {
                     setModalState(() => isMountEffectOn = val);
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Mount Effect: ${val ? "ON" : "OFF"}'), duration: const Duration(seconds: 1)));

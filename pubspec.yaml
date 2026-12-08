@@ -20,3 +20,15 @@ flutter:
   uses-material-design: true
   assets:
     - assets/bg.jpg
+    - assets/broadcast.png
+    - assets/gathering.png
+    - assets/wheel.png
+    - assets/mora.png
+    - assets/treasure.png
+    - assets/music.png
+    - assets/room_pk.png
+    - assets/pk.png
+    - assets/calculator.png
+    - assets/video.png
+    - assets/clean.png
+    - assets/games.png
