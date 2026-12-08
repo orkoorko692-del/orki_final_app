@@ -113,18 +113,42 @@ class _MainScreenState extends State<MainScreen> {
       const MeTab(),
     ];
 
-    // নিচের মেনু বার আগের মতোই রাখা হলো (আপনি বলেছেন এটা পরে করবেন)
+    // এখানে নিচের মেনু বারে আপনার কাস্টম ছবিগুলো বসানো হলো
     return Scaffold(
       body: tabs[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.video_library), label: 'Video'),
-          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Message'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Me'),
+        items: [
+          BottomNavigationBarItem(
+            icon: Padding(
+              padding: const EdgeInsets.only(bottom: 4.0),
+              child: Image.asset("assets/nav_home.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.home)),
+            ),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Padding(
+              padding: const EdgeInsets.only(bottom: 4.0),
+              child: Image.asset("assets/nav_game.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.gamepad)),
+            ),
+            label: "Game",
+          ),
+          BottomNavigationBarItem(
+            icon: Padding(
+              padding: const EdgeInsets.only(bottom: 4.0),
+              child: Image.asset("assets/nav_message.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.message)),
+            ),
+            label: "Message",
+          ),
+          BottomNavigationBarItem(
+            icon: Padding(
+              padding: const EdgeInsets.only(bottom: 4.0),
+              child: Image.asset("assets/nav_me.png", width: 28, height: 28, errorBuilder: (c, e, s) => const Icon(Icons.person)),
+            ),
+            label: "Me",
+          ),
         ],
       ),
     );
@@ -638,7 +662,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     });
   }
 
-  // --- PARTY TOOLS (শুধুমাত্র এই অংশে ছবি বসানো হয়েছে) ---
+  // --- PARTY TOOLS ---
   void _showPartyTools(bool isDark) {
     showModalBottomSheet(
       context: context, 
