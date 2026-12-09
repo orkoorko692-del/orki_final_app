@@ -120,7 +120,6 @@ class GameTab extends StatelessWidget {
     );
   }
 
-  // নতুন উন্নত গেম কার্ড ডিজাইন
   Widget _buildGameCard(BuildContext context, Map<String, dynamic> game) {
     return GestureDetector(
       onTap: () {
@@ -148,16 +147,15 @@ class GameTab extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
                 child: Image.asset(
-                  game['image'],
+                  game['image'] as String? ?? '',
                   width: double.infinity,
                   fit: BoxFit.cover,
-                  // যদি কভার ছবি না পাওয়া যায়, তবে ভেতরের প্রথম ছবিটা বড় করে দেখাবে
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
                       color: game['themeColor'].withOpacity(0.2),
                       padding: const EdgeInsets.all(20),
                       child: Image.asset(
-                        game['items'][0]['image'],
+                        (game['items'] as List).first['image'] as String? ?? '',
                         fit: BoxFit.contain,
                         errorBuilder: (c, e, s) => Icon(Icons.games, size: 60, color: game['themeColor']),
                       ),
@@ -174,7 +172,7 @@ class GameTab extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
               ),
               child: Text(
-                game['name'], 
+                game['name'] as String? ?? 'Game', 
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white), 
                 textAlign: TextAlign.center
               ),

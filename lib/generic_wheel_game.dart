@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'dart:math';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class GenericWheelGame extends StatefulWidget {
@@ -29,7 +28,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   int _timer = 30;
   bool _isSpinning = false;
   int? _serverWinningIndex;
-  int? _hoveredIndex; // হাতের আইকন কোন ঘরে আছে
+  int? _hoveredIndex; 
   int _currentRound = 1;
   
   Timer? _countdownTimer;
@@ -50,12 +49,11 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   }
 
   void _startHandAnimation() {
-    // ৩০ সেকেন্ডের জন্য হাত ঘুরবে
     _handTimer = Timer.periodic(const Duration(milliseconds: 300), (timer) {
       if (_timer > 0 && !_isSpinning) {
         setState(() {
           _hoveredIndex = ((_hoveredIndex ?? 0) + 1) % 9;
-          if (_hoveredIndex == 4) _hoveredIndex = 5; // মাঝখানের ঘর বাদ যাবে
+          if (_hoveredIndex == 4) _hoveredIndex = 5;
         });
       }
     });
@@ -63,7 +61,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
 
   void _setupRealtimeSync() {
     _channel = _supabase.channel('public:current_round:${widget.roundId}');
-    
     _channel!.onPostgresChanges(
       event: PostgresChangeEvent.all,
       schema: 'public',
@@ -78,7 +75,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
         if (roundData.isNotEmpty) {
           setState(() {
             _currentRound = roundData['round_number'] ?? 1;
-            // সার্ভার রেজাল্ট দিলে স্পিনিং শুরু হবে
             if (roundData['is_spinning'] == true) {
               _serverWinningIndex = roundData['winning_index'];
               _startSpinningAnimation();
@@ -87,7 +83,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
         }
       },
     ).subscribe();
-
     _startNewRound();
   }
 
@@ -102,7 +97,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
       _profit = 0;
       _timer = 30;
     });
-
     _startHandAnimation();
 
     _countdownTimer?.cancel();
@@ -111,7 +105,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
         setState(() => _timer--);
       } else if (_timer == 0 && !_isSpinning) {
         _handTimer?.cancel();
-        // টাইমার শেষ, সার্ভারকে রেজাল্ট বের করতে বলা
         _supabase.rpc('calculate_round_winner', params: {
           'target_round_id': widget.roundId,
           'target_game_id': widget.gameId
@@ -124,8 +117,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   void _startSpinningAnimation() {
     _handTimer?.cancel();
     setState(() { _isSpinning = true; });
-    
-    // ৫ সেকেন্ডের দ্রুত স্পিন
     int spinCount = 0;
     _spinTimer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       setState(() {
@@ -133,8 +124,6 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
         if (_hoveredIndex == 4) _hoveredIndex = 5;
       });
       spinCount++;
-      
-      // ৫ সেকেন্ড (৫০ বার) পর স্পিন থামবে
       if (spinCount >= 50) {
         _spinTimer?.cancel();
         setState(() {
@@ -149,24 +138,20 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   void _calculateWinningsAndShowPopup() {
     if (_serverWinningIndex == null) return;
     int totalWin = 0;
-
     if (_serverWinningIndex != 4) {
       int fruitIndex = _serverWinningIndex! > 4 ? _serverWinningIndex! - 1 : _serverWinningIndex!;
-      int multiplier = widget.items[fruitIndex]['multiplier'];
-
+      int multiplier = widget.items[fruitIndex]['multiplier'] as int? ?? 0;
       if (_bets.containsKey(_serverWinningIndex)) {
         int betAmount = _bets[_serverWinningIndex]!;
         totalWin = betAmount * multiplier;
       }
     }
-
     setState(() {
       if (totalWin > 0) {
         _balance += totalWin;
         _profit = totalWin;
       }
     });
-
     _showResultPopup(totalWin);
   }
 
@@ -179,14 +164,18 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
         return Container(
           height: MediaQuery.of(context).size.height * 0.65,
           decoration: BoxDecoration(
-            color: const Color(0xFF4A148C), // ডার্ক পার্পল
+            gradient: const LinearGradient(
+              colors: [Color(0xFF2D1457), Color(0xFF1A0B2E)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
             border: Border.all(color: Colors.amber, width: 3),
           ),
           child: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 decoration: const BoxDecoration(
                   color: Colors.amber,
                   borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
@@ -194,30 +183,21 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
                 child: Text('Round $_currentRound of Today', style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16)),
               ),
               const SizedBox(height: 20),
-              
-              // বিজয়ী ফলের বড় ছবি
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.1),
                   shape: BoxShape.circle,
-                  boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.5), blurRadius: 20, spreadRadius: 5)],
+                  boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.5), blurRadius: 30, spreadRadius: 10)],
                 ),
-                child: Text(
-                  widget.items[_serverWinningIndex! > 4 ? _serverWinningIndex! - 1 : _serverWinningIndex!]['emoji'],
-                  style: const TextStyle(fontSize: 80),
-                ),
+                child: _buildItemDisplay(widget.items[_serverWinningIndex! > 4 ? _serverWinningIndex! - 1 : _serverWinningIndex!], 90),
               ),
               const SizedBox(height: 20),
-              
-              // ইউজারের রেজাল্ট
               Text(
                 totalWin > 0 ? '🎉 You Won $_profit Coins!' : 'You didn\'t win this round',
-                style: TextStyle(color: totalWin > 0 ? Colors.greenAccent : Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                style: TextStyle(color: totalWin > 0 ? Colors.greenAccent : Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 30),
-              
-              // টপ ৩ উইনার
               const Text('Biggest Winners of This Round', style: TextStyle(color: Colors.white70, fontSize: 14)),
               const SizedBox(height: 20),
               Row(
@@ -229,22 +209,19 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
                   _buildWinnerAvatar('Ahamul', '40000000', Colors.brown, 3),
                 ],
               ),
-              
               const Spacer(),
-              
-              // পরের রাউন্ডের জন্য বাটন
               Padding(
                 padding: const EdgeInsets.all(20.0),
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pop(context);
                     _startNewRound();
-                    // সার্ভারে নতুন রাউন্ড শুরু করা
                     _supabase.from('current_round').update({'is_spinning': false, 'winning_index': null, 'round_number': _currentRound + 1}).eq('id', widget.roundId);
                   },
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 50),
                     backgroundColor: Colors.amber,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                   ),
                   child: const Text('PLAY NEXT ROUND', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
@@ -257,18 +234,18 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   }
 
   Widget _buildWinnerAvatar(String name, String amount, Color crownColor, int rank) {
-    double size = rank == 1 ? 80 : 60;
+    double size = rank == 1 ? 90 : 70;
     return Column(
       children: [
-        Icon(Icons.emoji_events, color: crownColor, size: rank == 1 ? 40 : 30),
+        Icon(Icons.emoji_events, color: crownColor, size: rank == 1 ? 50 : 40),
         CircleAvatar(
           radius: size / 2,
           backgroundColor: Colors.grey[800],
           child: const Icon(Icons.person, color: Colors.white, size: 40),
         ),
-        const SizedBox(height: 5),
-        Text(name, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
-        Text('🪙 $amount', style: const TextStyle(color: Colors.amber, fontSize: 10)),
+        const SizedBox(height: 8),
+        Text(name, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold)),
+        Text('🪙 $amount', style: const TextStyle(color: Colors.amber, fontSize: 12)),
       ],
     );
   }
@@ -276,22 +253,18 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   void _placeBet(int index) {
     if (_isSpinning || _serverWinningIndex != null || _timer <= 0) return;
     if (index == 4) return; 
-
     if (_bets.length >= 6 && !_bets.containsKey(index)) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('সর্বোচ্চ ৬টি ঘরে বাজি ধরতে পারবেন!')));
       return;
     }
-
     if (_balance < _selectedChip) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('পর্যাপ্ত ব্যালেন্স নেই!')));
       return;
     }
-
     setState(() {
       _balance -= _selectedChip;
       _bets[index] = (_bets[index] ?? 0) + _selectedChip;
     });
-
     _supabase.from('game_bets').insert({
       'user_id': 'user_demo',
       'round_number': _currentRound,
@@ -312,46 +285,45 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
 
   @override
   Widget build(BuildContext context) {
-    Color bgColor = widget.themeColor.withOpacity(0.15);
-
     return Scaffold(
-      backgroundColor: const Color(0xFF1A0B2E),
+      backgroundColor: const Color(0xFF1A1A1A),
       appBar: AppBar(
-        title: Text(widget.title, style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 24)),
-        backgroundColor: widget.themeColor.withOpacity(0.5),
+        title: Text(widget.title, style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 22)),
+        backgroundColor: const Color(0xFF2D1457),
         iconTheme: const IconThemeData(color: Colors.white),
         centerTitle: true,
+        elevation: 0,
       ),
       body: Column(
         children: [
-          // হেডার
           Container(
             margin: const EdgeInsets.all(10),
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             decoration: BoxDecoration(
-              color: widget.themeColor.withOpacity(0.3),
+              color: const Color(0xFF3A1C6E),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.amber, width: 1.5),
+              border: Border.all(color: Colors.amber, width: 2),
+              boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.2), blurRadius: 10)],
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('🪙 $_balance', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 16)),
+                Text('Balance: 🪙 $_balance', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 16)),
                 Text('Profit: 🪙 $_profit', style: TextStyle(color: _profit > 0 ? Colors.greenAccent : Colors.redAccent, fontWeight: FontWeight.bold, fontSize: 16)),
               ],
             ),
           ),
           
-          // গ্রিড
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: bgColor,
+                  color: const Color(0xFF2D1457),
                   borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: widget.themeColor.withOpacity(0.8), width: 2),
+                  border: Border.all(color: Colors.amber, width: 3),
+                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 15)],
                 ),
                 child: GridView.builder(
                   physics: const NeverScrollableScrollPhysics(),
@@ -365,12 +337,11 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
             ),
           ),
 
-          // নিচের চিপস
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 15),
-            decoration: BoxDecoration(
-              color: widget.themeColor.withOpacity(0.4),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            decoration: const BoxDecoration(
+              color: Color(0xFF2D1457),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -388,27 +359,44 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
     );
   }
 
+  Widget _buildItemDisplay(Map<String, dynamic> item, double size) {
+    final String? imagePath = item['image'] as String?;
+    if (imagePath != null && imagePath.isNotEmpty) {
+      return Image.asset(
+        imagePath,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          return Text(item['emoji'] ?? '❓', style: TextStyle(fontSize: size));
+        },
+      );
+    }
+    return Text(item['emoji'] ?? '❓', style: TextStyle(fontSize: size));
+  }
+
   Widget _buildCell(int index) {
     if (index == 4) {
       return Container(
         decoration: BoxDecoration(
-          color: widget.themeColor.withOpacity(0.8),
+          color: const Color(0xFF1A0B2E),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.amber, width: 2),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Drawing Time', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+            const Text('Drawing Time', style: TextStyle(color: Colors.amber, fontSize: 10, fontWeight: FontWeight.bold)),
             const SizedBox(height: 5),
             Container(
-              padding: const EdgeInsets.all(5),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
                 color: Colors.black,
                 borderRadius: BorderRadius.circular(5),
                 border: Border.all(color: Colors.redAccent, width: 2),
+                boxShadow: [BoxShadow(color: Colors.redAccent.withOpacity(0.5), blurRadius: 10)],
               ),
-              child: Text('$_timer', style: const TextStyle(color: Colors.redAccent, fontSize: 35, fontWeight: FontWeight.bold, fontFamily: 'monospace')),
+              child: Text('$_timer', style: const TextStyle(color: Colors.redAccent, fontSize: 40, fontWeight: FontWeight.bold, fontFamily: 'monospace')),
             ),
           ],
         ),
@@ -418,7 +406,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
     int itemIndex = index > 4 ? index - 1 : index;
     var item = widget.items[itemIndex];
     bool hasBet = _bets.containsKey(index);
-    bool isHovered = _hoveredIndex == index; // হাতের আইকন এখানে আছে কিনা
+    bool isHovered = _hoveredIndex == index;
 
     return GestureDetector(
       onTap: () => _placeBet(index),
@@ -427,40 +415,45 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
           AnimatedContainer(
             duration: const Duration(milliseconds: 300),
             decoration: BoxDecoration(
-              color: item['color'].withOpacity(0.2),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [(item['color'] as Color? ?? Colors.grey).withOpacity(0.6), (item['color'] as Color? ?? Colors.grey).withOpacity(0.2)],
+              ),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: hasBet ? Colors.greenAccent : item['color'].withOpacity(0.5),
-                width: hasBet ? 3 : 1.5,
+                color: hasBet ? Colors.greenAccent : Colors.amber.withOpacity(0.8),
+                width: hasBet ? 4 : 2,
               ),
+              boxShadow: hasBet ? [BoxShadow(color: Colors.greenAccent.withOpacity(0.4), blurRadius: 10)] : [],
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(item['emoji'], style: const TextStyle(fontSize: 35)),
-                const SizedBox(height: 2),
-                Text('${item['multiplier']} Times', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11)),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: _buildItemDisplay(item, 45),
+                ),
+                Text('${item['multiplier'] ?? 0} Times', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
                 if (hasBet)
                   Container(
                     margin: const EdgeInsets.only(top: 2),
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(color: Colors.black.withOpacity(0.6), borderRadius: BorderRadius.circular(5)),
+                    decoration: BoxDecoration(color: Colors.black.withOpacity(0.8), borderRadius: BorderRadius.circular(5)),
                     child: Text('Bet: ${_bets[index]}', style: const TextStyle(color: Colors.greenAccent, fontSize: 10, fontWeight: FontWeight.bold)),
                   ),
               ],
             ),
           ),
-          
-          // হাতের আইকন (যদি এই ঘরে hover করে)
           if (isHovered)
             Positioned(
               bottom: 10,
               right: 10,
               child: Icon(
                 Icons.touch_app, 
-                color: Colors.white.withOpacity(0.9), 
-                size: 30,
-                shadows: [Shadow(color: Colors.black, blurRadius: 10)],
+                color: Colors.white, 
+                size: 35,
+                shadows: [Shadow(color: Colors.amber, blurRadius: 15), Shadow(color: Colors.black, blurRadius: 10)],
               ),
             )
         ],
@@ -478,13 +471,26 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        width: 60,
+        height: 60,
         decoration: BoxDecoration(
           color: isSelected ? color : const Color(0xFF1A0B2E),
           shape: BoxShape.circle,
           border: Border.all(color: color, width: 3),
+          boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.6), blurRadius: 15, spreadRadius: 2)] : [],
         ),
-        child: Text(label, style: TextStyle(color: isSelected ? Colors.white : color, fontSize: 12, fontWeight: FontWeight.bold)),
+        child: Center(
+          child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+            ),
+            padding: const EdgeInsets.all(5),
+            child: Center(
+              child: Text(label, style: TextStyle(color: isSelected ? Colors.white : color, fontSize: 12, fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ),
       ),
     );
   }
