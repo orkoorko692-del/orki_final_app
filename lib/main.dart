@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'game_tab.dart';
 import 'dart:async';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://prvldlldkemnzsucxfoj.supabase.co',
+    anonKey: 'sb_publishable_eJzjYT9JvZwBpvyIt3VcWg_HOpAYbNW',
+  );
   runApp(const OrkiApp());
 }
 
