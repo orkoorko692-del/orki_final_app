@@ -1,0 +1,282 @@
+import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:math';
+import 'local_service.dart';
+import 'room_screen.dart'; // রুমের ভেতরের পেজ (পরের ধাপে বানাবো)
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key? key}) : super(key: key);
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final _supabase = Supabase.instance.client;
+  bool _isCreating = false;
+
+  // নতুন রুম তৈরি করার ফাংশন
+  Future<void> _createNewRoom() async {
+    if (_isCreating) return;
+    setState(() => _isCreating = true);
+
+    try {
+      final userId = await LocalService.getData('user_id');
+      if (userId == null) throw Exception("User not logged in");
+
+      // ৮ ডিজিটের ইউনিক রুম আইডি (নাম) জেনারেট করা
+      int roomNumber = Random().nextInt(90000000) + 10000000;
+      String roomName = roomNumber.toString();
+
+      // সার্ভারে রুম তৈরি করা
+      final response = await _supabase.from('rooms').insert({
+        'name': roomName,
+        'host_id': userId,
+        'description': 'Welcome to join my party!',
+        'is_active': true,
+      }).select().single();
+
+      // রুম তৈরি হয়ে গেলে সরাসরি রুমের ভেতরে ঢুকে যাবে
+      if (mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => RoomScreen(
+              roomId: response['id'],
+              roomName: response['name'],
+              isHost: true,
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('রুম তৈরি করতে সমস্যা: $e')));
+    } finally {
+      setState(() => _isCreating = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        backgroundColor: const Color(0xFF0F0F1A),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF0F0F1A),
+          elevation: 0,
+          title: Row(
+            children: const [
+              Text('Mine', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+              SizedBox(width: 20),
+              Text('Hot', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+            ],
+          ),
+          actions: [
+            IconButton(icon: const Icon(Icons.search, color: Colors.white), onPressed: () {}),
+            IconButton(icon: const Icon(Icons.menu, color: Colors.white), onPressed: () {}),
+          ],
+        ),
+        body: Column(
+          children: [
+            // Create New Room Button
+            Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: GestureDetector(
+                onTap: _createNewRoom,
+                child: Container(
+                  width: double.infinity,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(colors: [Color(0xFF8A2BE2), Color(0xFF4A148C)]),
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [BoxShadow(color: Colors.purple.withOpacity(0.4), blurRadius: 10, spreadRadius: 1)],
+                  ),
+                  child: Center(
+                    child: _isCreating
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : const Text(
+                            '+ Create New Room',
+                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+
+            // Tabs
+            const TabBar(
+              indicatorColor: Colors.amber,
+              labelColor: Colors.amber,
+              unselectedLabelColor: Colors.grey,
+              tabs: [
+                Tab(text: 'Recently'),
+                Tab(text: 'Follow'),
+                Tab(text: 'Joined'),
+              ],
+            ),
+
+            // Tab Views (Lists)
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _buildRoomList('recently'),
+                  _buildRoomList('follow'),
+                  _buildRoomList('joined'),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // রুমের লিস্ট তৈরি করার ফাংশন
+  Widget _buildRoomList(String type) {
+    return FutureBuilder<List<Map<String, dynamic>>>(
+      future: _fetchRooms(type),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator(color: Colors.amber));
+        }
+        if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(child: Text('No rooms found', style: TextStyle(color: Colors.grey)));
+        }
+
+        final rooms = snapshot.data!;
+        return ListView.builder(
+          padding: const EdgeInsets.all(15),
+          itemCount: rooms.length,
+          itemBuilder: (context, index) {
+            var room = rooms[index];
+            return _buildRoomCard(room);
+          },
+        );
+      },
+    );
+  }
+
+  // সার্ভার থেকে ডেটা আনার ফাংশন (আপাতত ডেমো ডেটা, পরে সার্ভার থেকে আসবে)
+  Future<List<Map<String, dynamic>>> _fetchRooms(String type) async {
+    // আপাতত কিছু ডামি ডেটা দেখাচ্ছি, যাতে ডিজাইনটা বুঝতে পারো
+    await Future.delayed(const Duration(seconds: 1)); // লোডিং এফেক্ট
+    return [
+      {
+        'id': '1',
+        'name': 'Chai Time Adda',
+        'image': 'assets/icon_fruity.png', // ডেমো ছবি
+        'description': 'Welcome to join my party!',
+        'listeners': 1918,
+        'is_locked': false,
+      },
+      {
+        'id': '2',
+        'name': 'Gaming Zone',
+        'image': 'assets/icon_animals.png',
+        'description': 'Let\\'s play games together',
+        'listeners': 736,
+        'is_locked': true,
+      },
+    ];
+  }
+
+  // রুমের কার্ড ডিজাইন (আপনার দেওয়া স্ক্রিনশটের মতো)
+  Widget _buildRoomCard(Map<String, dynamic> room) {
+    return GestureDetector(
+      onTap: () {
+        // রুমে ক্লিক করলে ভেতরে ঢুকবে
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => RoomScreen(
+              roomId: room['id'],
+              roomName: room['name'],
+              isHost: false,
+            ),
+          ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 15),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1E1E2D),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: Row(
+          children: [
+            // রুমের প্রোফাইল ছবি
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    room['image'],
+                    width: 70,
+                    height: 70,
+                    fit: BoxFit.cover,
+                    errorBuilder: (c, e, s) => Container(
+                      width: 70, height: 70, color: Colors.grey[800],
+                      child: const Icon(Icons.image, color: Colors.white),
+                    ),
+                  ),
+                ),
+                if (room['is_locked'])
+                  const Positioned(
+                    bottom: 0,
+                    right: 0,
+                    child: Icon(Icons.lock, color: Colors.amber, size: 20),
+                  )
+              ],
+            ),
+            const SizedBox(width: 15),
+            
+            // রুমের তথ্য
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    room['name'],
+                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    children: [
+                      const Text('🇧🇩 ', style: TextStyle(fontSize: 14)), // ডেমো ফ্ল্যাগ
+                      const Icon(Icons.military_tech, color: Colors.amber, size: 16),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          room['description'],
+                          style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            
+            // কতজন শুনছে
+            Column(
+              children: [
+                const Icon(Icons.graphic_eq, color: Colors.greenAccent, size: 20),
+                const SizedBox(height: 5),
+                Text(
+                  '${room['listeners']}',
+                  style: const TextStyle(color: Colors.greenAccent, fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(width: 10),
+            const Icon(Icons.close, color: Colors.grey, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
