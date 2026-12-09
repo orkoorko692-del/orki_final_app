@@ -27,14 +27,14 @@ class _OrkiAppState extends State<OrkiApp> {
         scaffoldBackgroundColor: const Color(0xFFF5F5F5),
         primaryColor: const Color(0xFF6A0DAD),
         appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: Colors.black),
-        bottomNavigationBarTheme: const BottomNavigationBarThemeData(backgroundColor: Colors.white, selectedItemColor: Colors.purple, unselectedItemColor: Colors.grey),
+        bottomNavigationBarTheme: BottomNavigationBarThemeData(backgroundColor: Colors.white, selectedItemColor: Colors.purple, unselectedItemColor: Colors.grey),
       ),
       darkTheme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF0F091A),
         primaryColor: const Color(0xFF6A0DAD),
         appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF0F091A), foregroundColor: Colors.white),
-        bottomNavigationBarTheme: const BottomNavigationBarThemeData(backgroundColor: Color(0xFF1E1B4B), selectedItemColor: Colors.amber, unselectedItemColor: Colors.grey),
+        bottomNavigationBarTheme: BottomNavigationBarThemeData(backgroundColor: Color(0xFF1E1B4B), selectedItemColor: Colors.amber, unselectedItemColor: Colors.grey),
       ),
       home: const LoginScreen(),
     );
@@ -621,7 +621,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
       backgroundColor: isDark ? const Color(0xFF0F091A) : Colors.grey[200],
       body: Stack(
         children: [
-          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover, opacity: const AlwaysStoppedAnimation(0.1))),
+          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover, opacity: AlwaysStoppedAnimation(0.1))),
           
           SafeArea(
             child: Column(
@@ -871,7 +871,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 5, offset: const Offset(0, 2))]),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(15),
-          child: Image.asset(imagePath, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => const Center(child: Icon(Icons.image_not_supported, color: Colors.red))),
+          child: Image.asset(imagePath, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => Center(child: Icon(Icons.image_not_supported, color: Colors.red))),
         ),
       ),
       const SizedBox(height: 8), 
