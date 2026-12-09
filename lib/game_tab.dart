@@ -7,62 +7,62 @@ class GameTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ৪টি রিয়েল-টাইম গেমের কনফিগারেশন
     final List<Map<String, dynamic>> games = [
       {
-        'roundId': 1, 'gameId': 'fruity_wheel', 'name': 'Fruity Wheel', 'image': 'assets/game_lucky.png',
+        'roundId': 1, 'gameId': 'fruity_wheel', 'name': 'Fruity Wheel', 
+        'image': 'assets/icon_fruity.png',
         'themeColor': Colors.purple,
         'items': [
-          {'name': 'Orange', 'emoji': '🍊', 'multiplier': 5, 'color': Colors.orange},
-          {'name': 'Kiwi', 'emoji': '🥝', 'multiplier': 5, 'color': Colors.lightGreen},
-          {'name': 'Tomato', 'emoji': '🍅', 'multiplier': 5, 'color': Colors.redAccent},
-          {'name': 'Avocado', 'emoji': '🥑', 'multiplier': 45, 'color': Colors.green},
-          {'name': 'Watermelon', 'emoji': '🍉', 'multiplier': 5, 'color': Colors.greenAccent},
-          {'name': 'Lemon', 'emoji': '🍋', 'multiplier': 25, 'color': Colors.yellow},
-          {'name': 'Grapes', 'emoji': '🍇', 'multiplier': 15, 'color': Colors.purpleAccent},
-          {'name': 'Strawberry', 'emoji': '🍓', 'multiplier': 10, 'color': Colors.pinkAccent},
+          {'name': 'Orange', 'image': 'assets/fruit_orange.png', 'multiplier': 5, 'color': Colors.orange},
+          {'name': 'Kiwi', 'image': 'assets/fruit_kiwi.png', 'multiplier': 5, 'color': Colors.lightGreen},
+          {'name': 'Tomato', 'image': 'assets/fruit_tomato.png', 'multiplier': 5, 'color': Colors.redAccent},
+          {'name': 'Avocado', 'image': 'assets/fruit_avocado.png', 'multiplier': 45, 'color': Colors.green},
+          {'name': 'Watermelon', 'image': 'assets/fruit_watermelon.png', 'multiplier': 5, 'color': Colors.greenAccent},
+          {'name': 'Lemon', 'image': 'assets/fruit_lemon.png', 'multiplier': 25, 'color': Colors.yellow},
+          {'name': 'Dates', 'image': 'assets/fruit_dates.png', 'multiplier': 15, 'color': Colors.brown},
+          {'name': 'Pomegranate', 'image': 'assets/fruit_pomegranate.png', 'multiplier': 10, 'color': Colors.red},
         ]
       },
       {
-        'roundId': 2, 'gameId': 'lucky_animals', 'name': 'Lucky Animals', 'image': 'assets/game_pyramid.png',
+        'roundId': 2, 'gameId': 'lucky_animals', 'name': 'Lucky Animals', 'image': 'assets/icon_animals.png',
         'themeColor': Colors.blue,
         'items': [
-          {'name': 'Dog', 'emoji': '🐶', 'multiplier': 5, 'color': Colors.brown},
-          {'name': 'Cat', 'emoji': '🐱', 'multiplier': 5, 'color': Colors.orange},
-          {'name': 'Mouse', 'emoji': '🐭', 'multiplier': 5, 'color': Colors.grey},
-          {'name': 'Hamster', 'emoji': '🐹', 'multiplier': 45, 'color': Colors.amber},
-          {'name': 'Rabbit', 'emoji': '🐰', 'multiplier': 5, 'color': Colors.white},
-          {'name': 'Fox', 'emoji': '🦊', 'multiplier': 25, 'color': Colors.deepOrange},
-          {'name': 'Bear', 'emoji': '🐻', 'multiplier': 15, 'color': Colors.brown},
-          {'name': 'Panda', 'emoji': '🐼', 'multiplier': 10, 'color': Colors.black},
+          {'name': 'Dog', 'image': 'assets/animal_dog.png', 'multiplier': 5, 'color': Colors.brown},
+          {'name': 'Cat', 'image': 'assets/animal_cat.png', 'multiplier': 5, 'color': Colors.orange},
+          {'name': 'Mouse', 'image': 'assets/animal_mouse.png', 'multiplier': 5, 'color': Colors.grey},
+          {'name': 'Hamster', 'image': 'assets/animal_hamster.png', 'multiplier': 45, 'color': Colors.amber},
+          {'name': 'Rabbit', 'image': 'assets/animal_rabbit.png', 'multiplier': 5, 'color': Colors.white},
+          {'name': 'Fox', 'image': 'assets/animal_fox.png', 'multiplier': 25, 'color': Colors.deepOrange},
+          {'name': 'Bear', 'image': 'assets/animal_bear.png', 'multiplier': 15, 'color': Colors.brown},
+          {'name': 'Panda', 'image': 'assets/animal_panda.png', 'multiplier': 10, 'color': Colors.black},
         ]
       },
       {
-        'roundId': 3, 'gameId': 'candy_wheel', 'name': 'Candy Wheel', 'image': 'assets/game_candy.png',
+        'roundId': 3, 'gameId': 'candy_wheel', 'name': 'Candy Wheel', 'image': 'assets/icon_candy.png',
         'themeColor': Colors.pink,
         'items': [
-          {'name': 'Candy', 'emoji': '🍬', 'multiplier': 5, 'color': Colors.pinkAccent},
-          {'name': 'Lollipop', 'emoji': '🍭', 'multiplier': 5, 'color': Colors.purpleAccent},
-          {'name': 'Chocolate', 'emoji': '🍫', 'multiplier': 5, 'color': Colors.brown},
-          {'name': 'Cupcake', 'emoji': '🧁', 'multiplier': 45, 'color': Colors.amber},
-          {'name': 'Donut', 'emoji': '🍩', 'multiplier': 5, 'color': Colors.pink},
-          {'name': 'Cookie', 'emoji': '🍪', 'multiplier': 25, 'color': Colors.orange},
-          {'name': 'Cake', 'emoji': '🍰', 'multiplier': 15, 'color': Colors.white},
-          {'name': 'Pudding', 'emoji': '🍮', 'multiplier': 10, 'color': Colors.yellow},
+          {'name': 'Candy', 'image': 'assets/candy_candy.png', 'multiplier': 5, 'color': Colors.pinkAccent},
+          {'name': 'Lollipop', 'image': 'assets/candy_lollipop.png', 'multiplier': 5, 'color': Colors.purpleAccent},
+          {'name': 'Chocolate', 'image': 'assets/candy_chocolate.png', 'multiplier': 5, 'color': Colors.brown},
+          {'name': 'Cupcake', 'image': 'assets/candy_cupcake.png', 'multiplier': 45, 'color': Colors.amber},
+          {'name': 'Donut', 'image': 'assets/candy_donut.png', 'multiplier': 5, 'color': Colors.pink},
+          {'name': 'Cookie', 'image': 'assets/candy_cookie.png', 'multiplier': 25, 'color': Colors.orange},
+          {'name': 'Cake', 'image': 'assets/candy_cake.png', 'multiplier': 15, 'color': Colors.white},
+          {'name': 'Pudding', 'image': 'assets/candy_pudding.png', 'multiplier': 10, 'color': Colors.yellow},
         ]
       },
       {
-        'roundId': 4, 'gameId': 'diamond_wheel', 'name': 'Diamond Wheel', 'image': 'assets/game_777.png',
+        'roundId': 4, 'gameId': 'diamond_wheel', 'name': 'Diamond Wheel', 'image': 'assets/icon_diamond.png',
         'themeColor': Colors.teal,
         'items': [
-          {'name': 'Diamond', 'emoji': '💎', 'multiplier': 45, 'color': Colors.cyanAccent},
-          {'name': 'Ring', 'emoji': '💍', 'multiplier': 5, 'color': Colors.amberAccent},
-          {'name': 'Crown', 'emoji': '👑', 'multiplier': 15, 'color': Colors.amber},
-          {'name': 'Money', 'emoji': '💰', 'multiplier': 5, 'color': Colors.greenAccent},
-          {'name': 'Dollar', 'emoji': '💵', 'multiplier': 5, 'color': Colors.green},
-          {'name': 'Coin', 'emoji': '🪙', 'multiplier': 25, 'color': Colors.yellow},
-          {'name': 'Gem', 'emoji': '🔮', 'multiplier': 10, 'color': Colors.purpleAccent},
-          {'name': 'Star', 'emoji': '🌟', 'multiplier': 5, 'color': Colors.amber},
+          {'name': 'Ring', 'image': 'assets/diamond_ring.png', 'multiplier': 5, 'color': Colors.amberAccent},
+          {'name': 'Money', 'image': 'assets/diamond_money.png', 'multiplier': 5, 'color': Colors.greenAccent},
+          {'name': 'Dollar', 'image': 'assets/diamond_dollar.png', 'multiplier': 5, 'color': Colors.green},
+          {'name': 'Diamond', 'image': 'assets/diamond_diamond.png', 'multiplier': 45, 'color': Colors.cyanAccent},
+          {'name': 'Star', 'image': 'assets/diamond_star.png', 'multiplier': 5, 'color': Colors.amber},
+          {'name': 'Coin', 'image': 'assets/diamond_coin.png', 'multiplier': 25, 'color': Colors.yellow},
+          {'name': 'Crown', 'image': 'assets/diamond_crown.png', 'multiplier': 15, 'color': Colors.amber},
+          {'name': 'Gem', 'image': 'assets/diamond_gem.png', 'multiplier': 10, 'color': Colors.purpleAccent},
         ]
       },
     ];
@@ -71,7 +71,6 @@ class GameTab extends StatelessWidget {
       color: const Color(0xFF0F0F1A),
       child: Column(
         children: [
-          // টপ ২০ উইনার্স বাটন
           Padding(
             padding: const EdgeInsets.all(15.0),
             child: GestureDetector(
@@ -95,7 +94,6 @@ class GameTab extends StatelessWidget {
             ),
           ),
           
-          // গেমের গ্রিড (শুধু ৪টি গেম)
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -106,46 +104,83 @@ class GameTab extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, crossAxisSpacing: 15, mainAxisSpacing: 15, childAspectRatio: 1.1
+                    crossAxisCount: 2, crossAxisSpacing: 15, mainAxisSpacing: 15, childAspectRatio: 1.0
                   ),
                   itemCount: games.length,
                   itemBuilder: (context, index) {
                     var game = games[index];
-                    return GestureDetector(
-                      onTap: () {
-                        // গেমে ক্লিক করলে রিয়েল-টাইম ইঞ্জিন ওপেন হবে
-                        Navigator.push(
-                          context, 
-                          MaterialPageRoute(builder: (context) => GenericWheelGame(
-                            roundId: game['roundId'],
-                            gameId: game['gameId'],
-                            title: game['name'],
-                            items: game['items'],
-                            themeColor: game['themeColor'],
-                          ))
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15), 
-                                image: DecorationImage(image: AssetImage(game['image']), fit: BoxFit.cover),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(game['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.white), textAlign: TextAlign.center),
-                        ],
-                      ),
-                    );
+                    return _buildGameCard(context, game);
                   },
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  // নতুন উন্নত গেম কার্ড ডিজাইন
+  Widget _buildGameCard(BuildContext context, Map<String, dynamic> game) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context, 
+          MaterialPageRoute(builder: (context) => GenericWheelGame(
+            roundId: game['roundId'],
+            gameId: game['gameId'],
+            title: game['name'],
+            items: game['items'],
+            themeColor: game['themeColor'],
+          ))
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF1E1E2D),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: game['themeColor'].withOpacity(0.5), width: 2),
+          boxShadow: [BoxShadow(color: game['themeColor'].withOpacity(0.2), blurRadius: 10, spreadRadius: 1)],
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                child: Image.asset(
+                  game['image'],
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  // যদি কভার ছবি না পাওয়া যায়, তবে ভেতরের প্রথম ছবিটা বড় করে দেখাবে
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: game['themeColor'].withOpacity(0.2),
+                      padding: const EdgeInsets.all(20),
+                      child: Image.asset(
+                        game['items'][0]['image'],
+                        fit: BoxFit.contain,
+                        errorBuilder: (c, e, s) => Icon(Icons.games, size: 60, color: game['themeColor']),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                color: game['themeColor'].withOpacity(0.3),
+                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+              ),
+              child: Text(
+                game['name'], 
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white), 
+                textAlign: TextAlign.center
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
