@@ -174,7 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'id': '2',
         'name': 'Gaming Zone',
         'image': 'assets/icon_animals.png',
-        'description': 'Let\\'s play games together',
+        'description': "Let's play games together",
         'listeners': 736,
         'is_locked': true,
       },
