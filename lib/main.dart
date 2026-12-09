@@ -57,7 +57,7 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover) ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
+          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover)),
           Positioned.fill(child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black.withOpacity(0.8), Colors.black])))),
           Align(
             alignment: Alignment.bottomCenter,
@@ -125,10 +125,10 @@ class _MainScreenState extends State<MainScreen> {
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
         items: [
-          BottomNavigationBarItem(icon: Image.asset("assets/nav_home.png", width: 30, height: 30), label: 'Home' ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
-          BottomNavigationBarItem(icon: Image.asset("assets/nav_game.png", width: 30, height: 30), label: 'Game' ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
-          BottomNavigationBarItem(icon: Image.asset("assets/nav_message.png", width: 30, height: 30), label: 'Message' ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
-          BottomNavigationBarItem(icon: Image.asset("assets/nav_me.png", width: 30, height: 30), label: 'Me' ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
+          BottomNavigationBarItem(icon: Image.asset("assets/nav_home.png", width: 30, height: 30), label: 'Home'),
+          BottomNavigationBarItem(icon: Image.asset("assets/nav_game.png", width: 30, height: 30), label: 'Game'),
+          BottomNavigationBarItem(icon: Image.asset("assets/nav_message.png", width: 30, height: 30), label: 'Message'),
+          BottomNavigationBarItem(icon: Image.asset("assets/nav_me.png", width: 30, height: 30), label: 'Me'),
         ],
       ),
     );
@@ -262,7 +262,7 @@ class _HomeTabState extends State<HomeTab> {
                       Expanded(
                         child: Stack(
                           children: [
-                            Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Image.asset('assets/bg.jpg', fit: BoxFit.cover)) ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
+                            Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Image.asset('assets/bg.jpg', fit: BoxFit.cover))),
                             Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black.withOpacity(0.7)]))))),
                             Positioned(top: 8, left: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.amber, width: 1.5)), child: Text(room['id'], style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)))),
                             Positioned(top: 8, right: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(15)), child: Row(children: [Icon(Icons.mic, color: Colors.green, size: 14), const SizedBox(width: 4), Text(room['users'], style: const TextStyle(color: Colors.white, fontSize: 12))]))),
@@ -629,7 +629,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
       backgroundColor: isDark ? const Color(0xFF0F091A) : Colors.grey[200],
       body: Stack(
         children: [
-          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover, opacity: AlwaysStoppedAnimation(0.1)) ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
+          Positioned.fill(child: Image.asset('assets/bg.jpg', fit: BoxFit.cover, opacity: AlwaysStoppedAnimation(0.1))),
           
           SafeArea(
             child: Column(
@@ -879,7 +879,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 5, offset: const Offset(0, 2))]),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(15),
-          child: Image.asset(imagePath, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => Center(child: Icon(Icons.image_not_supported, color: Colors.red)) ?? "", errorBuilder: (context, error, stackTrace) { return const Icon(Icons.broken_image, size: 50, color: Colors.white); }),
+          child: Image.asset(imagePath, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => Center(child: Icon(Icons.image_not_supported, color: Colors.red))),
         ),
       ),
       const SizedBox(height: 8), 
