@@ -116,7 +116,7 @@ class _MainScreenState extends State<MainScreen> {
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
-        items: const [
+        items: [
           BottomNavigationBarItem(icon: Image.asset("assets/nav_home.png", width: 30, height: 30), label: 'Home'),
           BottomNavigationBarItem(icon: Image.asset("assets/nav_game.png", width: 30, height: 30), label: 'Game'),
           BottomNavigationBarItem(icon: Image.asset("assets/nav_message.png", width: 30, height: 30), label: 'Message'),
