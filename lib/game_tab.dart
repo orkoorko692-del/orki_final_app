@@ -11,6 +11,13 @@ class GameTab extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
+          const Text('Ludo & Social', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black)),
+          const SizedBox(height: 10),
+          _buildGrid(context, [
+            {'name': 'Ludo', 'image': 'assets/game_ludo.png', 'path': ''},
+            {'name': 'Greedy', 'image': 'assets/game_greedy.png', 'path': ''},
+          ]),
+          const SizedBox(height: 20),
           const Text('Lucky Slots', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black)),
           const SizedBox(height: 10),
           _buildGrid(context, [
@@ -35,7 +42,11 @@ class GameTab extends StatelessWidget {
       itemBuilder: (context, index) {
         return GestureDetector(
           onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => WebGameScreen(title: games[index]['name']!, gamePath: games[index]['path']!)));
+            if (games[index]['path'] != '') {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => WebGameScreen(title: games[index]['name']!, gamePath: games[index]['path']!)));
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${games[index]["name"]} গেমটি খুব শীঘ্রই আসছে!')));
+            }
           },
           child: Column(
             children: [

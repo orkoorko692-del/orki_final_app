@@ -106,7 +106,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final tabs = [
       HomeTab(onRoomEnter: addHistory, history: roomHistory),
-      const const GameTab(),
+      const GameTab(),
       const MessageTab(),
       const MeTab(),
     ];
