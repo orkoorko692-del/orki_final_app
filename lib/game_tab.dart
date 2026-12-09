@@ -7,7 +7,7 @@ class GameTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ৪টি গেমের কনফিগারেশন
+    // ৪টি রিয়েল-টাইম গেমের কনফিগারেশন
     final List<Map<String, dynamic>> games = [
       {
         'roundId': 1, 'gameId': 'fruity_wheel', 'name': 'Fruity Wheel', 'image': 'assets/game_lucky.png',
@@ -71,6 +71,7 @@ class GameTab extends StatelessWidget {
       color: const Color(0xFF0F0F1A),
       child: Column(
         children: [
+          // টপ ২০ উইনার্স বাটন
           Padding(
             padding: const EdgeInsets.all(15.0),
             child: GestureDetector(
@@ -94,11 +95,12 @@ class GameTab extends StatelessWidget {
             ),
           ),
           
+          // গেমের গ্রিড (শুধু ৪টি গেম)
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 15),
               children: [
-                const Text('Lucky Games', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.amber)),
+                const Text('Real-Time Games', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.amber)),
                 const SizedBox(height: 15),
                 GridView.builder(
                   shrinkWrap: true,
@@ -111,6 +113,7 @@ class GameTab extends StatelessWidget {
                     var game = games[index];
                     return GestureDetector(
                       onTap: () {
+                        // গেমে ক্লিক করলে রিয়েল-টাইম ইঞ্জিন ওপেন হবে
                         Navigator.push(
                           context, 
                           MaterialPageRoute(builder: (context) => GenericWheelGame(
