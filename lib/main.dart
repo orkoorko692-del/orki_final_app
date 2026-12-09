@@ -257,7 +257,7 @@ class _HomeTabState extends State<HomeTab> {
                             Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Image.asset('assets/bg.jpg', fit: BoxFit.cover))),
                             Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black.withOpacity(0.7)]))))),
                             Positioned(top: 8, left: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.amber, width: 1.5)), child: Text(room['id'], style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)))),
-                            Positioned(top: 8, right: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(15)), child: Row(children: [const Icon(Icons.mic, color: Colors.green, size: 14), const SizedBox(width: 4), Text(room['users'], style: const TextStyle(color: Colors.white, fontSize: 12))]))),
+                            Positioned(top: 8, right: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(15)), child: Row(children: [Icon(Icons.mic, color: Colors.green, size: 14), const SizedBox(width: 4), Text(room['users'], style: const TextStyle(color: Colors.white, fontSize: 12))]))),
                           ],
                         ),
                       ),
@@ -298,7 +298,7 @@ class _HomeTabState extends State<HomeTab> {
                 shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), itemCount: widget.history.length,
                 itemBuilder: (context, index) => Card(
                   margin: const EdgeInsets.only(bottom: 10),
-                  child: ListTile(leading: const Icon(Icons.history, color: Colors.purpleAccent), title: Text(widget.history[index]), trailing: const Icon(Icons.arrow_forward_ios, size: 14)),
+                  child: ListTile(leading: Icon(Icons.history, color: Colors.purpleAccent), title: Text(widget.history[index]), trailing: Icon(Icons.arrow_forward_ios, size: 14)),
                 ),
               )
         ],
@@ -382,7 +382,7 @@ class MeTab extends StatelessWidget {
                         Row(children: [
                           Text("ORKO", style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 22, fontWeight: FontWeight.bold)),
                           const SizedBox(width: 5),
-                          const Icon(Icons.verified, color: Colors.blue, size: 16),
+                          Icon(Icons.verified, color: Colors.blue, size: 16),
                         ]),
                         const SizedBox(height: 5),
                         Row(children: [
@@ -393,7 +393,7 @@ class MeTab extends StatelessWidget {
                       ],
                     ),
                   ),
-                  IconButton(icon: const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 18), onPressed: () {}),
+                  IconButton(icon: Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 18), onPressed: () {}),
                 ],
               ),
             ),
@@ -431,8 +431,8 @@ class MeTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Row(children: [const Icon(Icons.account_balance_wallet, color: Colors.orange), const SizedBox(width: 10), Text('Wallet', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 16, fontWeight: FontWeight.bold))]),
-                    const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                    Row(children: [Icon(Icons.account_balance_wallet, color: Colors.orange), const SizedBox(width: 10), Text('Wallet', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 16, fontWeight: FontWeight.bold))]),
+                    Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                   ]),
                   const SizedBox(height: 15),
                   Row(
@@ -502,7 +502,7 @@ class MeTab extends StatelessWidget {
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           if (trailingIcon != null) Icon(trailingIcon, color: Colors.amber, size: 20),
           const SizedBox(width: 5),
-          const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
+          Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
         ]),
         onTap: onTap ?? () {},
       ),
@@ -549,7 +549,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           
           _buildSwitchItem('Message Notification', isMsgNotifOn, (val) => setState(() => isMsgNotifOn = val), textColor),
           
-          _buildListItem('Received Gift notification', textColor, trailing: Row(mainAxisSize: MainAxisSize.min, children: [const Text('Off', style: TextStyle(color: Colors.grey)), const SizedBox(width: 5), const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)])),
+          _buildListItem('Received Gift notification', textColor, trailing: Row(mainAxisSize: MainAxisSize.min, children: [const Text('Off', style: TextStyle(color: Colors.grey)), const SizedBox(width: 5), Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey)])),
           
           _buildSwitchItem('Only the people you followed can go after you', isFollowedOnlyOn, (val) => setState(() => isFollowedOnlyOn = val), textColor),
           
@@ -710,7 +710,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
         errorBuilder: (context, error, stackTrace) => Container(
           width: 45, height: 45,
           decoration: BoxDecoration(color: Colors.red.withOpacity(0.3), shape: BoxShape.circle),
-          child: const Icon(Icons.image_not_supported, color: Colors.red, size: 24),
+          child: Icon(Icons.image_not_supported, color: Colors.red, size: 24),
         ),
       ),
     );
@@ -738,9 +738,9 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          GestureDetector(onTap: () => _showRoomMenu(isDark), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24))),
+          GestureDetector(onTap: () => _showRoomMenu(isDark), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24))),
           const SizedBox(width: 10),
-          GestureDetector(onTap: () => Navigator.pop(context), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: const Icon(Icons.close, color: Colors.white, size: 20))),
+          GestureDetector(onTap: () => Navigator.pop(context), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: Icon(Icons.close, color: Colors.white, size: 20))),
         ],
       ),
     );
@@ -813,14 +813,14 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
           const SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => Navigator.pop(context), 
-            icon: const Icon(Icons.card_giftcard, color: Colors.white), 
+            icon: Icon(Icons.card_giftcard, color: Colors.white), 
             label: const Text('Send Gifts', style: TextStyle(color: Colors.white)), 
             style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)))
           ),
           const Spacer(),
           Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-            IconButton(icon: const Icon(Icons.mic_off, color: Colors.white, size: 30), onPressed: () => Navigator.pop(context)),
-            IconButton(icon: const Icon(Icons.exit_to_app, color: Colors.redAccent, size: 30), onPressed: () { setState(() => mySeat = -1); Navigator.pop(context); }),
+            IconButton(icon: Icon(Icons.mic_off, color: Colors.white, size: 30), onPressed: () => Navigator.pop(context)),
+            IconButton(icon: Icon(Icons.exit_to_app, color: Colors.redAccent, size: 30), onPressed: () { setState(() => mySeat = -1); Navigator.pop(context); }),
           ]),
         ]),
       );
@@ -900,7 +900,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
                   const Text('Sound & Effect', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 20),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-                    Column(children: [const Icon(Icons.mic, color: Colors.white, size: 30), const SizedBox(height: 5), Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
+                    Column(children: [Icon(Icons.mic, color: Colors.white, size: 30), const SizedBox(height: 5), Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
                     Column(children: [Icon(Icons.hearing_disabled, color: isNoiseReductionOn ? Colors.green : Colors.grey, size: 30), const SizedBox(height: 5), Text('Noise Reduction', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
                   ]),
                   const SizedBox(height: 15), const Divider(color: Colors.grey, height: 1), const SizedBox(height: 10),
@@ -945,7 +945,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
           Expanded(child: GridView.count(crossAxisCount: 4, mainAxisSpacing: 10, crossAxisSpacing: 10, children: List.generate(8, (index) => Container(
             decoration: BoxDecoration(color: isDark ? Colors.black26 : Colors.grey[200], borderRadius: BorderRadius.circular(10)),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              const Icon(Icons.card_giftcard, color: Colors.amber, size: 30),
+              Icon(Icons.card_giftcard, color: Colors.amber, size: 30),
               const SizedBox(height: 5), Text('${(index + 1) * 300000}', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 10)),
             ]),
           )))),
@@ -965,7 +965,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
           ])),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: TextField(decoration: InputDecoration(hintText: 'Search user ID', prefixIcon: const Icon(Icons.search), filled: true, fillColor: isDark ? Colors.black26 : Colors.grey[200], border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none))),
+            child: TextField(decoration: InputDecoration(hintText: 'Search user ID', prefixIcon: Icon(Icons.search), filled: true, fillColor: isDark ? Colors.black26 : Colors.grey[200], border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none))),
           ),
           const SizedBox(height: 10),
           Expanded(child: ListView.builder(controller: scrollController, itemCount: 10, itemBuilder: (context, index) {
@@ -1004,7 +1004,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
         Text('Room Settings', style: TextStyle(color: isDark ? Colors.white : Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
         SwitchListTile(title: Text('Only members can enter', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: false, onChanged: (v) {}),
         SwitchListTile(title: Text('Permission for guest mic', style: TextStyle(color: isDark ? Colors.white : Colors.black)), value: true, onChanged: (v) {}),
-        ListTile(title: Text('Password', style: TextStyle(color: isDark ? Colors.white : Colors.black)), trailing: const Icon(Icons.arrow_forward_ios, size: 16), onTap: () {}),
+        ListTile(title: Text('Password', style: TextStyle(color: isDark ? Colors.white : Colors.black)), trailing: Icon(Icons.arrow_forward_ios, size: 16), onTap: () {}),
       ]));
     });
   }
