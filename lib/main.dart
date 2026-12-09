@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'game_tab.dart';
 import 'dart:async';
 
 void main() {
@@ -105,7 +106,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final tabs = [
       HomeTab(onRoomEnter: addHistory, history: roomHistory),
-      const Center(child: Text('Video Tab Coming Soon')),
+      const const GameTab(),
       const MessageTab(),
       const MeTab(),
     ];
