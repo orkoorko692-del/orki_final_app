@@ -8,25 +8,9 @@ environment:
 
 dependencies:
   flutter:
-  assets:
-    - assets/
-    - assets/game/slot/
-    - assets/game/fruit/
-    - assets/game/pyramid/
-    - assets/game/triple7/
-    - assets/game/candy/
-    - assets/game/foodie/
     sdk: flutter
   cupertino_icons: ^1.0.2
   webview_flutter: ^4.4.0
-  assets:
-    - assets/
-    - assets/game/slot/
-    - assets/game/fruit/
-    - assets/game/pyramid/
-    - assets/game/triple7/
-    - assets/game/candy/
-    - assets/game/foodie/
 
 dev_dependencies:
   flutter_test:
@@ -34,6 +18,7 @@ dev_dependencies:
   flutter_lints: ^2.0.0
 
 flutter:
+  uses-material-design: true
   assets:
     - assets/
     - assets/game/slot/
@@ -42,8 +27,3 @@ flutter:
     - assets/game/triple7/
     - assets/game/candy/
     - assets/game/foodie/
-  uses-material-design: true
-  assets:
-    - assets/
-    - assets/game/slot/
-    - assets/game/fruit/
