@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'me_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'game_tab.dart';
 import 'dart:async';
