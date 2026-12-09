@@ -58,7 +58,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget _buildSection(List<Widget> children) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: Colors.black87, borderRadius: BorderRadius.circular(12)),
       child: Column(children: children),
     );
   }

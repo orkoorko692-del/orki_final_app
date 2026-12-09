@@ -29,7 +29,7 @@ class ModernProfilePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Container(
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                    decoration: BoxDecoration(color: Colors.black87, borderRadius: BorderRadius.circular(16)),
                     child: Column(
                       children: [
                         _buildListItem(icon: Icons.shield, iconColor: Colors.orange, title: 'Family'),
@@ -97,7 +97,7 @@ class ModernProfilePage extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(color: Colors.purple, borderRadius: BorderRadius.circular(10)),
-                        child: const Text('Lord', style: TextStyle(color: Colors.white, fontSize: 10)),
+                        child: const Text('Lord', style: TextStyle(color: Colors.black87, fontSize: 10)),
                       )
                     ],
                   )
@@ -134,7 +134,7 @@ class ModernProfilePage extends StatelessWidget {
   Widget _buildWalletSection() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: Colors.black87, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -163,7 +163,7 @@ class ModernProfilePage extends StatelessWidget {
                     children: [
                       Text('SVIP', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
                       SizedBox(height: 4),
-                      Text('Check now >', style: TextStyle(color: Colors.white, fontSize: 12)),
+                      Text('Check now >', style: TextStyle(color: Colors.black87, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -182,7 +182,7 @@ class ModernProfilePage extends StatelessWidget {
                     children: [
                       Text('Aristocracy', style: TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold)),
                       SizedBox(height: 4),
-                      Text('Join now >', style: TextStyle(color: Colors.white, fontSize: 12)),
+                      Text('Join now >', style: TextStyle(color: Colors.black87, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -208,7 +208,7 @@ class ModernProfilePage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(10)),
-      child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+      child: Text(text, style: const TextStyle(color: Colors.black87, fontSize: 10, fontWeight: FontWeight.bold)),
     );
   }
 

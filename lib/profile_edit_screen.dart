@@ -130,7 +130,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               : ElevatedButton(
                   onPressed: _saveProfile,
                   style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50), backgroundColor: Colors.blue),
-                  child: const Text('Save', style: TextStyle(color: Colors.white)),
+                  child: const Text('Save', style: TextStyle(color: Colors.black87)),
                 ),
           ],
         ),

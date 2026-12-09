@@ -178,7 +178,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
           height: MediaQuery.of(context).size.height * 0.65,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF2D1457), Color(0xFF1A0B2E)],
+              colors: [const Color(0xFFE1BEE7), Color(0xFF1A0B2E)],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -282,11 +282,11 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A1A1A),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text(widget.title, style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 22)),
-        backgroundColor: const Color(0xFF2D1457),
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: const Color(0xFFE1BEE7),
+        iconTheme: const IconThemeData(color: Colors.black87),
         centerTitle: true,
       ),
       body: Column(
@@ -313,7 +313,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2D1457),
+                  color: const Color(0xFFE1BEE7),
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(color: Colors.amber, width: 3),
                 ),
@@ -331,7 +331,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 20),
             decoration: const BoxDecoration(
-              color: Color(0xFF2D1457),
+              color: const Color(0xFFE1BEE7),
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: Row(
@@ -407,7 +407,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
                   padding: const EdgeInsets.all(8.0),
                   child: _buildItemDisplay(item, 45),
                 ),
-                Text('${item['multiplier'] ?? 0} Times', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                Text('${item['multiplier'] ?? 0} Times', style: const TextStyle(color: Colors.black87, fontWeight: FontWeight.bold, fontSize: 12)),
               ],
             ),
           ),
@@ -417,7 +417,7 @@ class _GenericWheelGameState extends State<GenericWheelGame> {
               right: 10,
               child: Icon(
                 Icons.touch_app, 
-                color: Colors.white, 
+                color: Colors.black87, 
                 size: 35,
                 shadows: [Shadow(color: Colors.amber, blurRadius: 15)],
               ),

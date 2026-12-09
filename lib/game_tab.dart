@@ -68,7 +68,7 @@ class GameTab extends StatelessWidget {
     ];
 
     return Container(
-      color: const Color(0xFF0F0F1A),
+      color: Colors.black87,
       child: Column(
         children: [
           Padding(
@@ -136,7 +136,7 @@ class GameTab extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1E1E2D),
+          color: const Color(0xFFF5F5F5),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: game['themeColor'].withOpacity(0.5), width: 2),
           boxShadow: [BoxShadow(color: game['themeColor'].withOpacity(0.2), blurRadius: 10, spreadRadius: 1)],
@@ -173,7 +173,7 @@ class GameTab extends StatelessWidget {
               ),
               child: Text(
                 game['name'] as String? ?? 'Game', 
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white), 
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.black87), 
                 textAlign: TextAlign.center
               ),
             ),

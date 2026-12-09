@@ -39,11 +39,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1A),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text('Top 20 Winners', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF1E1E2D),
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: const Color(0xFFF5F5F5),
+        iconTheme: const IconThemeData(color: Colors.black87),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator(color: Colors.amber))
@@ -56,7 +56,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
-                    color: index == 0 ? Colors.amber.withOpacity(0.2) : const Color(0xFF1E1E2D),
+                    color: index == 0 ? Colors.amber.withOpacity(0.2) : const Color(0xFFF5F5F5),
                     borderRadius: BorderRadius.circular(15),
                     border: Border.all(color: index == 0 ? Colors.amber : Colors.transparent),
                   ),
@@ -67,11 +67,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       CircleAvatar(
                         backgroundColor: Colors.grey,
                         backgroundImage: user['avatar_url'] != null ? NetworkImage(user['avatar_url']) : null,
-                        child: user['avatar_url'] == null ? const Icon(Icons.person, color: Colors.white) : null,
+                        child: user['avatar_url'] == null ? const Icon(Icons.person, color: Colors.black87) : null,
                       ),
                       const SizedBox(width: 15),
                       Expanded(
-                        child: Text(user['name'] ?? 'Unknown', style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                        child: Text(user['name'] ?? 'Unknown', style: const TextStyle(color: Colors.black87, fontSize: 16, fontWeight: FontWeight.bold)),
                       ),
                       Text('🪙 ${user['total_won'] ?? 0}', style: const TextStyle(color: Colors.greenAccent, fontSize: 16, fontWeight: FontWeight.bold)),
                     ],

@@ -44,6 +44,7 @@ class _OrkiAppState extends State<OrkiApp> {
         appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF0F091A), foregroundColor: Colors.white),
         bottomNavigationBarTheme: BottomNavigationBarThemeData(backgroundColor: Color(0xFF1E1B4B), selectedItemColor: Colors.amber, unselectedItemColor: Colors.grey),
       ),
+      theme: ThemeData.light(),
       home: const LoginScreen(),
     );
   }
@@ -221,7 +222,7 @@ class _HomeTabState extends State<HomeTab> {
               controller: _pageController, itemCount: events.length, onPageChanged: (index) => setState(() => _currentBannerPage = index),
               itemBuilder: (context, index) => Container(
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), gradient: const LinearGradient(colors: [Color(0xFF00BCD4), Color(0xFF3F51B5)]), boxShadow: [BoxShadow(color: const Color(0xFF00BCD4).withOpacity(0.3), blurRadius: 15, offset: const Offset(0, 5))]),
-                child: Center(child: Text(events[index], style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold))),
+                child: Center(child: Text(events[index], style: const TextStyle(color: Colors.black87, fontSize: 20, fontWeight: FontWeight.bold))),
               ),
             ),
           ),
@@ -265,7 +266,7 @@ class _HomeTabState extends State<HomeTab> {
                             Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Image.asset('assets/bg.jpg', fit: BoxFit.cover))),
                             Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(15), child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black.withOpacity(0.7)]))))),
                             Positioned(top: 8, left: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.amber, width: 1.5)), child: Text(room['id'], style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 12)))),
-                            Positioned(top: 8, right: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(15)), child: Row(children: [Icon(Icons.mic, color: Colors.green, size: 14), const SizedBox(width: 4), Text(room['users'], style: const TextStyle(color: Colors.white, fontSize: 12))]))),
+                            Positioned(top: 8, right: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), borderRadius: BorderRadius.circular(15)), child: Row(children: [Icon(Icons.mic, color: Colors.green, size: 14), const SizedBox(width: 4), Text(room['users'], style: const TextStyle(color: Colors.black87, fontSize: 12))]))),
                           ],
                         ),
                       ),
@@ -294,7 +295,7 @@ class _HomeTabState extends State<HomeTab> {
             child: Container(
               width: double.infinity, height: 60,
               decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF6A0DAD), Color(0xFF9B30FF)]), borderRadius: BorderRadius.circular(15), boxShadow: [BoxShadow(color: const Color(0xFF6A0DAD).withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 5))]),
-              child: const Center(child: Text('+ Create New Room', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold))),
+              child: const Center(child: Text('+ Create New Room', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold))),
             ),
           ),
           const SizedBox(height: 30),
@@ -327,7 +328,7 @@ class _HomeTabState extends State<HomeTab> {
       width: 105, height: 75,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), gradient: LinearGradient(colors: colors), boxShadow: [BoxShadow(color: colors.first.withOpacity(0.4), blurRadius: 10)]),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(title, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+        Text(title, style: const TextStyle(color: Colors.black87, fontSize: 11, fontWeight: FontWeight.bold)),
         const SizedBox(height: 5),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           _buildAvatar('assets/bg.jpg'), Transform.translate(offset: const Offset(-10, 0), child: _buildAvatar('assets/bg.jpg')), Transform.translate(offset: const Offset(-20, 0), child: _buildAvatar('assets/bg.jpg'))
@@ -335,7 +336,7 @@ class _HomeTabState extends State<HomeTab> {
       ]),
     );
   }
-  Widget _buildAvatar(String image) => Container(width: 25, height: 25, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5), image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover)));
+  Widget _buildAvatar(String image) => Container(width: 25, height: 25, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.black87, width: 1.5), image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover)));
 }
 
 // ---------------- MESSAGE TAB ----------------
@@ -394,7 +395,7 @@ class MeTab extends StatelessWidget {
                         ]),
                         const SizedBox(height: 5),
                         Row(children: [
-                          Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: Colors.purple[800], borderRadius: BorderRadius.circular(10)), child: const Text('Lord', style: TextStyle(color: Colors.white, fontSize: 10))),
+                          Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: Colors.purple[800], borderRadius: BorderRadius.circular(10)), child: const Text('Lord', style: TextStyle(color: Colors.black87, fontSize: 10))),
                           const SizedBox(width: 10),
                           const Text('ID: 256711', style: TextStyle(color: Colors.grey, fontSize: 12)),
                         ]),
@@ -450,7 +451,7 @@ class MeTab extends StatelessWidget {
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF4E342E), Color(0xFF8D6E63)]), borderRadius: BorderRadius.circular(10)),
                           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('SVIP', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)), Row(children: [Text('Check now ', style: TextStyle(color: Colors.white70, fontSize: 10)), Icon(Icons.check_circle, color: Colors.amber, size: 10)])]),
+                            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('SVIP', style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold)), Row(children: [Text('Check now ', style: TextStyle(color: Colors.black54, fontSize: 10)), Icon(Icons.check_circle, color: Colors.amber, size: 10)])]),
                             Container(width: 30, height: 30, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.amber)),
                           ]),
                         ),
@@ -461,7 +462,7 @@ class MeTab extends StatelessWidget {
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF1B5E20), Color(0xFF4CAF50)]), borderRadius: BorderRadius.circular(10)),
                           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Aristocracy', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)), Row(children: [Text('Join now ', style: TextStyle(color: Colors.white70, fontSize: 10)), Icon(Icons.check_circle, color: Colors.amber, size: 10)])]),
+                            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Aristocracy', style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold)), Row(children: [Text('Join now ', style: TextStyle(color: Colors.black54, fontSize: 10)), Icon(Icons.check_circle, color: Colors.amber, size: 10)])]),
                             Container(width: 30, height: 30, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red)),
                           ]),
                         ),
@@ -536,7 +537,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF0F091A) : Colors.white;
     final textColor = isDark ? Colors.white : Colors.black;
-    final dividerColor = isDark ? Colors.grey[800] : Colors.grey[200];
+    final dividerColor = isDark ? Colors.grey[300] : Colors.grey[200];
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -741,14 +742,14 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
             onTap: () => _showUserList(isDark),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(color: Colors.black45, borderRadius: BorderRadius.circular(15)),
-              child: const Row(children: [Icon(Icons.people, color: Colors.greenAccent, size: 14), SizedBox(width: 4), Text('241', style: TextStyle(color: Colors.white, fontSize: 12))]),
+              decoration: BoxDecoration(color: Colors.black12, borderRadius: BorderRadius.circular(15)),
+              child: const Row(children: [Icon(Icons.people, color: Colors.greenAccent, size: 14), SizedBox(width: 4), Text('241', style: TextStyle(color: Colors.black87, fontSize: 12))]),
             ),
           ),
           const SizedBox(width: 10),
-          GestureDetector(onTap: () => _showRoomMenu(isDark), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24))),
+          GestureDetector(onTap: () => _showRoomMenu(isDark), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black12), child: Icon(Icons.keyboard_arrow_up, color: Colors.black87, size: 24))),
           const SizedBox(width: 10),
-          GestureDetector(onTap: () => Navigator.pop(context), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black45), child: Icon(Icons.close, color: Colors.white, size: 20))),
+          GestureDetector(onTap: () => Navigator.pop(context), child: Container(padding: const EdgeInsets.all(5), decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.black12), child: Icon(Icons.close, color: Colors.black87, size: 20))),
         ],
       ),
     );
@@ -765,7 +766,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
             Container(
               width: 55, height: 55,
               decoration: BoxDecoration(shape: BoxShape.circle, color: isMe ? Colors.purpleAccent : Colors.black, image: isMe ? null : const DecorationImage(image: AssetImage('assets/bg.jpg'), fit: BoxFit.cover)),
-              child: isMe ? Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.white, size: 30) : null,
+              child: isMe ? Icon(isMicOn ? Icons.mic : Icons.mic_off, color: Colors.black87, size: 30) : null,
             ),
           ]),
           const SizedBox(height: 5),
@@ -778,7 +779,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   // --- MODALS ---
   
   void _showRoomMenu(bool isDark) {
-    showModalBottomSheet(context: context, backgroundColor: Colors.black.withOpacity(0.9), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+    showModalBottomSheet(context: context, backgroundColor: Colors.white.withOpacity(0.9), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return Padding(
         padding: const EdgeInsets.all(20),
         child: Wrap(spacing: 30, runSpacing: 30, alignment: WrapAlignment.center, children: [
@@ -793,8 +794,8 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
     return GestureDetector(
       onTap: onTap ?? () {},
       child: Column(children: [
-        Container(padding: const EdgeInsets.all(15), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.green), child: Icon(icon, color: Colors.white, size: 30)),
-        const SizedBox(height: 8), Text(label, style: const TextStyle(color: Colors.white, fontSize: 14)),
+        Container(padding: const EdgeInsets.all(15), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.green), child: Icon(icon, color: Colors.black87, size: 30)),
+        const SizedBox(height: 8), Text(label, style: const TextStyle(color: Colors.black87, fontSize: 14)),
       ]),
     );
   }
@@ -810,7 +811,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   }
 
   void _showProfilePopup(bool isDark) {
-    showModalBottomSheet(context: context, backgroundColor: Colors.black.withOpacity(0.85), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
+    showModalBottomSheet(context: context, backgroundColor: Colors.white.withOpacity(0.85), shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))), builder: (context) {
       return Container(
         padding: const EdgeInsets.all(20), height: 350,
         child: Column(children: [
@@ -821,13 +822,13 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
           const SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => Navigator.pop(context), 
-            icon: Icon(Icons.card_giftcard, color: Colors.white), 
-            label: const Text('Send Gifts', style: TextStyle(color: Colors.white)), 
+            icon: Icon(Icons.card_giftcard, color: Colors.black87), 
+            label: const Text('Send Gifts', style: TextStyle(color: Colors.black87)), 
             style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)))
           ),
           const Spacer(),
           Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-            IconButton(icon: Icon(Icons.mic_off, color: Colors.white, size: 30), onPressed: () => Navigator.pop(context)),
+            IconButton(icon: Icon(Icons.mic_off, color: Colors.black87, size: 30), onPressed: () => Navigator.pop(context)),
             IconButton(icon: Icon(Icons.exit_to_app, color: Colors.redAccent, size: 30), onPressed: () { setState(() => mySeat = -1); Navigator.pop(context); }),
           ]),
         ]),
@@ -905,10 +906,10 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, 
                 children: [
-                  const Text('Sound & Effect', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                  const Text('Sound & Effect', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 20),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-                    Column(children: [Icon(Icons.mic, color: Colors.white, size: 30), const SizedBox(height: 5), Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
+                    Column(children: [Icon(Icons.mic, color: Colors.black87, size: 30), const SizedBox(height: 5), Text('Mic', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
                     Column(children: [Icon(Icons.hearing_disabled, color: isNoiseReductionOn ? Colors.green : Colors.grey, size: 30), const SizedBox(height: 5), Text('Noise Reduction', style: TextStyle(color: Colors.grey[400], fontSize: 12))]),
                   ]),
                   const SizedBox(height: 15), const Divider(color: Colors.grey, height: 1), const SizedBox(height: 10),
@@ -928,7 +929,7 @@ class _VoiceRoomScreenState extends State<VoiceRoomScreen> {
   Widget _buildEffectToggle(String title, bool currentValue, Function(bool) onChanged, {String? subtitle}) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16)),
+      title: Text(title, style: const TextStyle(color: Colors.black87, fontSize: 16)),
       subtitle: subtitle != null ? Text(subtitle, style: const TextStyle(color: Colors.grey, fontSize: 12)) : null,
       trailing: Switch(value: currentValue, onChanged: onChanged, activeColor: Colors.white, activeTrackColor: Colors.green, inactiveThumbColor: Colors.white, inactiveTrackColor: Colors.grey[700]),
     );

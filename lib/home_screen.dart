@@ -61,20 +61,20 @@ class _HomeScreenState extends State<HomeScreen> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: const Color(0xFF0F0F1A),
+        backgroundColor: Colors.white,
         appBar: AppBar(
-          backgroundColor: const Color(0xFF0F0F1A),
+          backgroundColor: Colors.white,
           elevation: 0,
           title: Row(
             children: const [
-              Text('Mine', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+              Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.bold)),
               SizedBox(width: 20),
               Text('Hot', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
-            IconButton(icon: const Icon(Icons.search, color: Colors.white), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.menu, color: Colors.white), onPressed: () {}),
+            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
+            IconButton(icon: const Icon(Icons.menu, color: Colors.black87), onPressed: () {}),
           ],
         ),
         body: Column(
@@ -94,10 +94,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Center(
                     child: _isCreating
-                        ? const CircularProgressIndicator(color: Colors.white)
+                        ? const CircularProgressIndicator(color: Colors.black87)
                         : const Text(
                             '+ Create New Room',
-                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                            style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold),
                           ),
                   ),
                 ),
@@ -201,7 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
         margin: const EdgeInsets.only(bottom: 15),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E1E2D),
+          color: const Color(0xFFF5F5F5),
           borderRadius: BorderRadius.circular(15),
         ),
         child: Row(
@@ -217,8 +217,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     height: 70,
                     fit: BoxFit.cover,
                     errorBuilder: (c, e, s) => Container(
-                      width: 70, height: 70, color: Colors.grey[800],
-                      child: const Icon(Icons.image, color: Colors.white),
+                      width: 70, height: 70, color: Colors.grey[300],
+                      child: const Icon(Icons.image, color: Colors.black87),
                     ),
                   ),
                 ),
@@ -239,7 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     room['name'],
-                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                    style: const TextStyle(color: Colors.black87, fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 5),
                   Row(

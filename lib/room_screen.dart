@@ -62,23 +62,23 @@ class _RoomScreenState extends State<RoomScreen> {
                         children: [
                           const Icon(Icons.people, color: Colors.greenAccent, size: 20),
                           const SizedBox(width: 5),
-                          const Text('241', style: TextStyle(color: Colors.white, fontSize: 16)),
+                          const Text('241', style: TextStyle(color: Colors.black87, fontSize: 16)),
                           const SizedBox(width: 15),
                           CircleAvatar(
-                            backgroundColor: Colors.black45,
+                            backgroundColor: Colors.white12,
                             radius: 18,
                             child: IconButton(
-                              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 20),
+                              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.black87, size: 20),
                               onPressed: () {},
                               padding: EdgeInsets.zero,
                             ),
                           ),
                           const SizedBox(width: 10),
                           CircleAvatar(
-                            backgroundColor: Colors.black45,
+                            backgroundColor: Colors.white12,
                             radius: 18,
                             child: IconButton(
-                              icon: const Icon(Icons.close, color: Colors.white, size: 20),
+                              icon: const Icon(Icons.close, color: Colors.black87, size: 20),
                               onPressed: () => Navigator.pop(context),
                               padding: EdgeInsets.zero,
                             ),
@@ -128,7 +128,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Row(
                     children: const [
-                      Text('All', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('All', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
                       SizedBox(width: 20),
                       Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 18)),
                       Spacer(),
@@ -146,7 +146,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   child: const Center(
                     child: Text(
                       'Welcome to Orki. Please respect each other and chat in a decent manner.',
-                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                      style: TextStyle(color: Colors.black54, fontSize: 14),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -214,10 +214,10 @@ class _RoomScreenState extends State<RoomScreen> {
             ),
             CircleAvatar(
               radius: 35,
-              backgroundColor: isActive ? Colors.purpleAccent : Colors.black45,
+              backgroundColor: isActive ? Colors.purpleAccent : Colors.black12,
               backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
               child: imagePath == null 
-                  ? const Icon(Icons.mic_off, color: Colors.white, size: 30) 
+                  ? const Icon(Icons.mic_off, color: Colors.black87, size: 30) 
                   : null,
             ),
             if (isHost)

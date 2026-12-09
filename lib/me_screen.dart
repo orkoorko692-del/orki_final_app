@@ -30,7 +30,7 @@ class _MeScreenState extends State<MeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F1A), // ডার্ক থিম
+      backgroundColor: Colors.white, // ডার্ক থিম
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
@@ -52,14 +52,14 @@ class _MeScreenState extends State<MeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(userData?['name'] ?? 'Loading...', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                        Text(userData?['name'] ?? 'Loading...', style: const TextStyle(color: Colors.black87, fontSize: 22, fontWeight: FontWeight.bold)),
                         const SizedBox(height: 5),
                         Row(
                           children: [
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(color: Colors.purple, borderRadius: BorderRadius.circular(10)),
-                              child: Text('VIP ${userData?['vip_level'] ?? 1}', style: const TextStyle(color: Colors.white, fontSize: 12)),
+                              child: Text('VIP ${userData?['vip_level'] ?? 1}', style: const TextStyle(color: Colors.black87, fontSize: 12)),
                             ),
                             const SizedBox(width: 10),
                             Text('ID: ${userData?['id']?.substring(0, 6) ?? '...'}', style: const TextStyle(color: Colors.grey)),
@@ -69,7 +69,7 @@ class _MeScreenState extends State<MeScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.arrow_forward_ios, color: Colors.white),
+                    icon: const Icon(Icons.arrow_forward_ios, color: Colors.black87),
                     onPressed: () async {
                       final result = await Navigator.push(context, MaterialPageRoute(builder: (context) => const ProfileEditScreen()));
                       if (result == true) { _fetchUserData(); }
@@ -80,7 +80,7 @@ class _MeScreenState extends State<MeScreen> {
               const SizedBox(height: 30),
               Container(
                 padding: const EdgeInsets.all(15),
-                decoration: BoxDecoration(color: const Color(0xFF1E1E2D), borderRadius: BorderRadius.circular(15)),
+                decoration: BoxDecoration(color: const Color(0xFFF5F5F5), borderRadius: BorderRadius.circular(15)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -88,7 +88,7 @@ class _MeScreenState extends State<MeScreen> {
                       children: [
                         Icon(Icons.wallet, color: Colors.orange),
                         SizedBox(width: 10),
-                        Text('Wallet', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                        Text('Wallet', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
                       ],
                     ),
                     Text('🪙 ${userData?['coins'] ?? 0}', style: const TextStyle(color: Colors.amber, fontSize: 18, fontWeight: FontWeight.bold)),
