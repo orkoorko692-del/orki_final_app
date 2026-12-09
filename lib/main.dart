@@ -27,11 +27,11 @@ class _OrkiAppState extends State<OrkiApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData.light(),
       debugShowCheckedModeBanner: false,
       title: 'Orki Voice Party',
       themeMode: _themeMode,
-      theme: ThemeData(
-        brightness: Brightness.light,
+      
         scaffoldBackgroundColor: const Color(0xFFF5F5F5),
         primaryColor: const Color(0xFF6A0DAD),
         appBarTheme: const AppBarTheme(backgroundColor: Colors.white, foregroundColor: Colors.black),
@@ -44,7 +44,7 @@ class _OrkiAppState extends State<OrkiApp> {
         appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF0F091A), foregroundColor: Colors.white),
         bottomNavigationBarTheme: BottomNavigationBarThemeData(backgroundColor: Color(0xFF1E1B4B), selectedItemColor: Colors.amber, unselectedItemColor: Colors.grey),
       ),
-      theme: ThemeData.light(),
+      
       home: const LoginScreen(),
     );
   }
