@@ -11,7 +11,7 @@ class FruitLotteryGame extends StatefulWidget {
 }
 
 class _FruitLotteryGameState extends State<FruitLotteryGame> {
-  int _balance = 10000000; // ডেমো ব্যালেন্স
+  int _balance = 10000000; 
   int _profit = 0;
   int _timer = 30;
   Timer? _countdownTimer;
@@ -19,14 +19,14 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
   int? _winningIndex;
   int _currentRound = 1;
   final _supabase = Supabase.instance.client;
+  RealtimeChannel? _channel;
 
-  // ৮টি আসল ফলের ডেটা (মাঝখানের টাইমার বাদে)
   final List<Map<String, dynamic>> _fruits = [
     {'name': 'Orange', 'emoji': '🍊', 'multiplier': 5, 'color': Colors.orange},
     {'name': 'Kiwi', 'emoji': '🥝', 'multiplier': 5, 'color': Colors.lightGreen},
     {'name': 'Tomato', 'emoji': '🍅', 'multiplier': 5, 'color': Colors.redAccent},
     {'name': 'Avocado', 'emoji': '🥑', 'multiplier': 45, 'color': Colors.green},
-    {'name': 'Watermelon', 'emoji': '🍉', 'multiplier': 5, 'color': Colors.greenAccent}, // Index 5
+    {'name': 'Watermelon', 'emoji': '🍉', 'multiplier': 5, 'color': Colors.greenAccent},
     {'name': 'Lemon', 'emoji': '🍋', 'multiplier': 25, 'color': Colors.yellow},
     {'name': 'Grapes', 'emoji': '🍇', 'multiplier': 15, 'color': Colors.purpleAccent},
     {'name': 'Strawberry', 'emoji': '🍓', 'multiplier': 10, 'color': Colors.pinkAccent},
@@ -38,36 +38,45 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
   @override
   void initState() {
     super.initState();
-    _listenToServer();
-    _startLocalTimer();
+    _setupRealtimeSync();
   }
 
-  void _listenToServer() {
-    _supabase.from('current_round').stream(primaryKey: ['id']).eq('id', 1).listen((data) {
-      if (data.isNotEmpty) {
-        final roundData = data.first;
-        setState(() {
-          _currentRound = roundData['round_number'] ?? 1;
-          if (roundData['is_spinning'] == true) {
-            _isDrawing = true;
-            _winningIndex = roundData['winning_index'];
-            _calculateWinnings();
-          } else {
-            _isDrawing = false;
-            _winningIndex = null;
-            _resetRound();
-          }
-        });
-      }
-    });
+  void _setupRealtimeSync() {
+    // সার্ভারের current_round টেবিলে যেকোনো পরিবর্তন হলে সেটা সাথে সাথে সবার অ্যাপে আসবে
+    _channel = _supabase.channel('public:current_round');
+    
+    _channel!.onPostgresChanges(
+      event: PostgresChangeEvent.all,
+      schema: 'public',
+      table: 'current_round',
+      callback: (payload) {
+        final roundData = payload.newRecord;
+        if (roundData.isNotEmpty) {
+          setState(() {
+            _currentRound = roundData['round_number'] ?? 1;
+            if (roundData['is_spinning'] == true) {
+              _isDrawing = true;
+              _winningIndex = roundData['winning_index'];
+              _calculateWinnings();
+            } else {
+              _resetRound();
+            }
+          });
+        }
+      },
+    ).subscribe();
+
+    _startLocalTimer();
   }
 
   void _startLocalTimer() {
     _countdownTimer?.cancel();
+    setState(() { _timer = 30; });
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_timer > 0) {
         setState(() => _timer--);
       } else if (_timer == 0 && !_isDrawing) {
+        // টাইমার শেষ, সার্ভারকে রেজাল্ট বের করতে বলা
         _supabase.rpc('calculate_round_winner');
         _countdownTimer?.cancel();
       }
@@ -77,10 +86,11 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
   void _resetRound() {
     _bets.clear();
     setState(() {
-      _timer = 30;
+      _isDrawing = false;
+      _winningIndex = null;
       _profit = 0;
-      _startLocalTimer();
     });
+    _startLocalTimer();
   }
 
   void _calculateWinnings() {
@@ -109,7 +119,7 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
 
   void _placeBet(int index) {
     if (_isDrawing || _winningIndex != null || _timer <= 0) return;
-    if (index == 4) return; // মাঝখানে বাজি ধরা যাবে না
+    if (index == 4) return; 
 
     if (_bets.length >= 6 && !_bets.containsKey(index)) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('সর্বোচ্চ ৬টি ঘরে বাজি ধরতে পারবেন!')));
@@ -137,13 +147,14 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
   @override
   void dispose() {
     _countdownTimer?.cancel();
+    _channel?.unsubscribe();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A0B2E), // ডার্ক পার্পল ব্যাকগ্রাউন্ড
+      backgroundColor: const Color(0xFF1A0B2E),
       appBar: AppBar(
         title: const Text('Fruits', style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 24)),
         backgroundColor: const Color(0xFF2D1457),
@@ -152,7 +163,6 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
       ),
       body: Column(
         children: [
-          // টপ হেডার (ব্যালেন্স ও প্রফিট)
           Container(
             margin: const EdgeInsets.all(10),
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
@@ -179,8 +189,6 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
               ],
             ),
           ),
-
-          // মেইন গ্রিড
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -190,7 +198,6 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
                   color: const Color(0xFF2D1457),
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(color: Colors.amber.withOpacity(0.5), width: 2),
-                  boxShadow: [BoxShadow(color: Colors.purple.withOpacity(0.3), blurRadius: 10, spreadRadius: 2)],
                 ),
                 child: GridView.builder(
                   physics: const NeverScrollableScrollPhysics(),
@@ -205,8 +212,6 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
               ),
             ),
           ),
-
-          // চিপস সিলেকশন
           Container(
             padding: const EdgeInsets.symmetric(vertical: 15),
             decoration: const BoxDecoration(
@@ -231,13 +236,11 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
 
   Widget _buildCell(int index) {
     if (index == 4) {
-      // মাঝখানের টাইমার
       return Container(
         decoration: BoxDecoration(
           color: const Color(0xFF4A148C),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.amber, width: 2),
-          boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.3), blurRadius: 10)],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -313,7 +316,6 @@ class _FruitLotteryGameState extends State<FruitLotteryGame> {
           color: isSelected ? color : const Color(0xFF1A0B2E),
           shape: BoxShape.circle,
           border: Border.all(color: color, width: 3),
-          boxShadow: isSelected ? [BoxShadow(color: color.withOpacity(0.6), blurRadius: 10, spreadRadius: 2)] : [],
         ),
         child: Text(label, style: TextStyle(color: isSelected ? Colors.white : color, fontSize: 12, fontWeight: FontWeight.bold)),
       ),
