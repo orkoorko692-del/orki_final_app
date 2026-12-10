@@ -67,7 +67,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white.withOpacity(0.2), // ডার্ক থিম (ছবির মতো)
+      backgroundColor: Colors.white.withOpacity(0.8), // ডার্ক থিম (ছবির মতো)
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
