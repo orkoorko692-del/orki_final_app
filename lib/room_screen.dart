@@ -12,7 +12,24 @@ class RoomScreen extends StatefulWidget {
 }
 
 class _RoomScreenState extends State<RoomScreen> {
-  bool _isOnMic = false; 
+  bool _isOnMic = false;
+
+  void _showEmojiMenu(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Emoji Menu"),
+        content: const Text("Animated emojis will appear here."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Close"),
+          ),
+        ],
+      ),
+    );
+  }
+ 
 
   // Party Tools এর মেনু ওপেন করার ফাংশন
   void _showPartyTools(BuildContext context) {
@@ -256,7 +273,10 @@ class _RoomScreenState extends State<RoomScreen> {
                       
                       // ৫নং বাটন (Emoji): মাইকে থাকলে দেখাবে
                       if (_isOnMic) 
-                        Image.asset('assets/room_bottom_emoji.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.emoji_emotions, color: Colors.white, size: 40)),
+                        GestureDetector(
+                        onTap: () => _showEmojiMenu(context),
+                        child: Image.asset('assets/room_bottom_emoji.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.emoji_emotions, color: Colors.white, size: 40)),
+                      ),
                         
                       // ৬নং বাটন (Game)
                       Image.asset('assets/room_bottom_game.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.gamepad, color: Colors.white, size: 40)),
