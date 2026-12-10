@@ -67,7 +67,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF2C2C3E), // ডার্ক থিম (ছবির মতো)
+      backgroundColor: Colors.white.withOpacity(0.2), // ডার্ক থিম (ছবির মতো)
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -95,7 +95,7 @@ class _RoomScreenState extends State<RoomScreen> {
             children: [
               const Text(
                 'Party Tools',
-                style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 15),
               GridView.builder(
@@ -119,12 +119,23 @@ class _RoomScreenState extends State<RoomScreen> {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: tool['color'], width: 1.5),
                         ),
-                        child: Icon(tool['icon'], color: tool['color'], size: 30),
+                        child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Mora') ? Image.asset('assets/mora.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Treasure') ? Image.asset('assets/treasure.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Music') ? Image.asset('assets/music.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Room PK') ? Image.asset('assets/room_pk.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'PK') ? Image.asset('assets/pk.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Calculator') ? Image.asset('assets/calculator.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Video') ? Image.asset('assets/video.png', width: 40, height: 40, fit: BoxFit.contain)
+                : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 40, height: 40, fit: BoxFit.contain)
+                : Icon(tool['icon'], color: tool['color'], size: 30),
                       ),
                       const SizedBox(height: 5),
                       Text(
                         tool['name'],
-                        style: const TextStyle(color: Colors.white, fontSize: 11),
+                        style: const TextStyle(color: Colors.black, fontSize: 11),
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -252,7 +263,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Row(
                     children: const [
-                      Text('All', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('All', style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
                       SizedBox(width: 20),
                       Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 18)),
                       Spacer(),
