@@ -187,7 +187,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 : Icon(tool['icon'], color: tool['color'], size: 30),
                       ),
                       const SizedBox(height: 5),
-                      Text(
+                        Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),
                         tool['name'],
                         style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [Shadow(offset: Offset(1, 1), blurRadius: 3, color: Colors.black)]),
                         textAlign: TextAlign.center,
