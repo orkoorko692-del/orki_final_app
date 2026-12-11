@@ -64,7 +64,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           );
                         },
                       ),
-                      // Tab 2: Premium Emojis
+                      // Tab 2: Premium Emojis (premium1 to premium15)
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -72,7 +72,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
-                        itemCount: 15, // premium1 to premium15
+                        itemCount: 15,
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
