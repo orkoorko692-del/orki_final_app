@@ -211,7 +211,7 @@ class _RoomScreenState extends State<RoomScreen> {
       builder: (context) {
         return Container(
           height: 250,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: Colors.black.withOpacity(0.6),
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
