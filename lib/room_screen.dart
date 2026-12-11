@@ -160,8 +160,8 @@ class _RoomScreenState extends State<RoomScreen> {
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
                   crossAxisSpacing: 8,
-                  mainAxisSpacing: 5,
-                  childAspectRatio: 1.3,
+                  mainAxisSpacing: 15,
+                  childAspectRatio: 0.9,
                 ),
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
