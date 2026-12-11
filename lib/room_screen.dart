@@ -262,7 +262,22 @@ class _RoomScreenState extends State<RoomScreen> {
               color: Colors.green,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: Colors.white, size: 24),
+            child: Builder(
+            builder: (context) {
+              String imagePath = '';
+              if (label == 'Theme') imagePath = 'assets/theme.png';
+              else if (label == 'Decoration') imagePath = 'assets/decoration.png';
+              else if (label == 'Setting') imagePath = 'assets/setting.png';
+              else if (label == 'Share') imagePath = 'assets/share.png';
+              else if (label == 'Keep') imagePath = 'assets/keep.png';
+              else if (label == 'Exit') imagePath = 'assets/exit.png';
+
+              if (imagePath.isNotEmpty) {
+                return Image.asset(imagePath, width: 40, height: 40, fit: BoxFit.contain);
+              }
+              return Icon(icon, color: Colors.white, size: 24);
+            },
+          ),
           ),
           const SizedBox(height: 4),
           Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
