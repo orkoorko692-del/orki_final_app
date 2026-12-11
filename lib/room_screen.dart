@@ -50,7 +50,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 5,
+                          crossAxisCount: 4,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
@@ -60,16 +60,7 @@ class _RoomScreenState extends State<RoomScreen> {
                             onTap: () {
                               Navigator.pop(context);
                             },
-                            child: Container(
-                              padding: const EdgeInsets.all(5),
-                              child: Lottie.asset(
-                                'assets/emoji${index + 1}.json',
-                                fit: BoxFit.contain,
-                                // To make it static, we can use a static image or just the first frame
-                                // But Lottie.asset doesn't have a pause feature easily without a controller.
-                                // For now, let's just make it smaller.
-                              ),
-                            ),
+                            child: Lottie.asset('assets/emoji${index + 1}.json'),
                           );
                         },
                       ),
@@ -77,7 +68,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 5,
+                          crossAxisCount: 4,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
@@ -87,13 +78,7 @@ class _RoomScreenState extends State<RoomScreen> {
                             onTap: () {
                               Navigator.pop(context);
                             },
-                            child: Container(
-                              padding: const EdgeInsets.all(5),
-                              child: Lottie.asset(
-                                'assets/premium${index + 1}.json',
-                                fit: BoxFit.contain,
-                              ),
-                            ),
+                            child: Lottie.asset('assets/premium${index + 1}.json'),
                           );
                         },
                       ),
@@ -149,7 +134,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 5,
+                  crossAxisCount: 4,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 15,
                   childAspectRatio: 0.8,
