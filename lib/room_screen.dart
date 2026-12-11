@@ -99,7 +99,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white.withOpacity(0.8), // ডার্ক থিম (ছবির মতো)
+      backgroundColor: Colors.black.withOpacity(0.6), // Semi-transparent dark background // ডার্ক থিম (ছবির মতো)
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -146,11 +146,7 @@ class _RoomScreenState extends State<RoomScreen> {
                     children: [
                       Container(
                         padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: tool['color'].withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: tool['color'], width: 1.5),
-                        ),
+                        decoration: const BoxDecoration(), // Removed background and border
                         child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 40, height: 40, fit: BoxFit.contain)
                 : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 40, height: 40, fit: BoxFit.contain)
                 : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 40, height: 40, fit: BoxFit.contain)
