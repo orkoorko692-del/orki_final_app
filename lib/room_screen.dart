@@ -263,7 +263,7 @@ class _RoomScreenState extends State<RoomScreen> {
             ),
             child: Icon(icon, color: Colors.white, size: 24),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
         ],
       ),
@@ -496,7 +496,7 @@ class _RoomScreenState extends State<RoomScreen> {
               ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Text(
           label,
           style: TextStyle(
