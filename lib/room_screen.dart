@@ -1,5 +1,4 @@
 import 'room_info_screen.dart';
-import 'room_info_screen.dart';
 import 'settings_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
@@ -174,17 +173,17 @@ class _RoomScreenState extends State<RoomScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: const BoxDecoration(), // Removed background and border
-                        child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Mora') ? Image.asset('assets/mora.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Treasure') ? Image.asset('assets/treasure.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Music') ? Image.asset('assets/music.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Room PK') ? Image.asset('assets/room_pk.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'PK') ? Image.asset('assets/pk.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Calculator') ? Image.asset('assets/calculator.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Video') ? Image.asset('assets/video.png', width: 40, height: 40, fit: BoxFit.contain)
-                : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 40, height: 40, fit: BoxFit.contain)
+                        child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Mora') ? Image.asset('assets/mora.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Treasure') ? Image.asset('assets/treasure.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Music') ? Image.asset('assets/music.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Room PK') ? Image.asset('assets/room_pk.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'PK') ? Image.asset('assets/pk.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Calculator') ? Image.asset('assets/calculator.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Video') ? Image.asset('assets/video.png', width: 50, height: 50, fit: BoxFit.contain)
+                : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 50, height: 50, fit: BoxFit.contain)
                 : Icon(tool['icon'], color: tool['color'], size: 30),
                       ),
                       const SizedBox(height: 2),
@@ -304,7 +303,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           const CircleAvatar(
                             radius: 22,
                             backgroundImage: AssetImage('assets/icon_fruity.png'),
-                          )),
+                          ),
                           const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -423,27 +422,27 @@ class _RoomScreenState extends State<RoomScreen> {
                       // ১নং বাটন (Grid): এখানে ক্লিক করলে Party Tools ওপেন হবে
                       GestureDetector(
                         onTap: () => _showPartyTools(context),
-                        child: Image.asset('assets/room_bottom_grid.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.grid_view, color: Colors.white, size: 40)),
+                        child: Image.asset('assets/room_bottom_grid.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.grid_view, color: Colors.white, size: 40)),
                       ),
                       
                       // ২নং বাটন (Speaker)
-                      Image.asset('assets/room_bottom_volume.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.volume_up, color: Colors.white, size: 40)),
+                      Image.asset('assets/room_bottom_volume.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.volume_up, color: Colors.white, size: 40)),
                       
                       // ৩নং বাটন (Wand)
-                      Image.asset('assets/room_bottom_wand.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.auto_fix_high, color: Colors.white, size: 40)),
+                      Image.asset('assets/room_bottom_wand.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.auto_fix_high, color: Colors.white, size: 40)),
                       
                       // ৪নং বাটন (Chat)
-                      Image.asset('assets/room_bottom_chat.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.chat, color: Colors.white, size: 40)),
+                      Image.asset('assets/room_bottom_chat.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.chat, color: Colors.white, size: 40)),
                       
                       // ৫নং বাটন (Emoji): মাইকে থাকলে দেখাবে
                       if (_isOnMic) 
                         GestureDetector(
                         onTap: () => _showEmojiMenu(context),
-                        child: Image.asset('assets/room_bottom_emoji.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.emoji_emotions, color: Colors.white, size: 40)),
+                        child: Image.asset('assets/room_bottom_emoji.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.emoji_emotions, color: Colors.white, size: 40)),
                       ),
                         
                       // ৬নং বাটন (Game)
-                      Image.asset('assets/room_bottom_game.png', width: 40, height: 40, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.gamepad, color: Colors.white, size: 40)),
+                      Image.asset('assets/room_bottom_game.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.gamepad, color: Colors.white, size: 40)),
                       
                       // ৭নং বাটন (Gift): একটু বড়
                       Image.asset('assets/room_bottom_gift.png', width: 55, height: 55, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.card_giftcard, color: Colors.amber, size: 55)), 
