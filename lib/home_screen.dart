@@ -67,13 +67,13 @@ class _HomeScreenState extends State<HomeScreen> {
           elevation: 0,
           title: Row(
             children: const [
-              Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.bold)),
+              Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(width: 20),
-              Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+              Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(width: 15),
-                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(width: 15),
-                Text('News', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+                Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
