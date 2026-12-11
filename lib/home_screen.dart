@@ -69,13 +69,11 @@ class _HomeScreenState extends State<HomeScreen> {
             children: const [
               Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.bold)),
               SizedBox(width: 20),
-              Text('Hot', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
             IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
             IconButton(icon: const Icon(Icons.menu, color: Colors.black87), onPressed: () {}),
-          ],
         ),
         body: Column(
           children: [
