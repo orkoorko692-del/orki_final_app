@@ -161,7 +161,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   crossAxisCount: (5 > 5) ? 4 : 5,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 15,
-                  childAspectRatio: 0.85,
+                  childAspectRatio: 0.7,
                 ),
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
@@ -187,22 +187,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       const SizedBox(height: 5),
                       Text(
                         tool['name'],
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          shadows: [
-                            Shadow(
-                              offset: Offset(1, 1),
-                              blurRadius: 3,
-                              color: Colors.black,
-                            ),
-                          ],
-                        ),
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                        style: const TextStyle(color: Colors.black, fontSize: 11),
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
