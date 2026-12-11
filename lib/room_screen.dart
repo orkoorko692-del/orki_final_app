@@ -427,7 +427,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 5), 
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.7),
+                    color: Colors.black.withOpacity(0.2),
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                   ),
                   child: Row(
