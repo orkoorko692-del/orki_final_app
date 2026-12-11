@@ -3,78 +3,6 @@ import 'package:flutter/material.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({Key? key}) : super(key: key);
 
-
-  void _showEditRoomNameDialog(BuildContext context) {
-    final TextEditingController _controller = TextEditingController(text: "~ZODIAC~"); // Placeholder
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF2C2C3E),
-          title: const Text('Change Room Name', style: TextStyle(color: Colors.white)),
-          content: TextField(
-            controller: _controller,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(
-              hintText: "Enter new room name",
-              hintStyle: TextStyle(color: Colors.grey),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
-            ),
-            TextButton(
-              onPressed: () {
-                // Here we will eventually update Supabase
-                print('New name: ${_controller.text}');
-                Navigator.pop(context);
-              },
-              child: const Text('Save', style: TextStyle(color: Colors.greenAccent)),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-
-  void _showTextEditDialog(BuildContext context, String title, String initialValue) {
-    final TextEditingController _controller = TextEditingController(text: initialValue);
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF2C2C3E),
-          title: Text(title, style: const TextStyle(color: Colors.white)),
-          content: TextField(
-            controller: _controller,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(
-              hintText: "Enter new value",
-              hintStyle: TextStyle(color: Colors.grey),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
-            ),
-            TextButton(
-              onPressed: () {
-                // Here we will eventually update Supabase
-                print('New value: ${_controller.text}');
-                Navigator.pop(context);
-              },
-              child: const Text('Save', style: TextStyle(color: Colors.greenAccent)),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -122,7 +50,6 @@ class SettingsScreen extends StatelessWidget {
           _buildDivider(),
         ],
       ),
-      ),
     );
   }
 
@@ -153,13 +80,7 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _buildSettingsItem(String title, String value, {bool showArrow = true}) {
-    return GestureDetector(
-      onTap: () {
-        if (title == 'Room Name') {
-          _showEditRoomNameDialog(context);
-        }
-      },
-      child: Padding(
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -182,7 +103,6 @@ class SettingsScreen extends StatelessWidget {
           ),
         ],
       ),
-    ),
     );
   }
 
