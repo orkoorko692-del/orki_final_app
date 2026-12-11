@@ -203,6 +203,62 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 
+
+  void _showRoomMenu(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          height: 250,
+          decoration: const BoxDecoration(
+            color: Color(0xFF2C2C3E),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildMenuOption(Icons.color_lens, 'Theme'),
+                  _buildMenuOption(Icons.deck, 'Decoration'),
+                  _buildMenuOption(Icons.settings, 'Setting'),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildMenuOption(Icons.share, 'Share'),
+                  _buildMenuOption(Icons.bookmark, 'Keep'),
+                  _buildMenuOption(Icons.power_settings_new, 'Exit'),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildMenuOption(IconData icon, String label) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: const BoxDecoration(
+            color: Colors.green,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: Colors.white, size: 24),
+        ),
+        const SizedBox(height: 8),
+        Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -257,7 +313,7 @@ class _RoomScreenState extends State<RoomScreen> {
                             radius: 18,
                             child: IconButton(
                               icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 20),
-                              onPressed: () {},
+                              onPressed: () => _showRoomMenu(context),
                               padding: EdgeInsets.zero,
                             ),
                           ),
