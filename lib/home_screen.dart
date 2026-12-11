@@ -67,38 +67,16 @@ class _HomeScreenState extends State<HomeScreen> {
           elevation: 0,
           title: Row(
             children: const [
-              Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.bold)),
-              SizedBox(width: 20),
-              Text('Hot', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
-            ],
-          ),
-          actions: [
-            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.menu, color: Colors.black87), onPressed: () {}),
-          ],
-        ),
-        body: Column(
-          children: [
-            // Create New Room Button
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: GestureDetector(
-                onTap: _createNewRoom,
-                child: Container(
-                  width: double.infinity,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(colors: [Color(0xFF8A2BE2), Color(0xFF4A148C)]),
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [BoxShadow(color: Colors.purple.withOpacity(0.4), blurRadius: 10, spreadRadius: 1)],
-                  ),
-                  child: Center(
-                    child: _isCreating
-                        ? const CircularProgressIndicator(color: Colors.black87)
-                        : const Text(
-                            '+ Create New Room',
-                            style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold),
-                          ),
+              Text('Mine', style: const TextStyle(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.bold)),
+                const SizedBox(width: 15),
+                Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+                const SizedBox(width: 15),
+                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+                const SizedBox(width: 15),
+                Text('News', style: TextStyle(color: Colors.grey, fontSize: 24, fontWeight: FontWeight.bold)),
+                const Spacer(),
+                IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
+              ],
                   ),
                 ),
               ),
