@@ -21,13 +21,12 @@ class _RoomScreenState extends State<RoomScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      isScrollControlled: true,
       builder: (context) {
         return Container(
           height: 300,
           padding: const EdgeInsets.all(15),
           decoration: const BoxDecoration(
-            color: Colors.black87,
+            color: Color(0xFF2C2C3E), // Solid dark background
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: Column(
@@ -45,7 +44,7 @@ class _RoomScreenState extends State<RoomScreen> {
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
                   ),
-                  itemCount: 1, // Testing with 1 emoji
+                  itemCount: 10,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
@@ -58,7 +57,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           color: Colors.white.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Lottie.asset('assets/lottie.json'),
+                        child: Lottie.asset('assets/emoji${index + 1}.json'),
                       ),
                     );
                   },
