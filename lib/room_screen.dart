@@ -186,7 +186,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 50, height: 50, fit: BoxFit.contain)
                 : Icon(tool['icon'], color: tool['color'], size: 30),
                       ),
-                      const SizedBox(height: 5),
+                      const SizedBox(height: 2),
                       Text(
                         tool['name'],
                         style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [Shadow(offset: Offset(1, 1), blurRadius: 3, color: Colors.black)]),
