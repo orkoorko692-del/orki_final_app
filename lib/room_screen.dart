@@ -1,3 +1,4 @@
+import 'room_info_screen.dart';
 import 'settings_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
