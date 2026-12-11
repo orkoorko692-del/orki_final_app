@@ -158,10 +158,10 @@ class _RoomScreenState extends State<RoomScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: (5 > 5) ? 4 : 5,
+            crossAxisCount: 4,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 15,
-                  childAspectRatio: 0.7,
+                  childAspectRatio: 0.9,
                 ),
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
