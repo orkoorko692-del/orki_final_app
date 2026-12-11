@@ -120,10 +120,9 @@ class _RoomScreenState extends State<RoomScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
-        return BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: 
-        // অপশন লিস্ট
+            return Container(
+              color: Colors.transparent,
+              child: Column(
         final List<Map<String, dynamic>> tools = [
           {'name': 'Broadcast', 'icon': Icons.campaign, 'color': Colors.blueAccent},
           {'name': 'Gathering', 'icon': Icons.flag, 'color': Colors.green},
