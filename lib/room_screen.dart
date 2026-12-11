@@ -73,7 +73,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       // Tab 1: Normal Emojis (1 to 27)
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: _micCount <= 5 ? 3 : (_micCount <= 8 ? 4 : 5),
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
@@ -91,7 +91,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       // Tab 2: Premium Emojis (premium1 to premium15)
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 4,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
@@ -157,7 +157,7 @@ class _RoomScreenState extends State<RoomScreen> {
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: (5 > 5) ? 4 : 5,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 15,
