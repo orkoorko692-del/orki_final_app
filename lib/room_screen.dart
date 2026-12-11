@@ -14,7 +14,31 @@ class RoomScreen extends StatefulWidget {
 }
 
 class _RoomScreenState extends State<RoomScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _fetchMicCount();
+  }
+
+  Future<void> _fetchMicCount() async {
+    try {
+      final response = await Supabase.instance.client
+          .from('rooms')
+          .select('mic_count')
+          .eq('id', widget.roomId)
+          .single();
+      if (response != null && response['mic_count'] != null) {
+        setState(() {
+          _micCount = response['mic_count'];
+        });
+      }
+    } catch (e) {
+      print('Error fetching mic count: $e');
+    }
+  }
+
   bool _isOnMic = false;
+  int _micCount = 5; // Default to 5
 
   
   void _showEmojiMenu(BuildContext context) {
@@ -50,7 +74,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 4,
+                          crossAxisCount: _micCount <= 5 ? 3 : (_micCount <= 8 ? 4 : 5),
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
                         ),
