@@ -39,6 +39,42 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
+
+  void _showTextEditDialog(BuildContext context, String title, String initialValue) {
+    final TextEditingController _controller = TextEditingController(text: initialValue);
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF2C2C3E),
+          title: Text(title, style: const TextStyle(color: Colors.white)),
+          content: TextField(
+            controller: _controller,
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(
+              hintText: "Enter new value",
+              hintStyle: TextStyle(color: Colors.grey),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+            ),
+            TextButton(
+              onPressed: () {
+                // Here we will eventually update Supabase
+                print('New value: ${_controller.text}');
+                Navigator.pop(context);
+              },
+              child: const Text('Save', style: TextStyle(color: Colors.greenAccent)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,6 +121,7 @@ class SettingsScreen extends StatelessWidget {
           _buildSettingsItem('Blocked List', '', showArrow: true),
           _buildDivider(),
         ],
+      ),
       ),
     );
   }
