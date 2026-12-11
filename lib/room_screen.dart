@@ -425,7 +425,7 @@ class _RoomScreenState extends State<RoomScreen> {
 
                 // === নিচের অ্যাকশন বার ===
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 5), 
+                  padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 5), 
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.7),
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
