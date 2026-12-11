@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +49,7 @@ class _RoomScreenState extends State<RoomScreen> {
                     children: [
                       // Tab 1: Normal Emojis (1 to 27)
                       GridView.builder(
-                        padding: const EdgeInsets.all(15),
+                        padding: const EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 5,
                           crossAxisSpacing: 10,
@@ -75,7 +76,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       ),
                       // Tab 2: Premium Emojis (premium1 to premium15)
                       GridView.builder(
-                        padding: const EdgeInsets.all(15),
+                        padding: const EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 5,
                           crossAxisSpacing: 10,
@@ -114,11 +115,14 @@ class _RoomScreenState extends State<RoomScreen> {
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white.withOpacity(0.8), // ডার্ক থিম (ছবির মতো)
+      backgroundColor: Colors.transparent, // ডার্ক থিম (ছবির মতো)
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+          child: 
         // অপশন লিস্ট
         final List<Map<String, dynamic>> tools = [
           {'name': 'Broadcast', 'icon': Icons.campaign, 'color': Colors.blueAccent},
@@ -149,7 +153,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 5,
+                  crossAxisCount: 4,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 15,
                   childAspectRatio: 0.8,
@@ -160,7 +164,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   return Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 30),
                         decoration: BoxDecoration(
                           color: tool['color'].withOpacity(0.2),
                           borderRadius: BorderRadius.circular(12),
@@ -320,7 +324,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 Container(
                   height: 100,
                   margin: const EdgeInsets.symmetric(horizontal: 20),
-                  padding: const EdgeInsets.all(15),
+                  padding: const EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.5),
                     borderRadius: BorderRadius.circular(15),
