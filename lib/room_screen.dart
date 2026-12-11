@@ -273,7 +273,7 @@ class _RoomScreenState extends State<RoomScreen> {
               else if (label == 'Exit') imagePath = 'assets/exit.png';
 
               if (imagePath.isNotEmpty) {
-                return Image.asset(imagePath, width: 45, height: 45, fit: BoxFit.contain);
+                return Image.asset(imagePath, width: 60, height: 60, fit: BoxFit.contain);
               }
               return Icon(icon, color: Colors.white, size: 24);
             },
