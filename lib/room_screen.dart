@@ -26,7 +26,7 @@ class _RoomScreenState extends State<RoomScreen> {
           height: 300,
           padding: const EdgeInsets.all(15),
           decoration: const BoxDecoration(
-            color: Color(0xFF2C2C3E), // Solid dark background
+            color: Colors.black.withOpacity(0.85),
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: Column(
@@ -51,14 +51,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         Navigator.pop(context);
                         // TODO: Send broadcast and show animation
                       },
-                      child: Container(
-                        padding: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Lottie.asset('assets/emoji${index + 1}.json'),
-                      ),
+                      child: Lottie.asset('assets/emoji${index + 1}.json'),
                     );
                   },
                 ),
