@@ -161,7 +161,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   crossAxisCount: (5 > 5) ? 4 : 5,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 15,
-                  childAspectRatio: 0.9,
+                  childAspectRatio: 0.7,
                 ),
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
