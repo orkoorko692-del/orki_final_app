@@ -1,4 +1,5 @@
 import 'room_info_screen.dart';
+import 'room_info_screen.dart';
 import 'settings_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
@@ -303,7 +304,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           const CircleAvatar(
                             radius: 22,
                             backgroundImage: AssetImage('assets/icon_fruity.png'),
-                          ),
+                          )),
                           const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
