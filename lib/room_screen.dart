@@ -303,6 +303,8 @@ class _RoomScreenState extends State<RoomScreen> {
                           const CircleAvatar(
                             radius: 22,
                             backgroundImage: AssetImage('assets/icon_fruity.png'),
+                    // Added click event
+                    
                           ),
                           const SizedBox(width: 10),
                           Column(
