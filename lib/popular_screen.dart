@@ -14,11 +14,11 @@ class PopularScreen extends StatelessWidget {
         selectedItemColor: Colors.amber,
         unselectedItemColor: Colors.grey,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.star), label: 'Popular'),
-          BottomNavigationBarItem(icon: Icon(Icons.gamepad), label: 'Game'),
-          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Message'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Me'),
+          BottomNavigationBarItem(icon: Image.asset('assets/nav_home.png', width: 30, height: 30), label: 'Home'),
+          BottomNavigationBarItem(icon: Image.asset('assets/nav_game.png', width: 30, height: 30), label: 'Popular'),
+          BottomNavigationBarItem(icon: Image.asset('assets/nav_game.png', width: 30, height: 30), label: 'Game'),
+          BottomNavigationBarItem(icon: Image.asset('assets/nav_message.png', width: 30, height: 30), label: 'Message'),
+          BottomNavigationBarItem(icon: Image.asset('assets/nav_me.png', width: 30, height: 30), label: 'Me'),
         ],
         onTap: (index) {
           if (index == 0) {
