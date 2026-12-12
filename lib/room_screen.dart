@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'room_info_screen.dart';
+import 'room_details_popup.dart';
 import 'settings_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
