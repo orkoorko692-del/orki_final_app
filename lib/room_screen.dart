@@ -460,8 +460,8 @@ class _RoomScreenState extends State<RoomScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: size + 20,
-        height: size + 20,
+        width: size + 10,
+        height: size + 10,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Colors.white.withOpacity(0.15), // গ্লাসের মতো হালকা সাদা
@@ -470,7 +470,7 @@ class _RoomScreenState extends State<RoomScreen> {
             width: 1.0,
           ),
         ),
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(5),
         child: Image.asset(
           imagePath,
           width: size,
