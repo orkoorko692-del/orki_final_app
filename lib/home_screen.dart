@@ -70,6 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
               InkWell(
+                SizedBox(width: 20),
   onTap: () {
     Navigator.push(
       context,
