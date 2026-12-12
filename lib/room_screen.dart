@@ -200,16 +200,64 @@ class _RoomScreenState extends State<RoomScreen> {
       backgroundColor: Colors.transparent,
       builder: (context) {
         return Container(
-          height: 200,
+          height: 350,
+          width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.6),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            color: const Color(0xFF9575CD), // হালকা বেগুনি ব্যাকগ্রাউন্ড
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
           ),
-          child: const Center(
-            child: Text(
-              'New Options Coming Soon...',
-              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Keep Button
+              GestureDetector(
+                onTap: () {
+                  Navigator.pop(context); // মেনু বন্ধ করবে
+                },
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFB39DDB), // লাইট পার্পল সার্কেল
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.arrow_inward, color: Colors.white, size: 40), // আপনার ছবির মতো আইকন
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Keep',
+                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 50),
+              // Exit Button
+              GestureDetector(
+                onTap: () {
+                  Navigator.pop(context); // মেনু বন্ধ করবে
+                  Navigator.pop(context); // রুম থেকে বের করে দেবে
+                },
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFB39DDB),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.power_settings_new, color: Colors.white, size: 40),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Exit',
+                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         );
       },
