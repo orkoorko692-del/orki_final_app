@@ -459,17 +459,17 @@ class _RoomScreenState extends State<RoomScreen> {
           alignment: Alignment.center,
           children: [
             Container(
-              width: 45,
-              height: 45,
+              width: 65,
+              height: 65,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: isActive ? Colors.purpleAccent : Colors.amber, width: 2),
+                border: Border.all(color: Colors.transparent, width: 0),
                 boxShadow: [BoxShadow(color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3), blurRadius: 8, spreadRadius: 1)],
               ),
             ),
             CircleAvatar(
-              radius: 19, 
-              backgroundColor: isActive ? Colors.purpleAccent : Colors.black45,
+              radius: 28, 
+              backgroundColor: isActive ? Colors.purpleAccent.withOpacity(0.3) : Colors.white.withOpacity(0.1),
               backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
               child: imagePath == null ? const Icon(Icons.mic_none, color: Colors.white, size: 18) : null,
             ),
