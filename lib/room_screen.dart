@@ -200,31 +200,16 @@ class _RoomScreenState extends State<RoomScreen> {
       backgroundColor: Colors.transparent,
       builder: (context) {
         return Container(
-          height: 250,
+          height: 200,
           decoration: BoxDecoration(
             color: Colors.black.withOpacity(0.6),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _buildMenuOption(Icons.color_lens, 'Theme'),
-                  _buildMenuOption(Icons.deck, 'Decoration'),
-                  _buildMenuOption(Icons.settings, 'Setting'),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _buildMenuOption(Icons.share, 'Share'),
-                  _buildMenuOption(Icons.bookmark, 'Keep'),
-                  _buildMenuOption(Icons.power_settings_new, 'Exit'),
-                ],
-              ),
-            ],
+          child: const Center(
+            child: Text(
+              'New Options Coming Soon...',
+              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            ),
           ),
         );
       },
