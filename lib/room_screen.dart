@@ -123,17 +123,17 @@ class _RoomScreenState extends State<RoomScreen> {
       ),
       builder: (context) {
         final List<Map<String, dynamic>> tools = [
-          {'name': 'Broadcast', 'icon': Icons.campaign, 'color': Colors.blueAccent},
-          {'name': 'Gathering', 'icon': Icons.flag, 'color': Colors.green},
-          {'name': 'Wheel', 'icon': Icons.track_changes, 'color': Colors.purpleAccent},
-          {'name': 'Mora', 'icon': Icons.back_hand, 'color': Colors.orange},
-          {'name': 'Treasure', 'icon': Icons.card_giftcard, 'color': Colors.pinkAccent},
-          {'name': 'Music', 'icon': Icons.music_note, 'color': Colors.amber},
-          {'name': 'Room PK', 'icon': Icons.bolt, 'color': Colors.redAccent},
-          {'name': 'PK', 'icon': Icons.flash_on, 'color': Colors.blue},
-          {'name': 'Calculator', 'icon': Icons.calculate, 'color': Colors.amberAccent},
-          {'name': 'Video', 'icon': Icons.play_circle_fill, 'color': Colors.lightBlue},
-          {'name': 'Clean', 'icon': Icons.cleaning_services, 'color': Colors.orangeAccent},
+          {'name': 'Broadcast', 'icon': 'assets/icons/broadcast.png', 'isAsset': true, 'color': Colors.blueAccent},
+          {'name': 'Gathering', 'icon': 'assets/icons/gathering.png', 'isAsset': true, 'color': Colors.green},
+          {'name': 'Wheel', 'icon': 'assets/icons/wheel.png', 'isAsset': true, 'color': Colors.purpleAccent},
+          {'name': 'Mora', 'icon': 'assets/icons/mora.png', 'isAsset': true, 'color': Colors.orange},
+          {'name': 'Treasure', 'icon': 'assets/icons/treasure.png', 'isAsset': true, 'color': Colors.pinkAccent},
+          {'name': 'Music', 'icon': 'assets/icons/music.png', 'isAsset': true, 'color': Colors.amber},
+          {'name': 'Room PK', 'icon': 'assets/icons/room_pk.png', 'isAsset': true, 'color': Colors.redAccent},
+          {'name': 'PK', 'icon': 'assets/icons/pk.png', 'isAsset': true, 'color': Colors.blue},
+          {'name': 'Calculator', 'icon': 'assets/icons/calculator.png', 'isAsset': true, 'color': Colors.amberAccent},
+          {'name': 'Video', 'icon': 'assets/icons/video.png', 'isAsset': true, 'color': Colors.lightBlue},
+          {'name': 'Clean', 'icon': 'assets/icons/clean.png', 'isAsset': true, 'color': Colors.orangeAccent},
         ];
 
         return Padding(
@@ -158,7 +158,9 @@ class _RoomScreenState extends State<RoomScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: const BoxDecoration(),
-                        child: Icon(tool['icon'], color: tool['color'], size: 35),
+                        child: tool['isAsset'] == true 
+                        ? Image.asset(tool['icon'], width: 40, height: 40)
+                        : Icon(tool['icon'], color: tool['color'], size: 40),
                       ),
                       const SizedBox(height: 2),
                       Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
