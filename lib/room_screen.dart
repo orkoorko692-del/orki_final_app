@@ -441,18 +441,18 @@ class _RoomScreenState extends State<RoomScreen> {
 
                 // === চ্যাট এরিয়া ===
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                   child: Row(
                     children: const [
-                      Text('All', style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold)),
-                      SizedBox(width: 20),
-                      Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 18)),
+                      Text('All', style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold)),
+                      SizedBox(width: 10),
+                      Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 14)),
                       Spacer(),
                     ],
                   ),
                 ),
                 Container(
-                  height: 100,
+                  height: 180,
                   margin: const EdgeInsets.symmetric(horizontal: 20),
                   padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
