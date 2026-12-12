@@ -1,4 +1,3 @@
-import 'popular_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:math';
@@ -70,21 +69,15 @@ class _HomeScreenState extends State<HomeScreen> {
             children: const [
               Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
               SizedBox(width: 20),
-              InkWell(onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const PopularScreen())); }, child: Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold))),
+              Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(width: 15),
-                InkWell(
-      onTap: () { /* Activity screen later */ },
-      child: Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-    ),
+                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(width: 15),
-                InkWell(
-      onTap: () { /* News screen later */ },
-      child: Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-    ),
+                Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
-            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () { /* Search screen later */ }),
+            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
             
           ],
         ),
