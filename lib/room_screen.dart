@@ -360,31 +360,32 @@ class _RoomScreenState extends State<RoomScreen> {
                         const SizedBox(height: 30),
 
                         // === চ্যাট এরিয়া ===
+                        const SizedBox(height: 200), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                           child: Row(
                             children: const [
-                              Text('All', style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold)),
+                              Text('All', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
                               SizedBox(width: 10),
-                              Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 14)),
+                              Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 12)),
                               Spacer(),
                             ],
                           ),
                         ),
-                        Container(
-                          height: 140, 
-                          margin: const EdgeInsets.symmetric(horizontal: 20),
-                          padding: const EdgeInsets.all(15),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: const Center(
-                            child: Text(
-                              'Welcome to Orki. Please respect each other and chat in a decent manner.',
-                              style: TextStyle(color: Colors.white70, fontSize: 14),
-                              textAlign: TextAlign.center,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                          child: Text(
+                            'Welcome to Orki. Please respect each other and chat in a decent manner.',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11, // আরও ছোট করা হলো
+                              fontWeight: FontWeight.w500,
+                              shadows: [
+                                Shadow(color: Colors.black, blurRadius: 4, offset: Offset(1, 1)),
+                                Shadow(color: Colors.black, blurRadius: 4, offset: Offset(-1, -1)),
+                              ]
                             ),
+                            textAlign: TextAlign.center,
                           ),
                         ),
                         const SizedBox(height: 10),
