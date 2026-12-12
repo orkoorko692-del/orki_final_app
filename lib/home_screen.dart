@@ -70,13 +70,6 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
                 InkWell(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const PopularScreen()),
-                    );
-                  },
-                  child: InkWell(
   onTap: () {
     Navigator.push(
       context,
@@ -85,7 +78,6 @@ class _HomeScreenState extends State<HomeScreen> {
   },
   child: Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
 ),
-                ),
               InkWell(
   onTap: () {
     Navigator.push(
