@@ -72,13 +72,19 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(width: 20),
               InkWell(onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => const PopularScreen())); }, child: Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold))),
                 SizedBox(width: 15),
-                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                InkWell(
+      onTap: () { /* Activity screen later */ },
+      child: Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+    ),
                 SizedBox(width: 15),
-                Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                InkWell(
+      onTap: () { /* News screen later */ },
+      child: Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+    ),
             ],
           ),
           actions: [
-            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
+            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () { /* Search screen later */ }),
             
           ],
         ),
