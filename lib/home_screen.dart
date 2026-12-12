@@ -74,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const PopularScreen()),
+                      MaterialPageRoute(builder: (context) => PopularScreen()),
                     );
                   },
                   child: Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
