@@ -222,7 +222,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         color: Color(0xFFB39DDB), // লাইট পার্পল সার্কেল
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.arrow_inward, color: Colors.white, size: 40), // আপনার ছবির মতো আইকন
+                      child: const Icon(Icons.call_received, color: Colors.white, size: 40), // আপনার ছবির মতো আইকন
                     ),
                     const SizedBox(height: 10),
                     const Text(
