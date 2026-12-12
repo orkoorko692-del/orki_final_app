@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'room_info_screen.dart';
 import 'settings_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -195,70 +196,96 @@ class _RoomScreenState extends State<RoomScreen> {
   }
 
   void _showRoomMenu(BuildContext context) {
-    showModalBottomSheet(
+    showGeneralDialog(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          height: 350,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: const Color(0xFF9575CD), // হালকা বেগুনি ব্যাকগ্রাউন্ড
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Keep Button
-              GestureDetector(
-                onTap: () {
-                  Navigator.pop(context); // মেনু বন্ধ করবে
-                },
+      barrierDismissible: true,
+      barrierLabel: 'RoomMenu',
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (context, animation, secondaryAnimation) {
+        return Stack(
+          children: [
+            // ১. আয়নার মতো গ্লাস ইফেক্ট ও গাঢ় বেগুনি ব্যাকগ্রাউন্ড
+            Positioned.fill(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
+                child: Container(
+                  color: const Color(0xFF311B92).withOpacity(0.85), // গাঢ় বেগুনি
+                ),
+              ),
+            ),
+            
+            // ২. বাটনগুলো সঠিক পজিশনে বসানো
+            Material(
+              color: Colors.transparent,
+              child: SafeArea(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFB39DDB), // লাইট পার্পল সার্কেল
-                        shape: BoxShape.circle,
+                    const Spacer(flex: 2),
+                    
+                    // Keep Button (উপরের দিকে)
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(25),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFB39DDB).withOpacity(0.9), // হালকা বেগুনি গোল
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 15, spreadRadius: 2)
+                              ]
+                            ),
+                            child: const Icon(Icons.call_received, color: Colors.white, size: 50),
+                          ),
+                          const SizedBox(height: 15),
+                          const Text(
+                            'Keep',
+                            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                          ),
+                        ],
                       ),
-                      child: const Icon(Icons.call_received, color: Colors.white, size: 40), // আপনার ছবির মতো আইকন
                     ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'Keep',
-                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                    
+                    const Spacer(flex: 3), // দুই বাটনের মাঝে বড় ফাঁকা জায়গা
+                    
+                    // Exit Button (নিচের দিকে)
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context); // মেনু বন্ধ
+                        Navigator.pop(context); // রুম থেকে বের
+                      },
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(25),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFB39DDB).withOpacity(0.9),
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 15, spreadRadius: 2)
+                              ]
+                            ),
+                            child: const Icon(Icons.power_settings_new, color: Colors.white, size: 50),
+                          ),
+                          const SizedBox(height: 15),
+                          const Text(
+                            'Exit',
+                            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
                     ),
+                    const Spacer(flex: 2),
                   ],
                 ),
               ),
-              const SizedBox(height: 50),
-              // Exit Button
-              GestureDetector(
-                onTap: () {
-                  Navigator.pop(context); // মেনু বন্ধ করবে
-                  Navigator.pop(context); // রুম থেকে বের করে দেবে
-                },
-                child: Column(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFB39DDB),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.power_settings_new, color: Colors.white, size: 40),
-                    ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'Exit',
-                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            )
+          ],
         );
       },
     );
