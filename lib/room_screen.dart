@@ -252,7 +252,7 @@ class _RoomScreenState extends State<RoomScreen> {
         children: [
           Container(
             decoration: const BoxDecoration(
-              image: DecorationImage(image: AssetImage('assets/login_bg.png'), fit: BoxFit.cover),
+              image: DecorationImage(image: AssetImage('assets/room_default_bg.png'), fit: BoxFit.cover),
             ),
           ),
           Container(color: Colors.black.withOpacity(0.6)),
