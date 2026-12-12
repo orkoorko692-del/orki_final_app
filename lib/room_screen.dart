@@ -161,7 +161,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         child: Icon(tool['icon'], color: tool['color'], size: 35),
                       ),
                       const SizedBox(height: 2),
-                      Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
                   );
                 },
@@ -326,11 +326,12 @@ class _RoomScreenState extends State<RoomScreen> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
+                        const SizedBox(height: 30), // মাইকগুলোকে একটু নিচে নামানোর জন্য
                         // মাইক সিট রো ১
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            _buildSeat('assets/icon_animals.png', 'ZODIAC', isHost: true),
+                            _buildSeat(null, '1'), // পিকচার বাদ, শুধু নাম্বার
                             GestureDetector(
                               onTap: () {
                                 setState(() { _isOnMic = !_isOnMic; });
@@ -341,7 +342,7 @@ class _RoomScreenState extends State<RoomScreen> {
                                 isActive: _isOnMic,
                               ),
                             ),
-                            _buildSeat('assets/icon_candy.png', 'CANDY'),
+                            _buildSeat(null, '3'), // পিকচার বাদ, শুধু নাম্বার
                           ],
                         ),
                         const SizedBox(height: 15),
@@ -349,7 +350,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            _buildSeat('assets/icon_diamond.png', 'DIAMOND'),
+                            _buildSeat(null, '4'), // পিকচার বাদ, শুধু নাম্বার
                             _buildSeat(null, '5'),
                           ],
                         ),
@@ -455,8 +456,8 @@ class _RoomScreenState extends State<RoomScreen> {
           alignment: Alignment.center,
           children: [
             Container(
-              width: 60,
-              height: 60,
+              width: 45,
+              height: 45,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: isActive ? Colors.purpleAccent : Colors.amber, width: 2),
@@ -464,10 +465,10 @@ class _RoomScreenState extends State<RoomScreen> {
               ),
             ),
             CircleAvatar(
-              radius: 26, 
+              radius: 19, 
               backgroundColor: isActive ? Colors.purpleAccent : Colors.black45,
               backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
-              child: imagePath == null ? const Icon(Icons.mic_none, color: Colors.white, size: 24) : null,
+              child: imagePath == null ? const Icon(Icons.mic_none, color: Colors.white, size: 18) : null,
             ),
             if (isHost)
               const Positioned(
@@ -482,7 +483,7 @@ class _RoomScreenState extends State<RoomScreen> {
           style: TextStyle(
             color: isActive ? Colors.purpleAccent : Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 11,
+            fontSize: 10,
           ),
         ),
       ],
