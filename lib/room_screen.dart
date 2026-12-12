@@ -42,7 +42,6 @@ class _RoomScreenState extends State<RoomScreen> {
   bool _isOnMic = false;
   int _micCount = 5; // Default to 5
 
-  
   void _showEmojiMenu(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -72,7 +71,6 @@ class _RoomScreenState extends State<RoomScreen> {
                 Expanded(
                   child: TabBarView(
                     children: [
-                      // Tab 1: Normal Emojis (1 to 27)
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -83,17 +81,14 @@ class _RoomScreenState extends State<RoomScreen> {
                         itemCount: 27,
                         itemBuilder: (context, index) {
                           return GestureDetector(
-                            onTap: () {
-                              Navigator.pop(context);
-                            },
+                            onTap: () => Navigator.pop(context),
                             child: Lottie.asset('assets/emoji${index + 1}.json'),
                           );
                         },
                       ),
-                      // Tab 2: Premium Emojis (premium1 to premium15)
                       GridView.builder(
                         padding: const EdgeInsets.all(15),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 4,
                           crossAxisSpacing: 10,
                           mainAxisSpacing: 10,
@@ -101,9 +96,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         itemCount: 15,
                         itemBuilder: (context, index) {
                           return GestureDetector(
-                            onTap: () {
-                              Navigator.pop(context);
-                            },
+                            onTap: () => Navigator.pop(context),
                             child: Lottie.asset('assets/premium${index + 1}.json'),
                           );
                         },
@@ -119,18 +112,14 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 
- 
-
-  // Party Tools এর মেনু ওপেন করার ফাংশন
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.black.withOpacity(0.6), // Semi-transparent dark background // ডার্ক থিম (ছবির মতো)
+      backgroundColor: Colors.black.withOpacity(0.6),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
-        // অপশন লিস্ট
         final List<Map<String, dynamic>> tools = [
           {'name': 'Broadcast', 'icon': Icons.campaign, 'color': Colors.blueAccent},
           {'name': 'Gathering', 'icon': Icons.flag, 'color': Colors.green},
@@ -159,8 +148,8 @@ class _RoomScreenState extends State<RoomScreen> {
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
                   crossAxisSpacing: 8,
                   mainAxisSpacing: 15,
                   childAspectRatio: 0.9,
@@ -172,19 +161,19 @@ class _RoomScreenState extends State<RoomScreen> {
                     children: [
                       Container(
                         padding: const EdgeInsets.all(10),
-                        decoration: const BoxDecoration(), // Removed background and border
-                        child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Mora') ? Image.asset('assets/mora.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Treasure') ? Image.asset('assets/treasure.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Music') ? Image.asset('assets/music.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Room PK') ? Image.asset('assets/room_pk.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'PK') ? Image.asset('assets/pk.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Calculator') ? Image.asset('assets/calculator.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Video') ? Image.asset('assets/video.png', width: 50, height: 50, fit: BoxFit.contain)
-                : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 50, height: 50, fit: BoxFit.contain)
-                : Icon(tool['icon'], color: tool['color'], size: 30),
+                        decoration: const BoxDecoration(),
+                        child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Mora') ? Image.asset('assets/mora.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Treasure') ? Image.asset('assets/treasure.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Music') ? Image.asset('assets/music.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Room PK') ? Image.asset('assets/room_pk.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'PK') ? Image.asset('assets/pk.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Calculator') ? Image.asset('assets/calculator.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Video') ? Image.asset('assets/video.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
+                            : Icon(tool['icon'], color: tool['color'], size: 30),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -205,7 +194,6 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 
-
   void _showRoomMenu(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -215,7 +203,7 @@ class _RoomScreenState extends State<RoomScreen> {
           height: 250,
           decoration: BoxDecoration(
             color: Colors.black.withOpacity(0.6),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -263,21 +251,21 @@ class _RoomScreenState extends State<RoomScreen> {
               shape: BoxShape.circle,
             ),
             child: Builder(
-            builder: (context) {
-              String imagePath = '';
-              if (label == 'Theme') imagePath = 'assets/theme.png';
-              else if (label == 'Decoration') imagePath = 'assets/decoration.png';
-              else if (label == 'Setting') imagePath = 'assets/setting.png';
-              else if (label == 'Share') imagePath = 'assets/share.png';
-              else if (label == 'Keep') imagePath = 'assets/keep.png';
-              else if (label == 'Exit') imagePath = 'assets/exit.png';
+              builder: (context) {
+                String imagePath = '';
+                if (label == 'Theme') imagePath = 'assets/theme.png';
+                else if (label == 'Decoration') imagePath = 'assets/decoration.png';
+                else if (label == 'Setting') imagePath = 'assets/setting.png';
+                else if (label == 'Share') imagePath = 'assets/share.png';
+                else if (label == 'Keep') imagePath = 'assets/keep.png';
+                else if (label == 'Exit') imagePath = 'assets/exit.png';
 
-              if (imagePath.isNotEmpty) {
-                return Image.asset(imagePath, width: 60, height: 60, fit: BoxFit.contain);
-              }
-              return Icon(icon, color: Colors.white, size: 24);
-            },
-          ),
+                if (imagePath.isNotEmpty) {
+                  return Image.asset(imagePath, width: 60, height: 60, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(icon, color: Colors.white, size: 24));
+                }
+                return Icon(icon, color: Colors.white, size: 24);
+              },
+            ),
           ),
           const SizedBox(height: 4),
           Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
@@ -295,7 +283,7 @@ class _RoomScreenState extends State<RoomScreen> {
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(
-                image: AssetImage('assets/login_bg.png'), 
+                image: AssetImage('assets/login_bg.png'),
                 fit: BoxFit.cover,
               ),
             ),
@@ -370,13 +358,13 @@ class _RoomScreenState extends State<RoomScreen> {
                     GestureDetector(
                       onTap: () {
                         setState(() {
-                          _isOnMic = !_isOnMic; 
+                          _isOnMic = !_isOnMic;
                         });
                       },
                       child: _buildSeat(
-                        _isOnMic ? 'assets/icon_fruity.png' : null, 
-                        'You', 
-                        isActive: _isOnMic, 
+                        _isOnMic ? 'assets/icon_fruity.png' : null,
+                        'You',
+                        isActive: _isOnMic,
                       ),
                     ),
                     _buildSeat('assets/icon_candy.png', 'Seat 3'),
@@ -423,9 +411,9 @@ class _RoomScreenState extends State<RoomScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // === নিচের অ্যাকশন বার ===
+                // === নিচের অ্যাকশন বার (গ্লাস ইফেক্টসহ) ===
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 5), 
+                  padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 5),
                   decoration: BoxDecoration(
                     color: Colors.transparent,
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
@@ -455,12 +443,43 @@ class _RoomScreenState extends State<RoomScreen> {
 
                       // ৭নং বাটন (Gift): একটু বড়
                       _buildGlassIcon('assets/room_bottom_gift.png', 45),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 10),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  // গ্লাস ইফেক্টসহ আইকন তৈরির ফাংশন
+  Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: size + 20,
+        height: size + 20,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white.withOpacity(0.15), // গ্লাসের মতো হালকা সাদা
+          border: Border.all(
+            color: Colors.white.withOpacity(0.3), // হালকা বর্ডার
+            width: 1.0,
+          ),
+        ),
+        padding: const EdgeInsets.all(8),
+        child: Image.asset(
+          imagePath,
+          width: size,
+          height: size,
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return Icon(Icons.image_not_supported, color: Colors.white, size: size);
+          },
+        ),
       ),
     );
   }
@@ -477,13 +496,13 @@ class _RoomScreenState extends State<RoomScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isActive ? Colors.purpleAccent : Colors.amber, 
+                  color: isActive ? Colors.purpleAccent : Colors.amber,
                   width: 3
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3), 
-                    blurRadius: 10, 
+                    color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3),
+                    blurRadius: 10,
                     spreadRadius: 2
                   )
                 ],
@@ -493,8 +512,8 @@ class _RoomScreenState extends State<RoomScreen> {
               radius: 35,
               backgroundColor: isActive ? Colors.purpleAccent : Colors.black45,
               backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
-              child: imagePath == null 
-                  ? const Icon(Icons.mic_off, color: Colors.white, size: 30) 
+              child: imagePath == null
+                  ? const Icon(Icons.mic_off, color: Colors.white, size: 30)
                   : null,
             ),
             if (isHost)
