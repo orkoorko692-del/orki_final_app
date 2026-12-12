@@ -211,21 +211,19 @@ class _RoomScreenState extends State<RoomScreen> {
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
                 child: Container(
-                  color: const Color(0xFF311B92).withOpacity(0.85), // গাঢ় বেগুনি
+                  color: const Color(0xFF2A1454).withOpacity(0.85), // গাঢ় বেগুনি
                 ),
               ),
             ),
             
-            // ২. বাটনগুলো সঠিক পজিশনে বসানো
+            // ২. বাটনগুলো একদম মাঝখানে এবং কাছাকাছি বসানো
             Material(
               color: Colors.transparent,
-              child: SafeArea(
+              child: Center(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min, // বাটন দুটো কাছাকাছি রাখার জন্য
                   children: [
-                    const Spacer(flex: 2),
-                    
-                    // Keep Button (উপরের দিকে)
+                    // Keep Button
                     GestureDetector(
                       onTap: () {
                         Navigator.pop(context);
@@ -238,12 +236,12 @@ class _RoomScreenState extends State<RoomScreen> {
                               color: const Color(0xFFB39DDB).withOpacity(0.9), // হালকা বেগুনি গোল
                               shape: BoxShape.circle,
                               boxShadow: [
-                                BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 15, spreadRadius: 2)
+                                BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)
                               ]
                             ),
                             child: const Icon(Icons.call_received, color: Colors.white, size: 50),
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: 10),
                           const Text(
                             'Keep',
                             style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
@@ -252,13 +250,13 @@ class _RoomScreenState extends State<RoomScreen> {
                       ),
                     ),
                     
-                    const Spacer(flex: 3), // দুই বাটনের মাঝে বড় ফাঁকা জায়গা
+                    const SizedBox(height: 50), // বাটন দুটোর মাঝের ফাঁকা জায়গা (কাছাকাছি)
                     
-                    // Exit Button (নিচের দিকে)
+                    // Exit Button
                     GestureDetector(
                       onTap: () {
-                        Navigator.pop(context); // মেনু বন্ধ
-                        Navigator.pop(context); // রুম থেকে বের
+                        Navigator.pop(context);
+                        Navigator.pop(context);
                       },
                       child: Column(
                         children: [
@@ -268,12 +266,12 @@ class _RoomScreenState extends State<RoomScreen> {
                               color: const Color(0xFFB39DDB).withOpacity(0.9),
                               shape: BoxShape.circle,
                               boxShadow: [
-                                BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 15, spreadRadius: 2)
+                                BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)
                               ]
                             ),
                             child: const Icon(Icons.power_settings_new, color: Colors.white, size: 50),
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: 10),
                           const Text(
                             'Exit',
                             style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
@@ -281,7 +279,6 @@ class _RoomScreenState extends State<RoomScreen> {
                         ],
                       ),
                     ),
-                    const Spacer(flex: 2),
                   ],
                 ),
               ),
