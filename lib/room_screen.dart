@@ -549,35 +549,35 @@ class _RoomScreenState extends State<RoomScreen> {
           alignment: Alignment.center,
           children: [
             Container(
-              width: 80,
-              height: 80,
+              width: 60, // সাইজ ছোট করা হলো (আগে ৮০ ছিল)
+              height: 60, 
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: isActive ? Colors.purpleAccent : Colors.amber,
-                  width: 3
+                  width: 2 // বর্ডার পাতলা করা হলো
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3),
-                    blurRadius: 10,
-                    spreadRadius: 2
+                    blurRadius: 8,
+                    spreadRadius: 1
                   )
                 ],
               ),
             ),
             CircleAvatar(
-              radius: 35,
+              radius: 26, // ভেতরের সাইজ ছোট করা হলো (আগে ৩৫ ছিল)
               backgroundColor: isActive ? Colors.purpleAccent : Colors.black45,
               backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
               child: imagePath == null
-                  ? const Icon(Icons.mic_off, color: Colors.white, size: 30)
+                  ? const Icon(Icons.mic_none, color: Colors.white, size: 24) // সুন্দর আউটলাইন মাইক আইকন
                   : null,
             ),
             if (isHost)
               const Positioned(
-                top: -10,
-                child: Icon(Icons.military_tech, color: Colors.amber, size: 30),
+                top: -8,
+                child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
               ),
           ],
         ),
@@ -587,7 +587,7 @@ class _RoomScreenState extends State<RoomScreen> {
           style: TextStyle(
             color: isActive ? Colors.purpleAccent : Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 14,
+            fontSize: 11, // লেখার সাইজ ছোট করা হলো
           ),
         ),
       ],
