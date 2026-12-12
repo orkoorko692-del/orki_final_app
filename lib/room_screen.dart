@@ -434,35 +434,27 @@ class _RoomScreenState extends State<RoomScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // ১নং বাটন (Grid): এখানে ক্লিক করলে Party Tools ওপেন হবে
-                      GestureDetector(
-                        onTap: () => _showPartyTools(context),
-                        child: Image.asset('assets/room_bottom_grid.png', width: 30, height: 30, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.grid_view, color: Colors.white, size: 40)),
-                      ),
-                      
+                      // ১নং বাটন (Grid)
+                      _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
+
                       // ২নং বাটন (Speaker)
-                      Image.asset('assets/room_bottom_volume.png', width: 30, height: 30, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.volume_up, color: Colors.white, size: 40)),
-                      
+                      _buildGlassIcon('assets/room_bottom_volume.png', 26),
+
                       // ৩নং বাটন (Wand)
-                      Image.asset('assets/room_bottom_wand.png', width: 30, height: 30, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.auto_fix_high, color: Colors.white, size: 40)),
-                      
+                      _buildGlassIcon('assets/room_bottom_wand.png', 26),
+
                       // ৪নং বাটন (Chat)
-                      Image.asset('assets/room_bottom_chat.png', width: 30, height: 30, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.chat, color: Colors.white, size: 40)),
-                      
+                      _buildGlassIcon('assets/room_bottom_chat.png', 26),
+
                       // ৫নং বাটন (Emoji): মাইকে থাকলে দেখাবে
-                      if (_isOnMic) 
-                        GestureDetector(
-                        onTap: () => _showEmojiMenu(context),
-                        child: Image.asset('assets/room_bottom_emoji.png', width: 30, height: 30, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.emoji_emotions, color: Colors.white, size: 40)),
-                      ),
-                        
+                      if (_isOnMic)
+                        _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
+
                       // ৬নং বাটন (Game)
-                      Image.asset('assets/room_bottom_game.png', width: 30, height: 30, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.gamepad, color: Colors.white, size: 40)),
-                      
+                      _buildGlassIcon('assets/room_bottom_game.png', 26),
+
                       // ৭নং বাটন (Gift): একটু বড়
-                      Image.asset('assets/room_bottom_gift.png', width: 55, height: 55, fit: BoxFit.contain, errorBuilder: (c,e,s) => const Icon(Icons.card_giftcard, color: Colors.amber, size: 55)), 
-                    ],
-                  ),
+                      _buildGlassIcon('assets/room_bottom_gift.png', 45),
                 ),
                 const SizedBox(height: 10),
               ],
