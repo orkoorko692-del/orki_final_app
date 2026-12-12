@@ -1,3 +1,4 @@
+import 'main_screen.dart';
 import 'package:flutter/material.dart';
 
 class PopularScreen extends StatelessWidget {
@@ -157,6 +158,24 @@ class PopularScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
+    
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.amber,
+        unselectedItemColor: Colors.grey,
+        currentIndex: 1, // Assuming Popular is index 1
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.star), label: 'Popular'),
+          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Message'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Me'),
+        ],
+        onTap: (index) {
+          if (index == 0) {
+            Navigator.pop(context); // Go back to main screen
+          }
+        },
+      ),
+);
   }
 }
