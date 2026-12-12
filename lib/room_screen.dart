@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'room_info_screen.dart';
-import 'room_details_popup.dart';
 import 'settings_screen.dart';
+import 'room_details_popup.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +42,7 @@ class _RoomScreenState extends State<RoomScreen> {
   }
 
   bool _isOnMic = false;
-  int _micCount = 5; // Default to 5
+  int _micCount = 5;
 
   void _showEmojiMenu(BuildContext context) {
     showModalBottomSheet(
@@ -84,7 +84,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () => Navigator.pop(context),
-                            child: Lottie.asset('assets/emoji${index + 1}.json'),
+                            child: Lottie.asset('assets/emoji${index + 1}.json', errorBuilder: (c,e,s)=>const Icon(Icons.emoji_emotions, color: Colors.white)),
                           );
                         },
                       ),
@@ -99,7 +99,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () => Navigator.pop(context),
-                            child: Lottie.asset('assets/premium${index + 1}.json'),
+                            child: Lottie.asset('assets/premium${index + 1}.json', errorBuilder: (c,e,s)=>const Icon(Icons.star, color: Colors.amber)),
                           );
                         },
                       ),
@@ -142,19 +142,13 @@ class _RoomScreenState extends State<RoomScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Party Tools',
-                style: TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
-              ),
+              const Text('Party Tools', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 15),
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 15,
-                  childAspectRatio: 0.9,
+                  crossAxisCount: 4, crossAxisSpacing: 8, mainAxisSpacing: 15, childAspectRatio: 0.9,
                 ),
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
@@ -164,27 +158,10 @@ class _RoomScreenState extends State<RoomScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: const BoxDecoration(),
-                        child: (tool['name'] == 'Broadcast') ? Image.asset('assets/broadcast.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Gathering') ? Image.asset('assets/gathering.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Wheel') ? Image.asset('assets/wheel.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Mora') ? Image.asset('assets/mora.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Treasure') ? Image.asset('assets/treasure.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Music') ? Image.asset('assets/music.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Room PK') ? Image.asset('assets/room_pk.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'PK') ? Image.asset('assets/pk.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Calculator') ? Image.asset('assets/calculator.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Video') ? Image.asset('assets/video.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : (tool['name'] == 'Clean') ? Image.asset('assets/clean.png', width: 50, height: 50, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(tool['icon'], color: tool['color'], size: 30))
-                            : Icon(tool['icon'], color: tool['color'], size: 30),
+                        child: Icon(tool['icon'], color: tool['color'], size: 35),
                       ),
                       const SizedBox(height: 2),
-                      Text(
-                        tool['name'],
-                        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [Shadow(offset: Offset(1, 1), blurRadius: 3, color: Colors.black)]),
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
                   );
                 },
@@ -206,53 +183,37 @@ class _RoomScreenState extends State<RoomScreen> {
       pageBuilder: (context, animation, secondaryAnimation) {
         return Stack(
           children: [
-            // ১. আয়নার মতো গ্লাস ইফেক্ট ও গাঢ় বেগুনি ব্যাকগ্রাউন্ড
             Positioned.fill(
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
-                child: Container(
-                  color: const Color(0xFF2A1454).withOpacity(0.85), // গাঢ় বেগুনি
-                ),
+                child: Container(color: const Color(0xFF2A1454).withOpacity(0.85)),
               ),
             ),
-            
-            // ২. বাটনগুলো একদম মাঝখানে এবং কাছাকাছি বসানো
             Material(
               color: Colors.transparent,
               child: Center(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min, // বাটন দুটো কাছাকাছি রাখার জন্য
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Keep Button
                     GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-                      },
+                      onTap: () => Navigator.pop(context),
                       child: Column(
                         children: [
                           Container(
                             padding: const EdgeInsets.all(25),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFB39DDB).withOpacity(0.9), // হালকা বেগুনি গোল
+                              color: const Color(0xFFB39DDB).withOpacity(0.9),
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)
-                              ]
+                              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)]
                             ),
                             child: const Icon(Icons.call_received, color: Colors.white, size: 50),
                           ),
                           const SizedBox(height: 10),
-                          const Text(
-                            'Keep',
-                            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
-                          ),
+                          const Text('Keep', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
-                    
-                    const SizedBox(height: 50), // বাটন দুটোর মাঝের ফাঁকা জায়গা (কাছাকাছি)
-                    
-                    // Exit Button
+                    const SizedBox(height: 50),
                     GestureDetector(
                       onTap: () {
                         Navigator.pop(context);
@@ -265,17 +226,12 @@ class _RoomScreenState extends State<RoomScreen> {
                             decoration: BoxDecoration(
                               color: const Color(0xFFB39DDB).withOpacity(0.9),
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)
-                              ]
+                              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)]
                             ),
                             child: const Icon(Icons.power_settings_new, color: Colors.white, size: 50),
                           ),
                           const SizedBox(height: 10),
-                          const Text(
-                            'Exit',
-                            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
-                          ),
+                          const Text('Exit', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -289,67 +245,18 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 
-  Widget _buildMenuOption(IconData icon, String label) {
-    return GestureDetector(
-      onTap: () {
-        if (label == 'Setting') {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const SettingsScreen()),
-          );
-        }
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              color: Colors.transparent,
-              shape: BoxShape.circle,
-            ),
-            child: Builder(
-              builder: (context) {
-                String imagePath = '';
-                if (label == 'Theme') imagePath = 'assets/theme.png';
-                else if (label == 'Decoration') imagePath = 'assets/decoration.png';
-                else if (label == 'Setting') imagePath = 'assets/setting.png';
-                else if (label == 'Share') imagePath = 'assets/share.png';
-                else if (label == 'Keep') imagePath = 'assets/keep.png';
-                else if (label == 'Exit') imagePath = 'assets/exit.png';
-
-                if (imagePath.isNotEmpty) {
-                  return Image.asset(imagePath, width: 60, height: 60, fit: BoxFit.contain, errorBuilder: (c,e,s)=>Icon(icon, color: Colors.white, size: 24));
-                }
-                return Icon(icon, color: Colors.white, size: 24);
-              },
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-          // ১. ব্যাকগ্রাউন্ড ইমেজ
           Container(
             decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage('assets/login_bg.png'),
-                fit: BoxFit.cover,
-              ),
+              image: DecorationImage(image: AssetImage('assets/login_bg.png'), fit: BoxFit.cover),
             ),
           ),
-          // কালো ওভারলে
           Container(color: Colors.black.withOpacity(0.6)),
 
-          // ২. মূল কন্টেন্ট
           SafeArea(
             child: Column(
               children: [
@@ -362,17 +269,17 @@ class _RoomScreenState extends State<RoomScreen> {
                       Row(
                         children: [
                           GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => const RoomDetailsPopup(),
-                          );
-                        },
-                        child: const CircleAvatar(
-                          radius: 22,
-                          backgroundImage: AssetImage('assets/icon_fruity.png'),
-                        ),
-                      ),
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (context) => const RoomDetailsPopup(),
+                              );
+                            },
+                            child: const CircleAvatar(
+                              radius: 22,
+                              backgroundImage: AssetImage('assets/icon_fruity.png'),
+                            ),
+                          ),
                           const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -414,70 +321,78 @@ class _RoomScreenState extends State<RoomScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 30),
+                // === মাইক সিট ও চ্যাট এরিয়া (স্ক্রলেবল) ===
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        // মাইক সিট রো ১
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _buildSeat('assets/icon_animals.png', 'ZODIAC', isHost: true),
+                            GestureDetector(
+                              onTap: () {
+                                setState(() { _isOnMic = !_isOnMic; });
+                              },
+                              child: _buildSeat(
+                                _isOnMic ? 'assets/icon_fruity.png' : null,
+                                _isOnMic ? 'YOU' : '2',
+                                isActive: _isOnMic,
+                              ),
+                            ),
+                            _buildSeat('assets/icon_candy.png', 'CANDY'),
+                          ],
+                        ),
+                        const SizedBox(height: 15),
+                        // মাইক সিট রো ২
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _buildSeat('assets/icon_diamond.png', 'DIAMOND'),
+                            _buildSeat(null, '5'),
+                          ],
+                        ),
+                        // ভবিষ্যতে এখানে আরও Row যোগ করলে মাইক বাড়বে এবং চ্যাট নিচে নামবে
 
-                // === মাইক সিট এরিয়া ===
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _buildSeat('assets/icon_animals.png', 'Seat 1', isHost: true),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _isOnMic = !_isOnMic;
-                        });
-                      },
-                      child: _buildSeat(
-                        _isOnMic ? 'assets/icon_fruity.png' : null,
-                        'You',
-                        isActive: _isOnMic,
-                      ),
+                        // মাইক এবং চ্যাটের মাঝে সুন্দর দূরত্ব 
+                        const SizedBox(height: 30),
+
+                        // === চ্যাট এরিয়া ===
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                          child: Row(
+                            children: const [
+                              Text('All', style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold)),
+                              SizedBox(width: 10),
+                              Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 14)),
+                              Spacer(),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          height: 140, 
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          padding: const EdgeInsets.all(15),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withOpacity(0.5),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              'Welcome to Orki. Please respect each other and chat in a decent manner.',
+                              style: TextStyle(color: Colors.white70, fontSize: 14),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                      ],
                     ),
-                    _buildSeat('assets/icon_candy.png', 'Seat 3'),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _buildSeat('assets/icon_diamond.png', 'Seat 4'),
-                    _buildSeat('assets/icon_fruity.png', 'Seat 5'),
-                  ],
-                ),
-
-                const Spacer(),
-
-                // === চ্যাট এরিয়া ===
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                  child: Row(
-                    children: const [
-                      Text('All', style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold)),
-                      SizedBox(width: 10),
-                      Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 14)),
-                      Spacer(),
-                    ],
                   ),
                 ),
-                Container(
-                  height: 180,
-                  margin: const EdgeInsets.symmetric(horizontal: 20),
-                  padding: const EdgeInsets.all(15),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      'Welcome to Orki. Please respect each other and chat in a decent manner.',
-                      style: TextStyle(color: Colors.white70, fontSize: 14),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
 
-                // === নিচের অ্যাকশন বার (গ্লাস ইফেক্টসহ) ===
+                // === নিচের অ্যাকশন বার (সবসময় নিচে ফিক্সড) ===
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 5),
                   decoration: BoxDecoration(
@@ -488,26 +403,13 @@ class _RoomScreenState extends State<RoomScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // ১নং বাটন (Grid)
                       _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
-
-                      // ২নং বাটন (Speaker)
                       _buildGlassIcon('assets/room_bottom_volume.png', 26),
-
-                      // ৩নং বাটন (Wand)
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
-
-                      // ৪নং বাটন (Chat)
                       _buildGlassIcon('assets/room_bottom_chat.png', 26),
-
-                      // ৫নং বাটন (Emoji): মাইকে থাকলে দেখাবে
                       if (_isOnMic)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
-
-                      // ৬নং বাটন (Game)
                       _buildGlassIcon('assets/room_bottom_game.png', 26),
-
-                      // ৭নং বাটন (Gift): একটু বড়
                       _buildGlassIcon('assets/room_bottom_gift.png', 45),
                     ],
                   ),
@@ -521,7 +423,6 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 
-  // গ্লাস ইফেক্টসহ আইকন তৈরির ফাংশন
   Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     return GestureDetector(
       onTap: onTap,
@@ -530,11 +431,8 @@ class _RoomScreenState extends State<RoomScreen> {
         height: size + 10,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withOpacity(0.15), // গ্লাসের মতো হালকা সাদা
-          border: Border.all(
-            color: Colors.white.withOpacity(0.3), // হালকা বর্ডার
-            width: 1.0,
-          ),
+          color: Colors.white.withOpacity(0.15),
+          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.0),
         ),
         padding: const EdgeInsets.all(5),
         child: Image.asset(
@@ -557,30 +455,19 @@ class _RoomScreenState extends State<RoomScreen> {
           alignment: Alignment.center,
           children: [
             Container(
-              width: 60, // সাইজ ছোট করা হলো (আগে ৮০ ছিল)
-              height: 60, 
+              width: 60,
+              height: 60,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: isActive ? Colors.purpleAccent : Colors.amber,
-                  width: 2 // বর্ডার পাতলা করা হলো
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3),
-                    blurRadius: 8,
-                    spreadRadius: 1
-                  )
-                ],
+                border: Border.all(color: isActive ? Colors.purpleAccent : Colors.amber, width: 2),
+                boxShadow: [BoxShadow(color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3), blurRadius: 8, spreadRadius: 1)],
               ),
             ),
             CircleAvatar(
-              radius: 26, // ভেতরের সাইজ ছোট করা হলো (আগে ৩৫ ছিল)
+              radius: 26, 
               backgroundColor: isActive ? Colors.purpleAccent : Colors.black45,
               backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
-              child: imagePath == null
-                  ? const Icon(Icons.mic_none, color: Colors.white, size: 24) // সুন্দর আউটলাইন মাইক আইকন
-                  : null,
+              child: imagePath == null ? const Icon(Icons.mic_none, color: Colors.white, size: 24) : null,
             ),
             if (isHost)
               const Positioned(
@@ -595,7 +482,7 @@ class _RoomScreenState extends State<RoomScreen> {
           style: TextStyle(
             color: isActive ? Colors.purpleAccent : Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 11, // লেখার সাইজ ছোট করা হলো
+            fontSize: 11,
           ),
         ),
       ],
