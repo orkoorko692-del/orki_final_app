@@ -1,4 +1,4 @@
-wimport 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:math';
 import 'local_service.dart';
@@ -65,31 +65,17 @@ class _HomeScreenState extends State<HomeScreen> {
         appBar: AppBar(
           backgroundColor: Colors.white,
           elevation: 0,
-title: Row(
-  children: [
-    const Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
-    const SizedBox(width: 20),
-    InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const PopularScreen()),
-        );
-      },
-      child: const Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-    ),
-    const SizedBox(width: 15),
-    InkWell(
-      onTap: () { /* Activity later */ },
-      child: const Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-    ),
-    const SizedBox(width: 15),
-    InkWell(
-      onTap: () { /* News later */ },
-      child: const Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-    ),
-  ],
-),
+          title: Row(
+            children: const [
+              Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
+              SizedBox(width: 20),
+              Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                SizedBox(width: 15),
+                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                SizedBox(width: 15),
+                Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+            ],
+          ),
           actions: [
             IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
             
