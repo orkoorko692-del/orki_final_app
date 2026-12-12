@@ -361,10 +361,18 @@ class _RoomScreenState extends State<RoomScreen> {
                     children: [
                       Row(
                         children: [
-                          const CircleAvatar(
-                            radius: 22,
-                            backgroundImage: AssetImage('assets/icon_fruity.png'),
-                          ),
+                          GestureDetector(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) => const RoomDetailsPopup(),
+                          );
+                        },
+                        child: const CircleAvatar(
+                          radius: 22,
+                          backgroundImage: AssetImage('assets/icon_fruity.png'),
+                        ),
+                      ),
                           const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
