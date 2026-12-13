@@ -386,7 +386,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
                       _buildGlassIcon('assets/room_bottom_volume.png', 26),
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
-                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showModalBottomSheet(context: context, isScrollControlled: true, builder: (context) => Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom), child: const ChatSystem())); }),
+                      _buildGlassIcon('assets/room_bottom_chat.png', 26),
                       if (_isOnMic)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
                       _buildGlassIcon('assets/room_bottom_game.png', 26),
