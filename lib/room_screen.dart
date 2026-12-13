@@ -410,7 +410,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
                       _buildGlassIcon('assets/room_bottom_volume.png', 26),
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
-                      _buildGlassIcon('assets/room_bottom_chat.png', 26),
+                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () => _showChatBottomSheet(context)),
                       if (_isOnMic)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
                       _buildGlassIcon('assets/room_bottom_game.png', 26),
@@ -570,3 +570,77 @@ class _RoomScreenState extends State<RoomScreen> {
     );
   }
 }
+
+  void _showChatBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          child: Container(
+            height: 300,
+            decoration: const BoxDecoration(
+              color: Color(0xFF1E1E2C),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            child: Column(
+              children: [
+                const Padding(
+                  padding: EdgeInsets.all(15.0),
+                  child: Text(
+                    'Room Chat',
+                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const Divider(color: Colors.grey),
+                const Expanded(
+                  child: Center(
+                    child: Text(
+                      'No messages yet. Start chatting!',
+                      style: TextStyle(color: Colors.grey, fontSize: 14),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          autofocus: true,
+                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          decoration: InputDecoration(
+                            hintText: 'Type a message...',
+                            hintStyle: const TextStyle(color: Colors.grey),
+                            filled: true,
+                            fillColor: Colors.white.withOpacity(0.1),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(30),
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      CircleAvatar(
+                        backgroundColor: Colors.purpleAccent,
+                        child: IconButton(
+                          icon: const Icon(Icons.send, color: Colors.white, size: 20),
+                          onPressed: () {
+                            // মেসেজ পাঠানোর লজিক পরে যোগ হবে
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
