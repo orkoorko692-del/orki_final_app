@@ -364,17 +364,8 @@ class _RoomScreenState extends State<RoomScreen> {
 
                         // === চ্যাট এরিয়া ===
                         const SizedBox(height: 20), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                          child: Row(
-                            children: const [
-                              Text('All', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
-                              SizedBox(width: 10),
-                              Text('Chat', style: TextStyle(color: Colors.grey, fontSize: 12)),
-                              Spacer(),
-                            ],
-                          ),
-                        ),
+                  // === চ্যাট সিস্টেম (All/Chat হেডার সহ) ===
+                  const ChatSystem(),
                         const SizedBox(height: 10),
                       ],
                     ),
