@@ -362,7 +362,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         const SizedBox(height: 30),
 
                         // === চ্যাট এরিয়া ===
-                        const SizedBox(height: 200), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
+                        const SizedBox(height: 20), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                           child: Row(
