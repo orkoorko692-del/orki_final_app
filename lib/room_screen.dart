@@ -299,7 +299,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           const Text('241', style: TextStyle(color: Colors.white, fontSize: 16)),
                           const SizedBox(width: 15),
                           CircleAvatar(
-                            backgroundColor: Colors.black45,
+                            backgroundColor: Colors.white.withOpacity(0.2),
                             radius: 18,
                             child: IconButton(
                               icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 20),
@@ -436,7 +436,7 @@ class _RoomScreenState extends State<RoomScreen> {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Colors.white.withOpacity(0.15),
-          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.0),
+          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
         ),
         padding: const EdgeInsets.all(5),
         child: Image.asset(
@@ -463,8 +463,8 @@ class _RoomScreenState extends State<RoomScreen> {
               height: 65,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.transparent, width: 0),
-                boxShadow: [BoxShadow(color: isActive ? Colors.purpleAccent.withOpacity(0.5) : Colors.amber.withOpacity(0.3), blurRadius: 8, spreadRadius: 1)],
+                border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+                boxShadow: [],
               ),
             ),
             CircleAvatar(
