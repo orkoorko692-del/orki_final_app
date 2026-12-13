@@ -374,22 +374,6 @@ class _RoomScreenState extends State<RoomScreen> {
                             ],
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                          child: Text(
-                            'Welcome to Orki. Please respect each other and chat in a decent manner.',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11, // আরও ছোট করা হলো
-                              fontWeight: FontWeight.w500,
-                              shadows: [
-                                Shadow(color: Colors.black, blurRadius: 4, offset: Offset(1, 1)),
-                                Shadow(color: Colors.black, blurRadius: 4, offset: Offset(-1, -1)),
-                              ]
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
                         const SizedBox(height: 10),
                       ],
                     ),
