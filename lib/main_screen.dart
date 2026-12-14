@@ -34,19 +34,19 @@ class _MainScreenState extends State<MainScreen> {
         unselectedItemColor: Colors.grey,
         items: [
           BottomNavigationBarItem(
-            icon: Image.asset('assets/nav_home.png', width: 30, height: 30, errorBuilder: (c, o, s) => const Icon(Icons.home)),
+            icon: Icon(Icons.home_rounded, size: 28),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset('assets/nav_game.png', width: 30, height: 30, errorBuilder: (c, o, s) => const Icon(Icons.gamepad)),
+            icon: Icon(Icons.sports_esports_rounded, size: 28),
             label: 'Game',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset('assets/nav_message.png', width: 30, height: 30, errorBuilder: (c, o, s) => const Icon(Icons.message)),
+            icon: Icon(Icons.chat_bubble_rounded, size: 28),
             label: 'Message',
           ),
           BottomNavigationBarItem(
-            icon: Image.asset('assets/nav_me.png', width: 30, height: 30, errorBuilder: (c, o, s) => const Icon(Icons.person)),
+            icon: Icon(Icons.person_rounded, size: 28),
             label: 'Me',
           ),
         ],

@@ -153,21 +153,21 @@ class _MeScreenState extends State<MeScreen> {
                           ),
                           child: Column(
                             children: [
-                              _buildMenuItem(Icons.account_balance_wallet_rounded, 'Wallet'),
+                              _buildMenuItem(Icons.account_balance_wallet_outlined, 'Wallet'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.workspace_premium_rounded, 'Level', trailing: _buildLevelBadge()),
+                              _buildMenuItem(Icons.workspace_premium_outlined, 'Level', trailing: _buildLevelBadge()),
                               _buildDivider(),
-                              _buildMenuItem(Icons.verified_rounded, 'SVIP'),
+                              _buildMenuItem(Icons.verified_outlined, 'SVIP'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.favorite_rounded, 'CP'),
+                              _buildMenuItem(Icons.favorite_border_rounded, 'CP'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.card_giftcard_rounded, 'Invite Friends', trailing: _buildEarnCoins()),
+                              _buildMenuItem(Icons.card_giftcard_outlined, 'Invite Friends', trailing: _buildEarnCoins()),
                               _buildDivider(),
-                              _buildMenuItem(Icons.emoji_events_rounded, 'Medal'),
+                              _buildMenuItem(Icons.emoji_events_outlined, 'Medal'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.backpack_rounded, 'Backpack'),
+                              _buildMenuItem(Icons.backpack_outlined, 'Backpack'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.settings_rounded, 'Settings'),
+                              _buildMenuItem(Icons.settings_outlined, 'Settings'),
                             ],
                           ),
                         ),
@@ -197,7 +197,7 @@ class _MeScreenState extends State<MeScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Row(
           children: [
-            Icon(icon, color: Colors.black87, size: 24),
+            Icon(icon, color: const Color(0xFF5A6478), size: 24),
             const SizedBox(width: 14),
             Expanded(
               child: Text(
