@@ -1,7 +1,20 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'auth_screen.dart'; // আপনার লগইন বা শুরু করার স্ক্রিন
+import 'auth_screen.dart';
+import 'local_service.dart'; // আপনার লগইন বা শুরু করার স্ক্রিন
+
+Future<void> _seedDemoUser() async {
+  try {
+    if (await LocalService.getData('user_id') == null) {
+      await LocalService.saveData('user_id', '00000000-0000-0000-0000-000000000001');
+      await LocalService.saveData('user_name', 'Demo User');
+      await LocalService.saveData('user_email', 'demo@orki.app');
+    }
+  } catch (e) {
+    print('Seed error: $e');
+  }
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +34,7 @@ Future<void> main() async {
     url: 'https://prvldlldkemnzsucxfoj.supabase.co',
     anonKey: 'sb_publishable_eJzjYT9JvZwBpvyIt3VcWg_HOpAYbNW', // এখানে আপনার পাবলিশেবল কী বসানো আছে
   );
+  await _seedDemoUser();
   
   runApp(const MyApp());
 }
