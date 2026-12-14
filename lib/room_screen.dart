@@ -252,7 +252,15 @@ class _RoomScreenState extends State<RoomScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
-        children: [
+      children: [
+        // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
+        Positioned(
+          bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
+          left: 0,
+          right: 0,
+          child: ChatSystem(focusNode: _chatFocusNode),
+        ),
+        // === চ্যাট সিস্টেম শেষ ===
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(image: AssetImage('assets/room_default_bg.png'), fit: BoxFit.cover),
@@ -365,8 +373,7 @@ class _RoomScreenState extends State<RoomScreen> {
                         // === চ্যাট এরিয়া ===
                         const SizedBox(height: 20), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
                   // === চ্যাট সিস্টেম (All/Chat হেডার সহ) ===
-                  const ChatSystem(),
-                        const SizedBox(height: 10),
+                                          const SizedBox(height: 10),
                       ],
                     ),
                   ),
