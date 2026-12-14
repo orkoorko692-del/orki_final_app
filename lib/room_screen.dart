@@ -504,6 +504,44 @@ class _RoomScreenState extends State<RoomScreen> {
     ],
   );
 }) {
+  return Column(
+    children: [
+      Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
+              image: imagePath != null
+                  ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
+                  : null,
+            ),
+            child: imagePath == null
+                ? const Icon(Icons.mic_none, color: Colors.white, size: 20)
+                : null,
+          ),
+          if (isHost)
+            const Positioned(
+              top: -8,
+              child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
+            ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(
+        label,
+        style: TextStyle(
+          color: isActive ? Colors.purpleAccent : Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 10,
+        ),
+      ),
+    ],
+  );
+}) {
     return Column(
       children: [
         Stack(
