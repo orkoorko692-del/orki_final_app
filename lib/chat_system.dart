@@ -17,7 +17,6 @@ class _ChatSystemState extends State<ChatSystem> {
         _messages.add(_controller.text.trim());
         _controller.clear();
       });
-      Navigator.pop(context); // ডায়ালগ বন্ধ
     }
   }
 
@@ -25,22 +24,12 @@ class _ChatSystemState extends State<ChatSystem> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: Colors.black87,
-      title: const Text('Send Message', style: TextStyle(color: Colors.white, fontSize: 16)),
+      title: const Text('Room Chat', style: TextStyle(color: Colors.white, fontSize: 16)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextField(
-            controller: _controller,
-            autofocus: true,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(
-              hintText: 'Type a message...',
-              hintStyle: TextStyle(color: Colors.grey),
-              border: OutlineInputBorder(),
-            ),
-          ),
-          if (_messages.isNotEmpty) ...[
-            const SizedBox(height: 10),
+          // মেসেজ লিস্ট
+          if (_messages.isNotEmpty)
             Container(
               height: 100,
               child: ListView.builder(
@@ -53,13 +42,23 @@ class _ChatSystemState extends State<ChatSystem> {
                 },
               ),
             ),
-          ],
+          // ইনপুট বক্স
+          TextField(
+            controller: _controller,
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(
+              hintText: 'Type a message...',
+              hintStyle: TextStyle(color: Colors.grey),
+              border: OutlineInputBorder(),
+            ),
+            onSubmitted: (_) => _sendMessage(),
+          ),
         ],
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          child: const Text('Close', style: TextStyle(color: Colors.grey)),
         ),
         ElevatedButton(
           onPressed: _sendMessage,
