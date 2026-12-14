@@ -172,7 +172,7 @@ class _MeScreenState extends State<MeScreen> {
                           ),
                         ),
 
-                        const Spacer(),
+                        const SizedBox(height: 12),
                         const SizedBox(height: 8),
                       ],
                     ),
