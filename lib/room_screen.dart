@@ -375,6 +375,34 @@ class _RoomScreenState extends State<RoomScreen> {
                         const SizedBox(height: 20), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
                   // === চ্যাট সিস্টেম (All/Chat হেডার সহ) ===
                                           const SizedBox(height: 10),
+
+                  // === মেসেজ লিস্ট (রুমের স্ক্রিনে) ===
+                  if (_roomMessages.isNotEmpty)
+                    Container(
+                      height: 120,
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: ListView.builder(
+                        itemCount: _roomMessages.length,
+                        itemBuilder: (context, index) {
+                          return Align(
+                            alignment: Alignment.centerLeft,
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 5),
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                _roomMessages[index],
+                                style: const TextStyle(color: Colors.white, fontSize: 12),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  // === মেসেজ লিস্ট শেষ ===
                       ],
                     ),
                   ),
