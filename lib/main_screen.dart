@@ -30,23 +30,23 @@ class _MainScreenState extends State<MainScreen> {
         onTap: (index) { setState(() { _currentIndex = index; }); },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white, // লাইট মোড
-        selectedItemColor: const Color(0xFF7B1FA2),
+        selectedItemColor: const Color(0xFF6A1B9A),
         unselectedItemColor: Colors.grey,
         items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home_rounded, size: 28),
+            icon: Icon(Icons.home_rounded, size: 22),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.sports_esports_rounded, size: 28),
+            icon: Icon(Icons.sports_esports_rounded, size: 22),
             label: 'Game',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.chat_bubble_rounded, size: 28),
+            icon: Icon(Icons.chat_bubble_rounded, size: 22),
             label: 'Message',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_rounded, size: 28),
+            icon: Icon(Icons.person_rounded, size: 22),
             label: 'Me',
           ),
         ],
