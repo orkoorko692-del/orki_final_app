@@ -46,10 +46,7 @@ class _MeScreenState extends State<MeScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEAF7F7),
       body: SafeArea(
-        child: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
+        child: SingleChildScrollView(
           child: Column(
             children: [
               // Top Header
@@ -159,7 +156,7 @@ class _MeScreenState extends State<MeScreen> {
                 ),
               ),
 
-              const SizedBox(height: 0),
+              const SizedBox(height: 20),
             ],
           ),
         ),
