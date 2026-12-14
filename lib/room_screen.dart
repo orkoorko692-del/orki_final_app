@@ -379,8 +379,8 @@ class _RoomScreenState extends State<RoomScreen> {
                   // === মেসেজ লিস্ট (রুমের স্ক্রিনে) ===
                   if (_roomMessages.isNotEmpty)
                     Container(
-                      height: 120,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      height: 180,
+                      padding: const EdgeInsets.only(left: 20, right: 80),
                       child: ListView.builder(
                         itemCount: _roomMessages.length,
                         itemBuilder: (context, index) {
