@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'room_info_screen.dart';
 import 'settings_screen.dart';
 import 'room_details_popup.dart';
+import 'floating_room_bubble.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
@@ -251,7 +252,12 @@ class _RoomScreenState extends State<RoomScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) {
+        if (!didPop) _minimizeRoom(context);
+      },
+      child: Scaffold(
       body: Stack(
       children: [
         // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
@@ -438,10 +444,22 @@ class _RoomScreenState extends State<RoomScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 
-  Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
+  
+  void _minimizeRoom(BuildContext context) {
+    FloatingRoomBubble.show(
+      context: context,
+      roomId: widget.roomId,
+      roomName: widget.roomName,
+      isHost: widget.isHost,
+    );
+    Navigator.of(context).pop();
+  }
+
+Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
