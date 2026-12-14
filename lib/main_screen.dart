@@ -30,7 +30,7 @@ class _MainScreenState extends State<MainScreen> {
         onTap: (index) { setState(() { _currentIndex = index; }); },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white, // লাইট মোড
-        selectedItemColor: Colors.amber,
+        selectedItemColor: const Color(0xFF7B1FA2),
         unselectedItemColor: Colors.grey,
         items: [
           BottomNavigationBarItem(
