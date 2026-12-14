@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ChatSystem extends StatefulWidget {
-  const ChatSystem({Key? key}) : super(key: key);
+  final Function(String) onSendMessage;
+  const ChatSystem({Key? key, required this.onSendMessage}) : super(key: key);
 
   @override
   State<ChatSystem> createState() => _ChatSystemState();
@@ -9,14 +10,13 @@ class ChatSystem extends StatefulWidget {
 
 class _ChatSystemState extends State<ChatSystem> {
   final TextEditingController _controller = TextEditingController();
-  final List<String> _messages = [];
 
-  void _sendMessage() {
-    if (_controller.text.trim().isNotEmpty) {
-      setState(() {
-        _messages.add(_controller.text.trim());
-        _controller.clear();
-      });
+  void _send() {
+    final text = _controller.text.trim();
+    if (text.isNotEmpty) {
+      widget.onSendMessage(text);
+      _controller.clear();
+      Navigator.pop(context);
     }
   }
 
@@ -25,35 +25,16 @@ class _ChatSystemState extends State<ChatSystem> {
     return AlertDialog(
       backgroundColor: Colors.black87,
       title: const Text('Room Chat', style: TextStyle(color: Colors.white, fontSize: 16)),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // মেসেজ লিস্ট
-          if (_messages.isNotEmpty)
-            Container(
-              height: 100,
-              child: ListView.builder(
-                itemCount: _messages.length,
-                itemBuilder: (context, index) {
-                  return Text(
-                    _messages[index],
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
-                  );
-                },
-              ),
-            ),
-          // ইনপুট বক্স
-          TextField(
-            controller: _controller,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(
-              hintText: 'Type a message...',
-              hintStyle: TextStyle(color: Colors.grey),
-              border: OutlineInputBorder(),
-            ),
-            onSubmitted: (_) => _sendMessage(),
-          ),
-        ],
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        style: const TextStyle(color: Colors.white),
+        decoration: const InputDecoration(
+          hintText: 'Type a message...',
+          hintStyle: TextStyle(color: Colors.grey),
+          border: OutlineInputBorder(),
+        ),
+        onSubmitted: (_) => _send(),
       ),
       actions: [
         TextButton(
@@ -61,7 +42,7 @@ class _ChatSystemState extends State<ChatSystem> {
           child: const Text('Close', style: TextStyle(color: Colors.grey)),
         ),
         ElevatedButton(
-          onPressed: _sendMessage,
+          onPressed: _send,
           style: ElevatedButton.styleFrom(backgroundColor: Colors.purpleAccent),
           child: const Text('Send'),
         ),

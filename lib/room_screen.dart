@@ -19,6 +19,7 @@ class RoomScreen extends StatefulWidget {
 }
 
 class _RoomScreenState extends State<RoomScreen> {
+  final List<String> _roomMessages = [];
   @override
   void initState() {
     super.initState();
@@ -258,7 +259,7 @@ class _RoomScreenState extends State<RoomScreen> {
           bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
           left: 0,
           right: 0,
-          child: const ChatSystem(),
+          child: ChatSystem(onSendMessage: (msg) { setState(() { _roomMessages.add(msg); }); }),
         ),
         // === চ্যাট সিস্টেম শেষ ===
           Container(
@@ -393,7 +394,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
                       _buildGlassIcon('assets/room_bottom_volume.png', 26),
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
-                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => const ChatSystem()); }),
+                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(onSendMessage: (msg) { setState(() { _roomMessages.add(msg); }); })); }),
                       if (_isOnMic)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
                       _buildGlassIcon('assets/room_bottom_game.png', 26),
