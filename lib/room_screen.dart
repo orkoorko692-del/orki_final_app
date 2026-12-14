@@ -283,7 +283,7 @@ class _RoomScreenState extends State<RoomScreen> {
                           GestureDetector(
                             onTap: () {
                               Navigator.push(
-                                context: context,
+                                context,
                                 MaterialPageRoute(builder: (context) => const RoomDetailsPopup()),
                               );
                             },
