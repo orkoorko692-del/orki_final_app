@@ -282,9 +282,9 @@ class _RoomScreenState extends State<RoomScreen> {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              showDialog(
+                              Navigator.push(
                                 context: context,
-                                builder: (context) => const RoomDetailsPopup(),
+                                MaterialPageRoute(builder: (context) => const RoomDetailsPopup()),
                               );
                             },
                             child: const CircleAvatar(
