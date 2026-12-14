@@ -40,124 +40,146 @@ class _MeScreenState extends State<MeScreen> {
     final name = userData?['name'] ?? 'Loading...';
     final id = userData?['id']?.toString() ?? '...';
     final shortId = id.length >= 6 ? id.substring(0, 6) : id;
-    final coins = userData?['coins'] ?? 0;
     final avatarUrl = userData?['avatar_url'];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFEAF7F7),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              // Top Header
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 32,
-                      backgroundColor: Colors.orange,
-                      backgroundImage: avatarUrl != null
-                          ? NetworkImage(avatarUrl)
-                          : null,
-                      child: avatarUrl == null
-                          ? const Icon(Icons.person, size: 32, color: Colors.white)
-                          : null,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name,
-                            style: const TextStyle(
-                              color: Colors.black87,
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 4),
-                          Row(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFB8F1F5),
+              Color(0xFFE8F8FA),
+              Color(0xFFF4FCFD),
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      children: [
+                        // Top spacer for header area
+                        const SizedBox(height: 40),
+
+                        // Profile Header
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
                             children: [
-                              Text(
-                                'ID: $shortId',
-                                style: const TextStyle(color: Colors.grey, fontSize: 13),
+                              CircleAvatar(
+                                radius: 34,
+                                backgroundColor: Colors.orange,
+                                backgroundImage: avatarUrl != null ? NetworkImage(avatarUrl) : null,
+                                child: avatarUrl == null
+                                    ? const Icon(Icons.person, size: 34, color: Colors.white)
+                                    : null,
                               ),
-                              const SizedBox(width: 6),
-                              const Icon(Icons.copy, size: 14, color: Colors.grey),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      name,
+                                      style: const TextStyle(
+                                        color: Colors.black87,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          'ID: $shortId',
+                                          style: const TextStyle(color: Colors.black54, fontSize: 13),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        const Icon(Icons.copy, size: 14, color: Colors.black54),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.arrow_forward_ios, color: Colors.black54, size: 18),
+                                onPressed: () async {
+                                  final result = await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => const ProfileEditScreen()),
+                                  );
+                                  if (result == true) _fetchUserData();
+                                },
+                              ),
                             ],
                           ),
-                        ],
-                      ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // Following / Fans / Visitors
+                        Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: const [
+                              _StatItem(count: '0', label: 'Following'),
+                              _StatItem(count: '0', label: 'Fans'),
+                              _StatItem(count: '0', label: 'Visitors'),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 14),
+
+                        // Menu list
+                        Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            children: [
+                              _buildMenuItem(Icons.account_balance_wallet_outlined, 'Wallet'),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.bookmark_border, 'Level', trailing: _buildLevelBadge()),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.diamond_outlined, 'SVIP'),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.favorite_border, 'CP'),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.open_in_new, 'Invite Friends', trailing: _buildEarnCoins()),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.military_tech_outlined, 'Medal'),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.shopping_bag_outlined, 'Backpack'),
+                              _buildDivider(),
+                              _buildMenuItem(Icons.settings_outlined, 'Settings'),
+                            ],
+                          ),
+                        ),
+
+                        const Spacer(),
+                        const SizedBox(height: 8),
+                      ],
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.arrow_forward_ios, color: Colors.black54, size: 18),
-                      onPressed: () async {
-                        final result = await Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const ProfileEditScreen()),
-                        );
-                        if (result == true) {
-                          _fetchUserData();
-                        }
-                      },
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-
-              // Following / Fans / Visitors card
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: const [
-                    _StatItem(count: '0', label: 'Following'),
-                    _StatItem(count: '0', label: 'Fans'),
-                    _StatItem(count: '0', label: 'Visitors'),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 14),
-
-              // Menu list card
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Column(
-                  children: [
-                    _buildMenuItem(Icons.account_balance_wallet_outlined, 'Wallet', onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.bookmark_border, 'Level', trailing: _buildLevelBadge(), onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.diamond_outlined, 'SVIP', onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.favorite_border, 'CP', onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.open_in_new, 'Invite Friends', trailing: _buildEarnCoins(), onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.military_tech_outlined, 'Medal', onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.shopping_bag_outlined, 'Backpack', onTap: () {}),
-                    _buildDivider(),
-                    _buildMenuItem(Icons.settings_outlined, 'Settings', onTap: () {}),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 20),
-            ],
+              );
+            },
           ),
         ),
       ),
@@ -168,9 +190,9 @@ class _MeScreenState extends State<MeScreen> {
     return const Divider(height: 1, thickness: 1, color: Color(0xFFEEEEEE));
   }
 
-  Widget _buildMenuItem(IconData icon, String title, {Widget? trailing, VoidCallback? onTap}) {
+  Widget _buildMenuItem(IconData icon, String title, {Widget? trailing}) {
     return InkWell(
-      onTap: onTap ?? () {},
+      onTap: () {},
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Row(
