@@ -383,6 +383,7 @@ class _RoomScreenState extends State<RoomScreen> {
                       margin: const EdgeInsets.only(top: 60, bottom: 0), // উপরে-নিচে ফাঁকা জায়গা
                       padding: const EdgeInsets.only(left: 20, right: 100), // ডান দিকে আরও জায়গা
                       child: ListView.builder(
+          reverse: true,
                         itemCount: _roomMessages.length,
                         itemBuilder: (context, index) {
                           return Align(
