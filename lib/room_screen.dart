@@ -380,7 +380,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   if (_roomMessages.isNotEmpty)
                     Container(
                       height: 220, // উচ্চতা বাড়ানো হলো
-                      margin: const EdgeInsets.only(top: 5, bottom: 0), // উপরে-নিচে ফাঁকা জায়গা
+                      margin: const EdgeInsets.only(top: 180, bottom: 0), // উপরে-নিচে ফাঁকা জায়গা
                       padding: const EdgeInsets.only(left: 20, right: 100), // ডান দিকে আরও জায়গা
                       child: ListView.builder(
                         itemCount: _roomMessages.length,
