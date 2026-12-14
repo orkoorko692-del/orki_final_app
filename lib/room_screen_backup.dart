@@ -1,0 +1,701 @@
+import 'chat_system.dart';
+import 'dart:ui';
+import 'room_info_screen.dart';
+import 'settings_screen.dart';
+import 'room_details_popup.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:lottie/lottie.dart';
+import 'package:flutter/material.dart';
+
+class RoomScreen extends StatefulWidget {
+  final String roomId;
+  final String roomName;
+  final bool isHost;
+
+  const RoomScreen({Key? key, required this.roomId, required this.roomName, required this.isHost}) : super(key: key);
+
+  @override
+  State<RoomScreen> createState() => _RoomScreenState();
+}
+
+class _RoomScreenState extends State<RoomScreen> {
+  final List<String> _roomMessages = [];
+  @override
+  void initState() {
+    super.initState();
+    _fetchMicCount();
+  }
+
+  Future<void> _fetchMicCount() async {
+    try {
+      final response = await Supabase.instance.client
+          .from('rooms')
+          .select('mic_count')
+          .eq('id', widget.roomId)
+          .single();
+      if (response != null && response['mic_count'] != null) {
+        setState(() {
+          _micCount = response['mic_count'];
+        });
+      }
+    } catch (e) {
+      print('Error fetching mic count: $e');
+    }
+  }
+
+  bool _isOnMic = false;
+  int _micCount = 5;
+
+  void _showEmojiMenu(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) {
+        return DefaultTabController(
+          length: 2,
+          child: Container(
+            height: MediaQuery.of(context).size.height * 0.45,
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(0.85),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
+            ),
+            child: Column(
+              children: [
+                const TabBar(
+                  labelColor: Colors.white,
+                  unselectedLabelColor: Colors.grey,
+                  indicatorColor: Colors.amber,
+                  labelPadding: EdgeInsets.zero,
+                  tabs: [
+                    Tab(icon: Icon(Icons.emoji_emotions_outlined)),
+                    Tab(icon: Icon(Icons.star_outline)),
+                  ],
+                ),
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      GridView.builder(
+                        padding: const EdgeInsets.all(15),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: _micCount <= 5 ? 3 : (_micCount <= 8 ? 4 : 5),
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
+                        itemCount: 27,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Lottie.asset('assets/emoji${index + 1}.json', errorBuilder: (c,e,s)=>const Icon(Icons.emoji_emotions, color: Colors.white)),
+                          );
+                        },
+                      ),
+                      GridView.builder(
+                        padding: const EdgeInsets.all(15),
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 4,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
+                        itemCount: 15,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Lottie.asset('assets/premium${index + 1}.json', errorBuilder: (c,e,s)=>const Icon(Icons.star, color: Colors.amber)),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showPartyTools(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.black.withOpacity(0.6),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        final List<Map<String, dynamic>> tools = [
+          {'name': 'Broadcast', 'icon': 'assets/icons/broadcast.png', 'isAsset': true, 'color': Colors.blueAccent},
+          {'name': 'Gathering', 'icon': 'assets/icons/gathering.png', 'isAsset': true, 'color': Colors.green},
+          {'name': 'Wheel', 'icon': 'assets/icons/wheel.png', 'isAsset': true, 'color': Colors.purpleAccent},
+          {'name': 'Mora', 'icon': 'assets/icons/mora.png', 'isAsset': true, 'color': Colors.orange},
+          {'name': 'Treasure', 'icon': 'assets/icons/treasure.png', 'isAsset': true, 'color': Colors.pinkAccent},
+          {'name': 'Music', 'icon': 'assets/icons/music.png', 'isAsset': true, 'color': Colors.amber},
+          {'name': 'Room PK', 'icon': 'assets/icons/room_pk.png', 'isAsset': true, 'color': Colors.redAccent},
+          {'name': 'PK', 'icon': 'assets/icons/pk.png', 'isAsset': true, 'color': Colors.blue},
+          {'name': 'Calculator', 'icon': 'assets/icons/calculator.png', 'isAsset': true, 'color': Colors.amberAccent},
+          {'name': 'Video', 'icon': 'assets/icons/video.png', 'isAsset': true, 'color': Colors.lightBlue},
+          {'name': 'Clean', 'icon': 'assets/icons/clean.png', 'isAsset': true, 'color': Colors.orangeAccent},
+        ];
+
+        return Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Party Tools', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 15),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4, crossAxisSpacing: 8, mainAxisSpacing: 15, childAspectRatio: 0.9,
+                ),
+                itemCount: tools.length,
+                itemBuilder: (context, index) {
+                  var tool = tools[index];
+                  return Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: const BoxDecoration(),
+                        child: tool['isAsset'] == true 
+                        ? Image.asset(tool['icon'], width: 40, height: 40)
+                        : Icon(tool['icon'], color: tool['color'], size: 40),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showRoomMenu(BuildContext context) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'RoomMenu',
+      barrierColor: Colors.transparent,
+      transitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (context, animation, secondaryAnimation) {
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
+                child: Container(color: const Color(0xFF2A1454).withOpacity(0.85)),
+              ),
+            ),
+            Material(
+              color: Colors.transparent,
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(25),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFB39DDB).withOpacity(0.9),
+                              shape: BoxShape.circle,
+                              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)]
+                            ),
+                            child: const Icon(Icons.call_received, color: Colors.white, size: 50),
+                          ),
+                          const SizedBox(height: 10),
+                          const Text('Keep', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 50),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                        Navigator.pop(context);
+                      },
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(25),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFB39DDB).withOpacity(0.9),
+                              shape: BoxShape.circle,
+                              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 15, spreadRadius: 2)]
+                            ),
+                            child: const Icon(Icons.power_settings_new, color: Colors.white, size: 50),
+                          ),
+                          const SizedBox(height: 10),
+                          const Text('Exit', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+      children: [
+        // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
+        Positioned(
+          bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
+          left: 0,
+          right: 0,
+          child: ChatSystem(autoFocus: true, onSendMessage: (msg) { setState(() { _roomMessages.add(msg); }); }),
+        ),
+        // === চ্যাট সিস্টেম শেষ ===
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(image: AssetImage('assets/room_default_bg.png'), fit: BoxFit.cover),
+            ),
+          ),
+          Container(color: Colors.black.withOpacity(0.6)),
+
+          SafeArea(
+            child: Column(
+              children: [
+                // === টপ বার ===
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const RoomDetailsPopup()),
+                    );
+                            child: const CircleAvatar(
+                              radius: 22,
+                              backgroundImage: AssetImage('assets/icon_fruity.png'),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('~ZODIAC~', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
+                              Text('ID: ${widget.roomName}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                            ],
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          const Icon(Icons.people, color: Colors.greenAccent, size: 20),
+                          const SizedBox(width: 5),
+                          const Text('241', style: TextStyle(color: Colors.white, fontSize: 16)),
+                          const SizedBox(width: 15),
+                          CircleAvatar(
+                            backgroundColor: Colors.white.withOpacity(0.2),
+                            radius: 18,
+                            child: IconButton(
+                              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 20),
+                              onPressed: () => _showRoomMenu(context),
+                              padding: EdgeInsets.zero,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          CircleAvatar(
+                            backgroundColor: Colors.black45,
+                            radius: 18,
+                            child: IconButton(
+                              icon: const Icon(Icons.close, color: Colors.white, size: 20),
+                              onPressed: () => Navigator.pop(context),
+                              padding: EdgeInsets.zero,
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+
+                // === মাইক সিট ও চ্যাট এরিয়া (স্ক্রলেবল) ===
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 30), // মাইকগুলোকে একটু নিচে নামানোর জন্য
+                        // মাইক সিট রো ১
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _buildSeat(null, '1'), // পিকচার বাদ, শুধু নাম্বার
+                            GestureDetector(
+                              onTap: () {
+                                setState(() { _isOnMic = !_isOnMic; });
+                              },
+                              child: _buildSeat(
+                                _isOnMic ? 'assets/icon_fruity.png' : null,
+                                _isOnMic ? 'YOU' : '2',
+                                isActive: _isOnMic,
+                              ),
+                            ),
+                            _buildSeat(null, '3'), // পিকচার বাদ, শুধু নাম্বার
+                          ],
+                        ),
+                        const SizedBox(height: 15),
+                        // মাইক সিট রো ২
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _buildSeat(null, '4'), // পিকচার বাদ, শুধু নাম্বার
+                            _buildSeat(null, '5'),
+                          ],
+                        ),
+                        // ভবিষ্যতে এখানে আরও Row যোগ করলে মাইক বাড়বে এবং চ্যাট নিচে নামবে
+
+                        // মাইক এবং চ্যাটের মাঝে সুন্দর দূরত্ব 
+                        const SizedBox(height: 30),
+
+                        // === চ্যাট এরিয়া ===
+                        const SizedBox(height: 20), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
+                  // === চ্যাট সিস্টেম (All/Chat হেডার সহ) ===
+                                          const SizedBox(height: 10),
+
+                  // === মেসেজ লিস্ট (রুমের স্ক্রিনে) ===
+                  if (_roomMessages.isNotEmpty)
+                    Container(
+                      height: 420, // উচ্চতা বাড়ানো হলো
+                      margin: const EdgeInsets.only(top: 60, bottom: 0), // উপরে-নিচে ফাঁকা জায়গা
+                      padding: const EdgeInsets.only(left: 20, right: 100), // ডান দিকে আরও জায়গা
+                      child: ListView.builder(
+          reverse: true,
+                        itemCount: _roomMessages.length,
+                        itemBuilder: (context, index) {
+                          return Align(
+                            alignment: Alignment.centerLeft,
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 5),
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                _roomMessages[index],
+                                style: const TextStyle(color: Colors.white, fontSize: 12),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  // === মেসেজ লিস্ট শেষ ===
+                      ],
+                    ),
+                  ),
+                ),
+
+                // === নিচের অ্যাকশন বার (সবসময় নিচে ফিক্সড) ===
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 5),
+                  decoration: BoxDecoration(
+                    color: Colors.transparent,
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
+                      _buildGlassIcon('assets/room_bottom_volume.png', 26),
+                      _buildGlassIcon('assets/room_bottom_wand.png', 26),
+                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { setState(() { _roomMessages.add(msg); }); })); }),
+                      if (_isOnMic)
+                        _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
+                      _buildGlassIcon('assets/room_bottom_game.png', 26),
+                      _buildGlassIcon('assets/room_bottom_gift.png', 45),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: size + 10,
+        height: size + 10,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white.withOpacity(0.15),
+          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+        ),
+        padding: const EdgeInsets.all(5),
+        child: Image.asset(
+          imagePath,
+          width: size,
+          height: size,
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return Icon(Icons.image_not_supported, color: Colors.white, size: size);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSeat(String? imagePath, String label, {bool isHost = false, bool isActive = false}) {
+  return Column(
+    children: [
+      Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
+              image: imagePath != null
+                  ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
+                  : null,
+            ),
+            child: imagePath == null
+                ? const Icon(Icons.mic_none, color: Colors.white, size: 20)
+                : null,
+          ),
+          if (isHost)
+            const Positioned(
+              top: -8,
+              child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
+            ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(
+        label,
+        style: TextStyle(
+          color: isActive ? Colors.purpleAccent : Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 10,
+        ),
+      ),
+    ],
+  );
+}) {
+  return Column(
+    children: [
+      Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
+              image: imagePath != null
+                  ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
+                  : null,
+            ),
+            child: imagePath == null
+                ? const Icon(Icons.mic_none, color: Colors.white, size: 20)
+                : null,
+          ),
+          if (isHost)
+            const Positioned(
+              top: -8,
+              child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
+            ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(
+        label,
+        style: TextStyle(
+          color: isActive ? Colors.purpleAccent : Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 10,
+        ),
+      ),
+    ],
+  );
+}) {
+    return Column(
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
+                image: imagePath != null
+                    ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
+                    : null,
+              ),
+              child: imagePath == null
+                  ? const Icon(Icons.mic_none, color: Colors.white, size: 20)
+                  : null,
+            ),
+            if (isHost)
+              const Positioned(
+                top: -8,
+                child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(
+            color: isActive ? Colors.purpleAccent : Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 10,
+          ),
+        ),
+      ],
+    );
+  }) {
+    return Column(
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: 65,
+              height: 65,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+                boxShadow: [],
+              ),
+            ),
+            CircleAvatar(
+              radius: 28, 
+              backgroundColor: isActive ? Colors.purpleAccent.withOpacity(0.3) : Colors.white.withOpacity(0.1),
+              backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
+              child: imagePath == null ? const Icon(Icons.mic_none, color: Colors.white, size: 18) : null,
+            ),
+            if (isHost)
+              const Positioned(
+                top: -8,
+                child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(
+            color: isActive ? Colors.purpleAccent : Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 10,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showChatBox(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          child: Container(
+            height: MediaQuery.of(context).size.height * 0.45, // চ্যাট বক্সের উচ্চতা
+            decoration: const BoxDecoration(
+              color: Color(0xFF1E1E2C), // ডার্ক থিম
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            child: Column(
+              children: [
+                // টাইটেল
+                const Padding(
+                  padding: EdgeInsets.all(15.0),
+                  child: Text(
+                    'Room Chat',
+                    style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const Divider(color: Colors.grey, height: 1),
+                // মেসেজ লিস্ট (স্ক্রলযোগ্য খালি অবস্থা)
+                const Expanded(
+                  child: Center(
+                    child: Text(
+                      'No messages yet. Start chatting!',
+                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                    ),
+                  ),
+                ),
+                // ইনপুট বক্স
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          style: const TextStyle(color: Colors.white, fontSize: 13), // ছোট ফন্ট
+                          decoration: InputDecoration(
+                            hintText: 'Type a message...',
+                            hintStyle: const TextStyle(color: Colors.grey, fontSize: 12),
+                            filled: true,
+                            fillColor: Colors.white.withOpacity(0.1),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(30),
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      CircleAvatar(
+                        backgroundColor: Colors.purpleAccent,
+                        radius: 20,
+                        child: IconButton(
+                          icon: const Icon(Icons.send, color: Colors.white, size: 18),
+                          onPressed: () {
+                            // মেসেজ পাঠানোর লজিক পরে ডাটাবেসের সাথে যোগ হবে
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+  
