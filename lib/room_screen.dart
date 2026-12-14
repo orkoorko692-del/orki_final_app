@@ -286,7 +286,8 @@ class _RoomScreenState extends State<RoomScreen> {
                       context,
                       MaterialPageRoute(builder: (context) => const RoomDetailsPopup()),
                     );
-                            child: const CircleAvatar(
+                            },
+              child: const CircleAvatar(
                               radius: 22,
                               backgroundImage: AssetImage('assets/icon_fruity.png'),
                             ),
@@ -503,122 +504,7 @@ class _RoomScreenState extends State<RoomScreen> {
       ),
     ],
   );
-}) {
-  return Column(
-    children: [
-      Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
-              image: imagePath != null
-                  ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
-                  : null,
-            ),
-            child: imagePath == null
-                ? const Icon(Icons.mic_none, color: Colors.white, size: 20)
-                : null,
-          ),
-          if (isHost)
-            const Positioned(
-              top: -8,
-              child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
-            ),
-        ],
-      ),
-      const SizedBox(height: 4),
-      Text(
-        label,
-        style: TextStyle(
-          color: isActive ? Colors.purpleAccent : Colors.white,
-          fontWeight: FontWeight.bold,
-          fontSize: 10,
-        ),
-      ),
-    ],
-  );
-}) {
-    return Column(
-      children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
-                image: imagePath != null
-                    ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
-                    : null,
-              ),
-              child: imagePath == null
-                  ? const Icon(Icons.mic_none, color: Colors.white, size: 20)
-                  : null,
-            ),
-            if (isHost)
-              const Positioned(
-                top: -8,
-                child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
-              ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            color: isActive ? Colors.purpleAccent : Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 10,
-          ),
-        ),
-      ],
-    );
-  }) {
-    return Column(
-      children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              width: 65,
-              height: 65,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
-                boxShadow: [],
-              ),
-            ),
-            CircleAvatar(
-              radius: 28, 
-              backgroundColor: isActive ? Colors.purpleAccent.withOpacity(0.3) : Colors.white.withOpacity(0.1),
-              backgroundImage: imagePath != null ? AssetImage(imagePath) : null,
-              child: imagePath == null ? const Icon(Icons.mic_none, color: Colors.white, size: 18) : null,
-            ),
-            if (isHost)
-              const Positioned(
-                top: -8,
-                child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
-              ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            color: isActive ? Colors.purpleAccent : Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 10,
-          ),
-        ),
-      ],
-    );
-  }
+}
 
   void _showChatBox(BuildContext context) {
     showModalBottomSheet(
