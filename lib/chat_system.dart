@@ -38,7 +38,7 @@ class _ChatSystemState extends State<ChatSystem> {
                 Expanded(
                   child: TextField(
                     controller: _controller,
-                    autofocus: true,
+                    autofocus: false,
                     style: const TextStyle(color: Colors.black, fontSize: 15),
                     decoration: const InputDecoration(
                       hintText: '',
