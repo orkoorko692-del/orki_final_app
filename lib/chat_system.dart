@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 class ChatSystem extends StatefulWidget {
   final Function(String) onSendMessage;
-  const ChatSystem({Key? key, required this.onSendMessage}) : super(key: key);
+  final bool autoFocus;
+  const ChatSystem({Key? key, required this.onSendMessage, this.autoFocus = false}) : super(key: key);
 
   @override
   State<ChatSystem> createState() => _ChatSystemState();
