@@ -1,9 +1,20 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_screen.dart'; // আপনার লগইন বা শুরু করার স্ক্রিন
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
+      statusBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: Brightness.dark,
+      statusBarIconBrightness: Brightness.dark,
+    ),
+  );
   
   // সুপাবেস কানেকশন
   await Supabase.initialize(
@@ -25,7 +36,16 @@ class MyApp extends StatelessWidget {
       // পুরো অ্যাপের লাইট মোড এখানে সেট করা হলো
       theme: ThemeData.light().copyWith(
         scaffoldBackgroundColor: const Color(0xFFF5F5F5), // হালকা ধূসর ব্যাকগ্রাউন্ড
-        primaryColor: Colors.amber, // আপনার প্রিমিয়াম কালার
+        primaryColor: Colors.amber,
+        appBarTheme: const AppBarTheme(
+          systemOverlayStyle: SystemUiOverlayStyle(
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarDividerColor: Colors.transparent,
+            statusBarColor: Colors.transparent,
+            systemNavigationBarIconBrightness: Brightness.dark,
+            statusBarIconBrightness: Brightness.dark,
+          ),
+        ), // আপনার প্রিমিয়াম কালার
       ),
       home: const AuthScreen(), // অ্যাপ ওপেন হলেই লগইন পেজ আসবে
     );
