@@ -22,31 +22,56 @@ class _ChatSystemState extends State<ChatSystem> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: Colors.black87,
-      title: const Text('Room Chat', style: TextStyle(color: Colors.white, fontSize: 16)),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        style: const TextStyle(color: Colors.white),
-        decoration: const InputDecoration(
-          hintText: 'Type a message...',
-          hintStyle: TextStyle(color: Colors.grey),
-          border: OutlineInputBorder(),
-        ),
-        onSubmitted: (_) => _send(),
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.only(bottom: 0, left: 0, right: 0),
+      alignment: Alignment.bottomCenter,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // সাদা ইনপুট বার
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _controller,
+                    autofocus: true,
+                    style: const TextStyle(color: Colors.black, fontSize: 15),
+                    decoration: const InputDecoration(
+                      hintText: '',
+                      border: InputBorder.none,
+                      isDense: true,
+                    ),
+                    onSubmitted: (_) => _send(),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.send, color: Colors.teal, size: 22),
+                  onPressed: _send,
+                ),
+              ],
+            ),
+          ),
+          // নিচের আইকন বার
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: const [
+                Icon(Icons.image, color: Colors.grey, size: 22),
+                Icon(Icons.bolt, color: Colors.grey, size: 22),
+                Icon(Icons.casino, color: Colors.grey, size: 22),
+                Icon(Icons.mic, color: Colors.grey, size: 22),
+                Icon(Icons.flag, color: Colors.grey, size: 22),
+              ],
+            ),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Close', style: TextStyle(color: Colors.grey)),
-        ),
-        ElevatedButton(
-          onPressed: _send,
-          style: ElevatedButton.styleFrom(backgroundColor: Colors.purpleAccent),
-          child: const Text('Send'),
-        ),
-      ],
     );
   }
 }
