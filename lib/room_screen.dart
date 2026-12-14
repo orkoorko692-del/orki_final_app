@@ -258,7 +258,7 @@ class _RoomScreenState extends State<RoomScreen> {
           bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
           left: 0,
           right: 0,
-          child: ChatSystem(focusNode: _chatFocusNode),
+          child: const ChatSystem(),
         ),
         // === চ্যাট সিস্টেম শেষ ===
           Container(
