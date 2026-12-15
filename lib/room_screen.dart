@@ -36,7 +36,14 @@ class _RoomScreenState extends State<RoomScreen> {
     return _currentUserRole == 'owner' || _currentUserRole == 'manager';
   }
 
-  void _openMusicPlayer(BuildContext context) { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { setState(() { _showMusicPlayer = true; _isMusicMinimized = false; }); Navigator.pop(context); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } }
+  void _openMusicPlayer(BuildContext context) {
+    Navigator.pop(context);
+    if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
+      setState(() { _showMusicPlayer = true; _isMusicMinimized = false; });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent));
+    }
+  }
 
 void _cleanRoomMessages(BuildContext context) {
     if (_canCleanMessages()) {
