@@ -265,7 +265,7 @@ class _RoomScreenState extends State<RoomScreen> {
           bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
           left: 0,
           right: 0,
-          child: ChatSystem(autoFocus: true, onSendMessage: (msg) { setState(() { _roomMessages.add(msg); }); }),
+          child: ChatSystem(autoFocus: false, onSendMessage: (msg) { setState(() { _roomMessages.add(msg); }); }),
         ),
         // === চ্যাট সিস্টেম শেষ ===
           Container(
