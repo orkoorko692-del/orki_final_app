@@ -288,6 +288,7 @@ void _cleanRoomMessages(BuildContext context) {
       child: Scaffold(
       body: Stack(
       children: [
+            if (_showMusicPlayer) Positioned(left: 10, bottom: 200, child: MusicPlayerWidget(onClose: () { setState(() { _showMusicPlayer = false; }); })),
         // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
         Positioned(
           bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
