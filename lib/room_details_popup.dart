@@ -7,12 +7,12 @@ class RoomDetailsPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 40),
+      insetPadding: EdgeInsets.zero,
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
           color: const Color(0xFF2A2A2A).withOpacity(0.95), // ডার্ক ব্যাকগ্রাউন্ড
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.zero,
           border: Border.all(color: Colors.white12, width: 1),
         ),
         child: Column(
