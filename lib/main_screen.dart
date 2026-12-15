@@ -42,22 +42,22 @@ class _MainScreenState extends State<MainScreen> {
         items: [
           BottomNavigationBarItem(
           icon: Image.asset('assets/nav_home.png', width: 28, height: 28),
-          activeIcon: Image.asset('assets/nav_home.png', width: 30, height: 30),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_home.png', size: 30),
             label: 'Home',
           ),
           BottomNavigationBarItem(
           icon: Image.asset('assets/nav_game.png', width: 28, height: 28),
-          activeIcon: Image.asset('assets/nav_game.png', width: 30, height: 30),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_game.png', size: 30),
             label: 'Game',
           ),
           BottomNavigationBarItem(
           icon: Image.asset('assets/nav_message.png', width: 28, height: 28),
-          activeIcon: Image.asset('assets/nav_message.png', width: 30, height: 30),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 30),
             label: 'Message',
           ),
           BottomNavigationBarItem(
           icon: Image.asset('assets/nav_me.png', width: 28, height: 28),
-          activeIcon: Image.asset('assets/nav_me.png', width: 30, height: 30),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_me.png', size: 30),
             label: 'Me',
           ),
         ],
@@ -124,6 +124,64 @@ class _ShinyGradientIcon extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+
+class _SpinningGradientIcon extends StatefulWidget {
+  final String assetPath;
+  final double size;
+  const _SpinningGradientIcon({required this.assetPath, this.size = 30});
+
+  @override
+  State<_SpinningGradientIcon> createState() => _SpinningGradientIconState();
+}
+
+class _SpinningGradientIconState extends State<_SpinningGradientIcon>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (Rect bounds) {
+            return SweepGradient(
+              colors: const [
+                Color(0xFF4A148C),
+                Color(0xFFE040FB),
+                Color(0xFF4A148C),
+              ],
+              stops: const [0.0, 0.5, 1.0],
+              transform: GradientRotation(_controller.value * 2 * 3.1415926),
+            ).createShader(bounds);
+          },
+          child: Image.asset(
+            widget.assetPath,
+            width: widget.size,
+            height: widget.size,
+          ),
+        );
+      },
     );
   }
 }
