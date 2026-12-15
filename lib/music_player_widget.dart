@@ -30,25 +30,106 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
             children: [
               const Icon(Icons.music_note, color: Colors.purpleAccent, size: 18),
               const SizedBox(width: 6),
-              Expanded(child: Text(_demoSongs[_currentIndex], style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold), overflow: TextOverflow.ellipsis)),
-              GestureDetector(onTap: widget.onClose, child: const Icon(Icons.close, color: Colors.white70, size: 18)),
+              Expanded(
+                child: Text(
+                  _demoSongs[_currentIndex],
+                  style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              GestureDetector(
+                onTap: widget.onClose,
+                child: const Icon(Icons.close, color: Colors.white70, size: 18),
+              ),
             ],
           ),
           const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              GestureDetector(onTap: () { setState(() { _currentIndex = (_currentIndex - 1 + _demoSongs.length) % _demoSongs.length; }); }, child: const Icon(Icons.skip_previous, color: Colors.white, size: 26)),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _currentIndex = (_currentIndex - 1 + _demoSongs.length) % _demoSongs.length;
+                  });
+                },
+                child: const Icon(Icons.skip_previous, color: Colors.white, size: 26),
+              ),
               const SizedBox(width: 14),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                  });
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: const BoxDecoration(color: Colors.purpleAccent, shape: BoxShape.circle),
+                  child: Icon(_isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 24),
+                ),
+              ),
               const SizedBox(width: 14),
-              GestureDetector(onTap: () { setState(() { _currentIndex = (_currentIndex + 1) % _demoSongs.length; }); }, child: const Icon(Icons.skip_next, color: Colors.white, size: 26)),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _currentIndex = (_currentIndex + 1) % _demoSongs.length;
+                  });
+                },
+                child: const Icon(Icons.skip_next, color: Colors.white, size: 26),
+              ),
             ],
           ),
           const SizedBox(height: 10),
-          Container(height: 4, decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)), child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 0.4, child: Container(decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(4))))),
+          Container(
+            height: 4,
+            decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)),
+            child: FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: 0.4,
+              child: Container(
+                decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(4)),
+              ),
+            ),
+          ),
           const SizedBox(height: 8),
-          ...List.generate(_demoSongs.length, (i) => GestureDetector(onTap: () { setState(() { _currentIndex = i; _isPlaying = true; }); }, child: Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Row(children: [Icon(i == _currentIndex ? Icons.music_note : Icons.music_note_outlined, color: i == _currentIndex ? Colors.purpleAccent : Colors.white54, size: 14), const SizedBox(width: 4), Expanded(child: Text(_demoSongs[i], style: TextStyle(color: i == _currentIndex ? Colors.purpleAccent : Colors.white70, fontSize: 11), overflow: TextOverflow.ellipsis))]))),
+          _buildSongItem(0),
+          _buildSongItem(1),
+          _buildSongItem(2),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSongItem(int i) {
+    final bool active = i == _currentIndex;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _currentIndex = i;
+          _isPlaying = true;
+        });
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(
+          children: [
+            Icon(
+              active ? Icons.music_note : Icons.music_note_outlined,
+              color: active ? Colors.purpleAccent : Colors.white54,
+              size: 14,
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                _demoSongs[i],
+                style: TextStyle(
+                  color: active ? Colors.purpleAccent : Colors.white70,
+                  fontSize: 11,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
