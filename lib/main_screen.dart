@@ -13,6 +13,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
+  bool _hasUnreadMessage = false;
 
   final List<Widget> _screens = [
     const HomeScreen(),
@@ -51,8 +52,8 @@ class _MainScreenState extends State<MainScreen> {
             label: 'Game',
           ),
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_message.png', width: 30, height: 30),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 32),
+          icon: Stack(clipBehavior: Clip.none, children: [Image.asset('assets/nav_message.png', width: 30, height: 30), if (_hasUnreadMessage) Positioned(right: -2, top: -2, child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)))]),
+          activeIcon: Stack(clipBehavior: Clip.none, children: [const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 32), if (_hasUnreadMessage) Positioned(right: -2, top: -2, child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)))]),
             label: 'Message',
           ),
           BottomNavigationBarItem(
