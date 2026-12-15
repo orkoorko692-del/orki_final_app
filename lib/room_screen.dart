@@ -1,4 +1,5 @@
 import 'chat_system.dart';
+import 'music_player_widget.dart';
 import 'dart:ui';
 import 'room_info_screen.dart';
 import 'settings_screen.dart';
@@ -23,12 +24,13 @@ class _RoomScreenState extends State<RoomScreen> {
   final List<String> _roomMessages = [];
   // রোল সিস্টেম: owner / manager / admin / member
   String _currentUserRole = 'owner';
+  bool _showMusicPlayer = false;
 
   bool _canCleanMessages() {
     return _currentUserRole == 'owner' || _currentUserRole == 'manager';
   }
 
-  void _openMusicPlayer(BuildContext context) { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Music Player coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } }
+  void _openMusicPlayer(BuildContext context) { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { setState(() { _showMusicPlayer = true; }); Navigator.pop(context); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } }
 
 void _cleanRoomMessages(BuildContext context) {
     if (_canCleanMessages()) {
