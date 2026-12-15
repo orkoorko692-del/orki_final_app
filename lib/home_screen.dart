@@ -118,9 +118,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             // Tabs
-            const TabBar(
-              indicatorColor: Colors.amber,
-              labelColor: Colors.amber,
+            TabBar(
+              indicator: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]), borderRadius: BorderRadius.all(Radius.circular(3))),
+              labelColor: Colors.purpleAccent,
               unselectedLabelColor: Colors.grey,
               tabs: [
                 Tab(text: 'Recently'),
