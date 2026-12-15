@@ -40,24 +40,24 @@ class _MainScreenState extends State<MainScreen> {
         selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
         unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
         items: [
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined, size: 26, color: Colors.grey),
-            activeIcon: _ShinyGradientIcon(icon: Icons.home_rounded),
+          BottomNavigationBarItem(
+          icon: Image.asset('assets/nav_home.png', width: 28, height: 28),
+          activeIcon: Image.asset('assets/nav_home.png', width: 30, height: 30),
             label: 'Home',
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.sports_esports_outlined, size: 26, color: Colors.grey),
-            activeIcon: _ShinyGradientIcon(icon: Icons.sports_esports_rounded),
+          BottomNavigationBarItem(
+          icon: Image.asset('assets/nav_game.png', width: 28, height: 28),
+          activeIcon: Image.asset('assets/nav_game.png', width: 30, height: 30),
             label: 'Game',
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.chat_bubble_outline_rounded, size: 26, color: Colors.grey),
-            activeIcon: _ShinyGradientIcon(icon: Icons.chat_bubble_rounded),
+          BottomNavigationBarItem(
+          icon: Image.asset('assets/nav_message.png', width: 28, height: 28),
+          activeIcon: Image.asset('assets/nav_message.png', width: 30, height: 30),
             label: 'Message',
           ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline_rounded, size: 26, color: Colors.grey),
-            activeIcon: _ShinyGradientIcon(icon: Icons.person_rounded),
+          BottomNavigationBarItem(
+          icon: Image.asset('assets/nav_me.png', width: 28, height: 28),
+          activeIcon: Image.asset('assets/nav_me.png', width: 30, height: 30),
             label: 'Me',
           ),
         ],
