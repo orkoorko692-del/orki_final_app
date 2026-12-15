@@ -123,9 +123,9 @@ class _HomeScreenState extends State<HomeScreen> {
               labelColor: Colors.purpleAccent,
               unselectedLabelColor: Colors.grey,
               tabs: [
-                Tab(text: 'Recently'),
-                Tab(text: 'Follow'),
-                Tab(text: 'Joined'),
+                Tab(child: _shineText('Recently')),
+                Tab(child: _shineText('Follow')),
+                Tab(child: _shineText('Joined')),
               ],
             ),
 
