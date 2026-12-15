@@ -1,17 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 class MusicPlayerWidget extends StatefulWidget {
   final VoidCallback onClose;
   final VoidCallback? onMinimize;
   const MusicPlayerWidget({super.key, required this.onClose, this.onMinimize});
+
   @override
   State<MusicPlayerWidget> createState() => _MusicPlayerWidgetState();
 }
 
 class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
+  final AudioPlayer _player = AudioPlayer();
   bool _isPlaying = false;
   int _currentIndex = 0;
   final List<String> _demoSongs = ['Demo Song 1', 'Demo Song 2', 'Demo Song 3'];
+
+  Future<void> _playCurrent() async {
+    await _player.stop();
+    await _player.play(AssetSource('demo.wav'));
+    setState(() { _isPlaying = true; });
+  }
+
+  Future<void> _togglePlay() async {
+    if (_isPlaying) {
+      await _player.pause();
+      setState(() { _isPlaying = false; });
+    } else {
+      await _playCurrent();
+    }
+  }
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,19 +62,15 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Row(
-                children: [
-                  if (widget.onMinimize != null)
-                    GestureDetector(
-                      onTap: widget.onMinimize,
-                      child: const Icon(Icons.remove, color: Colors.white70, size: 18),
-                    ),
-                  const SizedBox(width: 6),
-                  GestureDetector(
-                    onTap: widget.onClose,
-                    child: const Icon(Icons.close, color: Colors.white70, size: 18),
-                  ),
-                ],
+              if (widget.onMinimize != null)
+                GestureDetector(
+                  onTap: widget.onMinimize,
+                  child: const Icon(Icons.remove, color: Colors.white70, size: 18),
+                ),
+              const SizedBox(width: 6),
+              GestureDetector(
+                onTap: widget.onClose,
+                child: const Icon(Icons.close, color: Colors.white70, size: 18),
               ),
             ],
           ),
@@ -68,10 +88,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
               ),
               const SizedBox(width: 14),
               GestureDetector(
-                onTap: () {
-                  setState(() {
-                  });
-                },
+                onTap: _togglePlay,
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: const BoxDecoration(color: Colors.purpleAccent, shape: BoxShape.circle),
@@ -95,7 +112,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
             decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)),
             child: FractionallySizedBox(
               alignment: Alignment.centerLeft,
-              widthFactor: 0.4,
+              widthFactor: _isPlaying ? 0.7 : 0.0,
               child: Container(
                 decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(4)),
               ),
@@ -114,10 +131,8 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
     final bool active = i == _currentIndex;
     return GestureDetector(
       onTap: () {
-        setState(() {
-          _currentIndex = i;
-          _isPlaying = true;
-        });
+        setState(() { _currentIndex = i; });
+        _playCurrent();
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
