@@ -301,6 +301,8 @@ void _cleanRoomMessages(BuildContext context) {
       child: Scaffold(
       body: Stack(
       children: [
+            if (_showYoutubePlayer) Positioned.fill(child: YoutubePlayerWidget(onClose: () { setState(() { _showYoutubePlayer = false; }); })),
+            if (_showFloatingMusicList) Positioned(left: 30, right: 30, top: 220, child: Center(child: FloatingMusicList(onClose: () { setState(() { _showFloatingMusicList = false; }); }, onOpenPlayer: () { setState(() { _showFloatingMusicList = false; _isMusicMinimized = false; }); }))),
             if (_showMusicPlayer && !_isMusicMinimized) Positioned(left: 10, bottom: 200, child: MusicPlayerWidget(onMinimize: () { setState(() { _isMusicMinimized = true; }); }, onClose: () { setState(() { _showMusicPlayer = false; _isMusicMinimized = false; }); })),
             if (_showMusicPlayer && _isMusicMinimized) Positioned(left: 10, bottom: 200, child: GestureDetector(onTap: () { setState(() { _showFloatingMusicList = true; }); }, child: Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFF1E1E2C), shape: BoxShape.circle, border: Border.all(color: Colors.purpleAccent, width: 1.5), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 8)]), child: const Icon(Icons.music_note, color: Colors.purpleAccent, size: 26)))),
         // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
