@@ -28,7 +28,9 @@ class _RoomScreenState extends State<RoomScreen> {
     return _currentUserRole == 'owner' || _currentUserRole == 'manager';
   }
 
-  void _cleanRoomMessages(BuildContext context) {
+  void _openMusicPlayer(BuildContext context) { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Music Player coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } }
+
+void _cleanRoomMessages(BuildContext context) {
     if (_canCleanMessages()) {
       setState(() {
         _roomMessages.clear();
@@ -179,7 +181,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
                   var tool = tools[index];
-              return GestureDetector(onTap: () { if (tool["name"] == "Clean") { _cleanRoomMessages(context); } }, child: Column(
+              return GestureDetector(onTap: () { if (tool["name"] == "Clean") { _cleanRoomMessages(context); } else if (tool["name"] == "Music") { _openMusicPlayer(context); } }, child: Column(
                     children: [
                       Container(
                         padding: const EdgeInsets.all(10),
