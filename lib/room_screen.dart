@@ -491,8 +491,8 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
         alignment: Alignment.center,
         children: [
           Container(
-            width: 48,
-            height: 48,
+            width: 64,
+            height: 64,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
@@ -501,7 +501,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                   : null,
             ),
             child: imagePath == null
-                ? const Icon(Icons.mic_none, color: Colors.white, size: 24)
+                ? const Icon(Icons.mic_none, color: Colors.white, size: 32)
                 : null,
           ),
           if (isHost)
@@ -511,13 +511,13 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
             ),
         ],
       ),
-      const SizedBox(height: 4),
+      const SizedBox(height: 6),
       Text(
         label,
         style: TextStyle(
           color: isActive ? Colors.purpleAccent : Colors.white,
           fontWeight: FontWeight.bold,
-          fontSize: 11,
+          fontSize: 14,
         ),
       ),
     ],
