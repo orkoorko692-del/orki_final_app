@@ -292,5 +292,21 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  Widget _shineText(String text) {
+    return ShaderMask(
+      blendMode: BlendMode.srcIn,
+      shaderCallback: (Rect bounds) {
+        return const LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [Color(0xFF7B1FA2), Color(0xFFE040FB), Color(0xFF7B1FA2)],
+          stops: [0.0, 0.5, 1.0],
+        ).createShader(bounds);
+      },
+      child: Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+    );
+  }
+
 }
 // test
