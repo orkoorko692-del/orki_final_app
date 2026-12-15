@@ -11,6 +11,24 @@ class ChatSystem extends StatefulWidget {
 
 class _ChatSystemState extends State<ChatSystem> {
   final TextEditingController _controller = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.autoFocus) {
+        _focusNode.requestFocus();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
 
   void _send() {
     final text = _controller.text.trim();
@@ -39,7 +57,8 @@ class _ChatSystemState extends State<ChatSystem> {
                 Expanded(
                   child: TextField(
                     controller: _controller,
-                    autofocus: false,
+                focusNode: _focusNode,
+                    autofocus: widget.autoFocus,
                     style: const TextStyle(color: Colors.black, fontSize: 15),
                     decoration: const InputDecoration(
                       hintText: '',
