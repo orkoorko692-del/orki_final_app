@@ -42,23 +42,23 @@ class _MainScreenState extends State<MainScreen> {
         unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
         items: [
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_home.png', width: 30, height: 30),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_home.png', size: 32),
+          icon: Image.asset('assets/nav_home.png', width: 26, height: 26),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_home.png', size: 28),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_game.png', width: 30, height: 30),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_game.png', size: 32),
+          icon: Image.asset('assets/nav_game.png', width: 26, height: 26),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_game.png', size: 28),
             label: 'Game',
           ),
           BottomNavigationBarItem(
-          icon: Stack(clipBehavior: Clip.none, children: [Image.asset('assets/nav_message.png', width: 30, height: 30), if (_hasUnreadMessage) Positioned(right: -2, top: -2, child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)))]),
-          activeIcon: Stack(clipBehavior: Clip.none, children: [const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 32), if (_hasUnreadMessage) Positioned(right: -2, top: -2, child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)))]),
+          icon: Stack(clipBehavior: Clip.none, children: [Image.asset('assets/nav_message.png', width: 26, height: 26), if (_hasUnreadMessage) Positioned(right: -2, top: -2, child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)))]),
+          activeIcon: Stack(clipBehavior: Clip.none, children: [const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 28), if (_hasUnreadMessage) Positioned(right: -2, top: -2, child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle)))]),
             label: 'Message',
           ),
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_me.png', width: 30, height: 30),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_me.png', size: 32),
+          icon: Image.asset('assets/nav_me.png', width: 26, height: 26),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_me.png', size: 28),
             label: 'Me',
           ),
         ],
@@ -79,8 +79,8 @@ class _ShinyGradientIcon extends StatelessWidget {
       children: [
         // ২০২৬ প্রিমিয়াম: সিলেক্টেড আইকনের পেছনে নরম গ্লো/পিল
         Container(
-          width: 44,
-          height: 44,
+          width: 38,
+          height: 38,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: RadialGradient(
