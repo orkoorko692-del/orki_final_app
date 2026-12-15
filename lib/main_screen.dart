@@ -41,23 +41,23 @@ class _MainScreenState extends State<MainScreen> {
         unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
         items: [
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_home.png', width: 28, height: 28),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_home.png', size: 30),
+          icon: Image.asset('assets/nav_home.png', width: 32, height: 32),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_home.png', size: 34),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_game.png', width: 28, height: 28),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_game.png', size: 30),
+          icon: Image.asset('assets/nav_game.png', width: 32, height: 32),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_game.png', size: 34),
             label: 'Game',
           ),
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_message.png', width: 28, height: 28),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 30),
+          icon: Image.asset('assets/nav_message.png', width: 32, height: 32),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_message.png', size: 34),
             label: 'Message',
           ),
           BottomNavigationBarItem(
-          icon: Image.asset('assets/nav_me.png', width: 28, height: 28),
-          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_me.png', size: 30),
+          icon: Image.asset('assets/nav_me.png', width: 32, height: 32),
+          activeIcon: const _SpinningGradientIcon(assetPath: 'assets/nav_me.png', size: 34),
             label: 'Me',
           ),
         ],
