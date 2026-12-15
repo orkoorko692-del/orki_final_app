@@ -21,6 +21,29 @@ class RoomScreen extends StatefulWidget {
 
 class _RoomScreenState extends State<RoomScreen> {
   final List<String> _roomMessages = [];
+  // রোল সিস্টেম: owner / manager / admin / member
+  String _currentUserRole = 'owner';
+
+  bool _canCleanMessages() {
+    return _currentUserRole == 'owner' || _currentUserRole == 'manager';
+  }
+
+  void _cleanRoomMessages(BuildContext context) {
+    if (_canCleanMessages()) {
+      setState(() {
+        _roomMessages.clear();
+      });
+      Navigator.pop(context);
+    } else {
+      Navigator.pop(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('শুধু Owner ও Manager মেসেজ ক্লিন করতে পারবে'),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+    }
+  }
   @override
   void initState() {
     super.initState();
@@ -156,7 +179,7 @@ class _RoomScreenState extends State<RoomScreen> {
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
                   var tool = tools[index];
-                  return Column(
+              return GestureDetector(onTap: () { if (tool["name"] == "Clean") { _cleanRoomMessages(context); } }, child: Column(
                     children: [
                       Container(
                         padding: const EdgeInsets.all(10),
@@ -168,7 +191,8 @@ class _RoomScreenState extends State<RoomScreen> {
                       const SizedBox(height: 2),
                       Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
-                  );
+                ),
+              );
                 },
               ),
             ],
