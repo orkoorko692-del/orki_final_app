@@ -13,9 +13,8 @@ jobs:
       with:
         flutter-version: '3.19.0'
         channel: 'stable'
-    - run: flutter create .
     - run: flutter pub get
-    - run: flutter build apk --debug
+      - run: yes | flutter build apk --debug
     - uses: actions/upload-artifact@v4
       with:
         name: debug-apk
