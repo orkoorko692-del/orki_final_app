@@ -11,20 +11,25 @@ class MusicPlayerWidget extends StatefulWidget {
 }
 
 class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
-  final AudioPlayer _player = AudioPlayer();
+  AudioPlayer? _player;
   bool _isPlaying = false;
   int _currentIndex = 0;
   final List<String> _demoSongs = ['Demo Song 1', 'Demo Song 2', 'Demo Song 3'];
 
   Future<void> _playCurrent() async {
-    await _player.stop();
-    await _player.play(AssetSource('demo.wav'));
-    setState(() { _isPlaying = true; });
+    try {
+      _player ??= AudioPlayer();
+      await _player!.stop();
+      await _player!.play(AssetSource('demo.wav'));
+      setState(() { _isPlaying = true; });
+    } catch (e) {
+      debugPrint('Audio error: $e');
+    }
   }
 
   Future<void> _togglePlay() async {
     if (_isPlaying) {
-      await _player.pause();
+      await _player?.pause();
       setState(() { _isPlaying = false; });
     } else {
       await _playCurrent();
@@ -33,7 +38,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
 
   @override
   void dispose() {
-    _player.dispose();
+    _player?.dispose();
     super.dispose();
   }
 
