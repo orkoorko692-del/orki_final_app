@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 class MusicPlayerWidget extends StatefulWidget {
   final VoidCallback onClose;
-  const MusicPlayerWidget({super.key, required this.onClose});
+  final VoidCallback? onMinimize;
+  const MusicPlayerWidget({super.key, required this.onClose, this.onMinimize});
   @override
   State<MusicPlayerWidget> createState() => _MusicPlayerWidgetState();
 }
@@ -37,9 +38,19 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              GestureDetector(
-                onTap: widget.onClose,
-                child: const Icon(Icons.close, color: Colors.white70, size: 18),
+              Row(
+                children: [
+                  if (widget.onMinimize != null)
+                    GestureDetector(
+                      onTap: widget.onMinimize,
+                      child: const Icon(Icons.remove, color: Colors.white70, size: 18),
+                    ),
+                  const SizedBox(width: 6),
+                  GestureDetector(
+                    onTap: widget.onClose,
+                    child: const Icon(Icons.close, color: Colors.white70, size: 18),
+                  ),
+                ],
               ),
             ],
           ),

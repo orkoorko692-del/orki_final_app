@@ -25,12 +25,13 @@ class _RoomScreenState extends State<RoomScreen> {
   // রোল সিস্টেম: owner / manager / admin / member
   String _currentUserRole = 'owner';
   bool _showMusicPlayer = false;
+  bool _isMusicMinimized = false;
 
   bool _canCleanMessages() {
     return _currentUserRole == 'owner' || _currentUserRole == 'manager';
   }
 
-  void _openMusicPlayer(BuildContext context) { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { setState(() { _showMusicPlayer = true; }); Navigator.pop(context); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } }
+  void _openMusicPlayer(BuildContext context) { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { setState(() { _showMusicPlayer = true; _isMusicMinimized = false; }); Navigator.pop(context); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } }
 
 void _cleanRoomMessages(BuildContext context) {
     if (_canCleanMessages()) {
@@ -288,7 +289,8 @@ void _cleanRoomMessages(BuildContext context) {
       child: Scaffold(
       body: Stack(
       children: [
-            if (_showMusicPlayer) Positioned(left: 10, bottom: 200, child: MusicPlayerWidget(onClose: () { setState(() { _showMusicPlayer = false; }); })),
+            if (_showMusicPlayer && !_isMusicMinimized) Positioned(left: 10, bottom: 200, child: MusicPlayerWidget(onMinimize: () { setState(() { _isMusicMinimized = true; }); }, onClose: () { setState(() { _showMusicPlayer = false; _isMusicMinimized = false; }); })),
+            if (_showMusicPlayer && _isMusicMinimized) Positioned(left: 10, bottom: 200, child: GestureDetector(onTap: () { setState(() { _isMusicMinimized = false; }); }, child: Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFF1E1E2C), shape: BoxShape.circle, border: Border.all(color: Colors.purpleAccent, width: 1.5), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 8)]), child: const Icon(Icons.music_note, color: Colors.purpleAccent, size: 26)))),
         // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
         Positioned(
           bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
