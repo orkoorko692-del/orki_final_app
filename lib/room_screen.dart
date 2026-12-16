@@ -39,21 +39,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _openMusicPlayer(BuildContext context) {
     Navigator.pop(context);
     if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
-      setState(() { _showMusicPlayer = true; });
-      showDialog(
-        context: context,
-        barrierColor: Colors.black54,
-        builder: (ctx) => Align(
-          alignment: Alignment.centerLeft,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 12),
-            child: MusicPlayerWidget(
-              onMinimize: () { Navigator.pop(ctx); Future.delayed(const Duration(milliseconds: 100), () { if (mounted) setState(() { _showMusicPlayer = true; _isMusicMinimized = true; }); }); },
-              onClose: () { Navigator.pop(ctx); },
-            ),
-          ),
-        ),
-      );
+      setState(() { _showMusicPlayer = true; _isMusicMinimized = false; });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent));
     }
