@@ -83,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(width: 15),
                 Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(width: 15),
-                Text('News', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                Text('Orki S/M', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
