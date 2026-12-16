@@ -57,7 +57,6 @@ class _MyMusicPageState extends State<MyMusicPage> {
   }
 
   Future<void> _playSong(int index) async {
-    // গান ট্যাপ করলেই সিলেক্টেড লিস্ট রুমে পাঠিয়ে দেওয়া হবে
     if (mounted) {
       Navigator.pop(context, _selected);
     }
@@ -76,7 +75,16 @@ class _MyMusicPageState extends State<MyMusicPage> {
         ? _phoneSongs.where((s) => s.title.toLowerCase().contains(_search.text.toLowerCase())).toList()
         : _selected.where((s) => s.title.toLowerCase().contains(_search.text.toLowerCase())).toList();
 
-    return Scaffold(
+    return WillPopScope(
+      onWillPop: () async {
+        if (_showPhone) {
+          setState(() { _showPhone = false; });
+          return false;
+        }
+        Navigator.pop(context, _selected);
+        return false;
+      },
+      child: Scaffold(
       backgroundColor: const Color(0xFF1E1E2C),
       appBar: AppBar(
         backgroundColor: const Color(0xFF1E1E2C),
@@ -163,6 +171,7 @@ class _MyMusicPageState extends State<MyMusicPage> {
           ),
         ],
       ),
+    ),
     );
   }
 }
