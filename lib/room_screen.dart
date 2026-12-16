@@ -33,6 +33,7 @@ class _RoomScreenState extends State<RoomScreen> {
   bool _showMusicPlayer = false;
   List<SongModel> _mySongs = [];
   bool _isMusicMinimized = false;
+  bool _isMusicPlaying = false;
   bool _showFloatingMusicList = false;
   bool _showYoutubePlayer = false;
 
@@ -497,6 +498,11 @@ void _cleanRoomMessages(BuildContext context) {
                 offstage: _isMusicMinimized,
                 child: MusicPlayerWidget(
                   songs: _mySongs,
+                  onPlayingChanged: (playing) {
+                    setState(() {
+                      _isMusicPlaying = playing;
+                    });
+                  },
                   onMinimize: () {
                     setState(() {
                       _isMusicMinimized = true;
@@ -536,11 +542,13 @@ void _cleanRoomMessages(BuildContext context) {
                       )
                     ],
                   ),
-                  child: const Icon(
-                    Icons.music_note,
-                    color: Colors.purpleAccent,
-                    size: 26,
-                  ),
+                  child: _isMusicPlaying
+                    ? const _EqualizerBars()
+                    : const Icon(
+                        Icons.music_note,
+                        color: Colors.purpleAccent,
+                        size: 26,
+                      ),
                 ),
               ),
             ),
@@ -801,4 +809,54 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
 
 }
 
-  
+
+class _EqualizerBars extends StatefulWidget {
+  const _EqualizerBars();
+  @override
+  State<_EqualizerBars> createState() => _EqualizerBarsState();
+}
+
+class _EqualizerBarsState extends State<_EqualizerBars>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        final t = _controller.value;
+        double bar(double phase) {
+          final v = (t + phase) % 1.0;
+          return 8 + 14 * (0.5 + 0.5 * (1 - (2 * v - 1).abs()));
+        }
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(width: 3, height: bar(0.0), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(width: 2),
+            Container(width: 3, height: bar(0.33), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(width: 2),
+            Container(width: 3, height: bar(0.66), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
+          ],
+        );
+      },
+    );
+  }
+}

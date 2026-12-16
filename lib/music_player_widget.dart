@@ -9,12 +9,14 @@ class MusicPlayerWidget extends StatefulWidget {
   final VoidCallback? onMinimize;
   final List<SongModel> songs;
   final int startIndex;
+  final ValueChanged<bool>? onPlayingChanged;
   const MusicPlayerWidget({
     super.key,
     required this.onClose,
     this.onMinimize,
     this.songs = const [],
     this.startIndex = 0,
+    this.onPlayingChanged,
   });
 
   @override
@@ -68,6 +70,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
       await _player!.stop();
       await _player!.play(DeviceFileSource(_songs[_currentIndex].data));
       if (mounted) setState(() { _isPlaying = true; _position = 0; });
+      widget.onPlayingChanged?.call(true);
     } catch (e) { debugPrint('Play error: $e'); }
   }
 
@@ -75,6 +78,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
     if (_isPlaying) {
       await _player?.pause();
       if (mounted) setState(() => _isPlaying = false);
+      widget.onPlayingChanged?.call(false);
     } else {
       await _playCurrent();
     }
