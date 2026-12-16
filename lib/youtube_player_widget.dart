@@ -13,11 +13,10 @@ class YoutubePlayerWidget extends StatefulWidget {
 class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
   WebViewController? _controller;
   final TextEditingController _searchController = TextEditingController();
-  bool _isLoading = true;
-  bool _showSearchSheet = true;
+  bool _isLoading = false;
+  bool _expanded = false;
+  bool _showInstructions = true;
   String? _videoId;
-  double _progress = 0;
-  bool _isPlaying = false;
 
   @override
   void initState() {
@@ -37,7 +36,6 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
           if (mounted) setState(() => _isLoading = false);
         },
         onNavigationRequest: (request) {
-          // YouTube watch URL থেকে video id ধরে embed প্লেয়ারে লোড করা
           final uri = Uri.tryParse(request.url);
           if (uri != null && (uri.host.contains('youtube.com') || uri.host.contains('youtu.be'))) {
             String? id = uri.queryParameters['v'];
@@ -83,11 +81,7 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
         'origin': 'https://www.youtube.com'
       },
       events: {
-        'onReady': function(event) { event.target.playVideo(); },
-        'onStateChange': function(event) {
-          if (event.data === 1) { window.FlutterChannel?.postMessage('playing'); }
-          if (event.data === 2) { window.FlutterChannel?.postMessage('paused'); }
-        }
+        'onReady': function(event) { event.target.playVideo(); }
       }
     });
   }
@@ -109,17 +103,17 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
     setState(() {
       _videoId = id;
       _isLoading = true;
-      _showSearchSheet = false;
+      _showInstructions = false;
     });
-    _controller?.loadHtmlString(
-      _embedHtml(id),
-      baseUrl: 'https://www.youtube.com',
-    );
+    _controller?.loadHtmlString(_embedHtml(id), baseUrl: 'https://www.youtube.com');
   }
 
   void _search(String query) {
     if (query.trim().isEmpty) return;
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _showInstructions = false;
+    });
     final url = 'https://m.youtube.com/results?search_query=${Uri.encodeComponent(query.trim())}';
     _controller?.loadRequest(Uri.parse(url));
   }
@@ -130,7 +124,6 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
 
   Future<void> _togglePlay() async {
     await _controller?.runJavaScript('playPause()');
-    setState(() => _isPlaying = !_isPlaying);
   }
 
   @override
@@ -141,131 +134,155 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.embedded) {
-      return Container(
-        height: 300,
-        color: const Color(0xFF0E0E14),
-        child: Column(
-          children: [
-            // উপরের সার্চ বার
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-              child: Row(
+    if (_expanded) {
+      return Scaffold(
+        backgroundColor: Colors.black,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Row(
                 children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () => setState(() => _showSearchSheet = true),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Row(
-                          children: const [
-                            Icon(Icons.search, color: Colors.white54, size: 18),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: Text('Searching for videos on YouTube',
-                                  style: TextStyle(color: Colors.white54, fontSize: 12),
-                                  overflow: TextOverflow.ellipsis),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+                  const SizedBox(width: 12),
+                  const Icon(Icons.play_circle_fill, color: Colors.red, size: 22),
                   const SizedBox(width: 6),
+                  const Text('YouTube',
+                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                  const Spacer(),
                   GestureDetector(
-                    onTap: widget.onClose,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(color: Colors.green, borderRadius: BorderRadius.circular(14)),
-                      child: const Text('Close',
-                          style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _expanded = false),
+                    child: const Padding(
+                      padding: EdgeInsets.all(8),
+                      child: Icon(Icons.close_fullscreen, color: Colors.white, size: 24),
                     ),
                   ),
+                  const SizedBox(width: 12),
                 ],
               ),
-            ),
-            // ভিডিও ডিসপ্লে
-            Expanded(
-              child: _videoId == null
-                  ? _searchInstructions()
-                  : Stack(
-                      children: [
-                        if (_controller != null) WebViewWidget(controller: _controller!),
-                        if (_isLoading)
-                          const Center(child: CircularProgressIndicator(color: Colors.redAccent)),
-                        Positioned(
-                          bottom: 6,
-                          left: 0,
-                          right: 0,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              GestureDetector(
-                                onTap: () => _seekBy(-10),
-                                child: const Icon(Icons.replay_10, color: Colors.white, size: 26),
-                              ),
-                              const SizedBox(width: 18),
-                              GestureDetector(
-                                onTap: _togglePlay,
-                                child: Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: const BoxDecoration(
-                                      color: Colors.purpleAccent, shape: BoxShape.circle),
-                                  child: Icon(_isPlaying ? Icons.pause : Icons.play_arrow,
-                                      color: Colors.white, size: 24),
-                                ),
-                              ),
-                              const SizedBox(width: 18),
-                              GestureDetector(
-                                onTap: () => _seekBy(10),
-                                child: const Icon(Icons.forward_10, color: Colors.white, size: 26),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-          ],
+              const SizedBox(height: 8),
+              Expanded(child: _contentArea()),
+            ],
+          ),
         ),
       );
     }
 
-    // ফুল স্ক্রিন (expand) অবস্থা
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Row(
+    return Container(
+      height: 300,
+      color: const Color(0xFF0E0E14),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+            child: Row(
               children: [
-                const SizedBox(width: 12),
-                const Icon(Icons.play_circle_fill, color: Colors.red, size: 22),
-                const SizedBox(width: 6),
-                const Text('YouTube',
-                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-                const Spacer(),
-                GestureDetector(
-                  onTap: widget.onClose,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                    decoration: BoxDecoration(color: Colors.green, borderRadius: BorderRadius.circular(16)),
-                    child: const Text('Close',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _showInstructions = true),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: const [
+                          Icon(Icons.search, color: Colors.white54, size: 18),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text('Searching for videos on YouTube',
+                                style: TextStyle(color: Colors.white54, fontSize: 12),
+                                overflow: TextOverflow.ellipsis),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 6),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _expanded = true),
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.open_in_full, color: Colors.white70, size: 20),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: widget.onClose,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(color: Colors.green, borderRadius: BorderRadius.circular(14)),
+                    child: const Text('Close',
+                        style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-            Expanded(child: _searchInstructions()),
-          ],
-        ),
+          ),
+          Expanded(child: _contentArea()),
+        ],
       ),
+    );
+  }
+
+  Widget _contentArea() {
+    if (_showInstructions) return _searchInstructions();
+    if (_videoId != null) return _videoArea();
+    return Stack(
+      children: [
+        if (_controller != null) WebViewWidget(controller: _controller!),
+        if (_isLoading) const Center(child: CircularProgressIndicator(color: Colors.redAccent)),
+      ],
+    );
+  }
+
+  Widget _videoArea() {
+    return Stack(
+      children: [
+        if (_controller != null) WebViewWidget(controller: _controller!),
+        if (_isLoading) const Center(child: CircularProgressIndicator(color: Colors.redAccent)),
+        Positioned(
+          bottom: 6,
+          left: 0,
+          right: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _seekBy(-10),
+                child: const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(Icons.replay_10, color: Colors.white, size: 26),
+                ),
+              ),
+              const SizedBox(width: 18),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _togglePlay,
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: const BoxDecoration(color: Colors.purpleAccent, shape: BoxShape.circle),
+                  child: const Icon(Icons.play_arrow, color: Colors.white, size: 24),
+                ),
+              ),
+              const SizedBox(width: 18),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _seekBy(10),
+                child: const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(Icons.forward_10, color: Colors.white, size: 26),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
