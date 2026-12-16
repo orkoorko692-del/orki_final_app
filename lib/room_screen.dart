@@ -350,7 +350,7 @@ void _cleanRoomMessages(BuildContext context) {
                             onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const RoomDetailsPopup()),
+                      MaterialPageRoute(builder: (context) => RoomDetailsPopup(role: _currentUserRole)),
                     );
                             },
               child: const CircleAvatar(

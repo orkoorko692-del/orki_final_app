@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class RoomDetailsPopup extends StatelessWidget {
-  const RoomDetailsPopup({Key? key}) : super(key: key);
+  final String role;
+  const RoomDetailsPopup({Key? key, this.role = 'member'}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -149,28 +150,28 @@ class RoomDetailsPopup extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.rocket_launch, color: Colors.white),
-                      label: const Text('Top', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.redAccent.withOpacity(0.8),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      ),
-                    ),
+                    child: (role == 'owner' || role == 'manager')
+                        ? ElevatedButton.icon(
+                            onPressed: () {},
+                            icon: const Icon(Icons.settings, color: Colors.white),
+                            label: const Text('Setting', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blueAccent.withOpacity(0.8),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                          )
+                        : ElevatedButton.icon(
+                            onPressed: () {},
+                            icon: const Icon(Icons.person_off, color: Colors.white),
+                            label: const Text('Quit my role', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.greenAccent.withOpacity(0.8),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                          ),
                   ),
-                  const SizedBox(width: 15),
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.person_off, color: Colors.white),
-                      label: const Text('Quit my role', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.greenAccent.withOpacity(0.8),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      ),
                     ),
                   ),
                 ],
