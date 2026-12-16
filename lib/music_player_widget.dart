@@ -48,23 +48,29 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
     setState(() { _loadingPhone = true; _showPhoneList = true; });
     try {
       bool hasPerm = await _audioQuery.checkAndRequest(retryRequest: true);
-      if (hasPerm) {
-        final songs = await _audioQuery.querySongs(
-          sortType: SongSortType.TITLE,
-          orderType: OrderType.ASC_OR_SMALLER,
-          uriType: UriType.EXTERNAL,
-          ignoreCase: true,
-        );
-        setState(() { _phoneSongs = songs; _loadingPhone = false; });
-      } else {
+      if (!hasPerm) {
         setState(() { _loadingPhone = false; });
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('গান লোড করতে পারমিশন দরকার')));
         }
+        return;
+      }
+      final songs = await _audioQuery.querySongs(
+        sortType: SongSortType.TITLE,
+        orderType: OrderType.ASC_OR_SMALLER,
+        uriType: UriType.EXTERNAL,
+        ignoreCase: true,
+      );
+      setState(() { _phoneSongs = songs; _loadingPhone = false; });
+      if (songs.isEmpty && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ফোনে কোনো MP3 গান পাওয়া যায়নি')));
       }
     } catch (e) {
       debugPrint('Load error: $e');
       setState(() { _loadingPhone = false; });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('লোড ব্যর্থ: $e')));
+      }
     }
   }
 

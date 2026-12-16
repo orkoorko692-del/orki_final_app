@@ -39,6 +39,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _openMusicPlayer(BuildContext context) {
     Navigator.pop(context);
     if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
+      setState(() { _showMusicPlayer = true; });
       showDialog(
         context: context,
         barrierColor: Colors.black54,
