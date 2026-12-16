@@ -1,5 +1,6 @@
 import 'popular_screen.dart';
 import 'package:flutter/material.dart';
+import 'orki_sm_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:math';
 import 'local_service.dart';
@@ -83,7 +84,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(width: 15),
                 Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
                 SizedBox(width: 15),
-                Text('Orki S/M', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const OrkiSmPage()),
+                          );
+                        },
+                        child: Text('Orki S/M', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+                      ),
             ],
           ),
           actions: [
