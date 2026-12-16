@@ -40,7 +40,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _openMusicPlayer(BuildContext context) {
     Navigator.pop(context);
     if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
-      Navigator.push(context, PageRouteBuilder(opaque: false, barrierColor: Colors.transparent, pageBuilder: (_, __, ___) => const MusicPlayerPage()));
+      Navigator.push(context, MaterialPageRoute(builder: (_) => const MyMusicPage()));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent));
     }
