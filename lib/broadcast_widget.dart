@@ -210,7 +210,7 @@ class _BroadcastBannerState extends State<BroadcastBanner> with SingleTickerProv
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 6),
+      duration: const Duration(seconds: 12),
     );
     BroadcastController.latest.addListener(_onNew);
     _onNew();
@@ -222,7 +222,7 @@ class _BroadcastBannerState extends State<BroadcastBanner> with SingleTickerProv
     setState(() => _msg = item.message);
     _controller.forward(from: 0);
     _hideTimer?.cancel();
-    _hideTimer = Timer(const Duration(seconds: 7), () {
+    _hideTimer = Timer(const Duration(seconds: 13), () {
       if (mounted) setState(() => _msg = null);
     });
   }
@@ -245,7 +245,7 @@ class _BroadcastBannerState extends State<BroadcastBanner> with SingleTickerProv
     const totalW = manW + bannerW + 40; // rope+man+banner+rope
 
     return Positioned(
-      top: 190,
+      top: 430,
       left: 0,
       height: 50,
       width: screenW,
@@ -264,9 +264,12 @@ class _BroadcastBannerState extends State<BroadcastBanner> with SingleTickerProv
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CustomPaint(size: const Size(20, 20), painter: _RopePainter()),
-                  CustomPaint(size: const Size(manW, 50), painter: _PullingManPainter(wobble: wobble)),
-                  CustomPaint(size: const Size(16, 20), painter: _RopePainter()),
+                  const Text('🫠', style: TextStyle(fontSize: 28)),
+                  Transform.translate(
+                    offset: Offset(0, wobble),
+                    child: const Text('😤', style: TextStyle(fontSize: 32)),
+                  ),
+                  CustomPaint(size: const Size(24, 20), painter: _RopePainter()),
                   Container(
                     width: bannerW,
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
