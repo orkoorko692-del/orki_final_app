@@ -15,7 +15,7 @@ class _YoutubePlayerWidgetState extends State<YoutubePlayerWidget> {
   final TextEditingController _searchController = TextEditingController();
   bool _isLoading = false;
   bool _expanded = false;
-  bool _showInstructions = true;
+  bool _showInstructions = false;
   String? _videoId;
 
   @override
