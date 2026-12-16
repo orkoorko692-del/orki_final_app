@@ -6,6 +6,7 @@ import 'generic_wheel_game.dart';
 import 'youtube_player_widget.dart';
 import 'floating_music_list.dart';
 import 'dart:ui';
+import 'broadcast_widget.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'room_info_screen.dart';
 import 'settings_screen.dart';
@@ -211,7 +212,7 @@ void _cleanRoomMessages(BuildContext context) {
                 itemCount: tools.length,
                 itemBuilder: (context, index) {
                   var tool = tools[index];
-              return GestureDetector(onTap: () { if (tool["name"] == "Clean") { _cleanRoomMessages(context); } else if (tool["name"] == "Music") { _openMusicPlayer(context); } else if (tool["name"] == "Video") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.pop(context);
+              return GestureDetector(onTap: () { if (tool["name"] == "Broadcast") { showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: Colors.transparent, builder: (_) => const BroadcastSheet()); } else if (tool["name"] == "Clean") { _cleanRoomMessages(context); } else if (tool["name"] == "Music") { _openMusicPlayer(context); } else if (tool["name"] == "Video") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.pop(context);
         setState(() {
           _showYoutubePlayer = true;
         }); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin ভিডিও প্লে করতে পারবে"), backgroundColor: Colors.redAccent)); } } else if (tool["name"] == "Wheel") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.push(context, MaterialPageRoute(builder: (context) => GenericWheelGame(roundId: 1, gameId: 'demo_wheel', title: 'Lucky Wheel', items: [{'label': 'Prize 1', 'color': Colors.red}, {'label': 'Prize 2', 'color': Colors.green}, {'label': 'Prize 3', 'color': Colors.blue}, {'label': 'Prize 4', 'color': Colors.orange}], themeColor: Colors.purpleAccent))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin পারবে"), backgroundColor: Colors.redAccent)); } } else { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${tool["name"]} coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin পারবে"), backgroundColor: Colors.redAccent)); } } }, child: Column(
@@ -852,6 +853,7 @@ class _EqualizerBarsState extends State<_EqualizerBars>
             Container(width: 3, height: bar(0.33), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
             const SizedBox(width: 2),
             Container(width: 3, height: bar(0.66), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
+          const BroadcastBanner(),
           ],
         );
       },
