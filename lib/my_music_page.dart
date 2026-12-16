@@ -57,12 +57,10 @@ class _MyMusicPageState extends State<MyMusicPage> {
   }
 
   Future<void> _playSong(int index) async {
-    try {
-      _player ??= AudioPlayer();
-      await _player!.stop();
-      await _player!.play(DeviceFileSource(_selected[index].data));
-      setState(() { _playingIndex = index; });
-    } catch (e) { debugPrint('Play error: $e'); }
+    // গান ট্যাপ করলেই সিলেক্টেড লিস্ট রুমে পাঠিয়ে দেওয়া হবে
+    if (mounted) {
+      Navigator.pop(context, _selected);
+    }
   }
 
   @override
@@ -85,7 +83,13 @@ class _MyMusicPageState extends State<MyMusicPage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pop(context, _selected),
+          onPressed: () {
+            if (_showPhone) {
+              setState(() { _showPhone = false; });
+            } else {
+              Navigator.pop(context, _selected);
+            }
+          },
         ),
         title: Text(_showPhone ? 'Local music' : 'My music',
             style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
