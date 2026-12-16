@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'level_page.dart';
 import 'svip_page.dart';
 import 'cp_page.dart';
 import 'invite_friends_page.dart';
@@ -161,7 +162,9 @@ class _MeScreenState extends State<MeScreen> {
                             children: [
                               _buildMenuItem(Icons.account_balance_wallet_outlined, 'Wallet'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.workspace_premium_outlined, 'Level', trailing: _buildLevelBadge()),
+                              _buildMenuItem(Icons.workspace_premium_outlined, 'Level', trailing: _buildLevelBadge(), onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const LevelPage()));
+            }),
                               _buildDivider(),
                               _buildMenuItem(Icons.verified_outlined, 'SVIP', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const SvipPage()));
