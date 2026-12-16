@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'backpack_page.dart';
 import 'settings_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'profile_edit_screen.dart';
@@ -166,7 +167,9 @@ class _MeScreenState extends State<MeScreen> {
                               _buildDivider(),
                               _buildMenuItem(Icons.emoji_events_outlined, 'Medal'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.backpack_outlined, 'Backpack'),
+                              _buildMenuItem(Icons.backpack_outlined, 'Backpack', onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const BackpackPage()));
+            }),
                               _buildDivider(),
                               _buildMenuItem(Icons.settings_outlined, 'Settings', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsPage()));
