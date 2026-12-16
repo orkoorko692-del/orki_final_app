@@ -219,7 +219,7 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A0B2E),
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
@@ -264,11 +264,11 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
                       children: [
                         Text(_feedTabs[i],
                             style: TextStyle(
-                                color: selected ? Colors.white : Colors.white54,
+                                color: selected ? Colors.black87 : Colors.black45,
                                 fontSize: 14,
                                 fontWeight: selected ? FontWeight.bold : FontWeight.w500)),
                         const SizedBox(height: 4),
-                        Container(width: 40, height: 3, color: selected ? const Color(0xFFD7BFFF) : Colors.transparent),
+                        Container(width: 40, height: 3, color: selected ? const Color(0xFF8A4FFF) : Colors.transparent),
                       ],
                     ),
                   );
@@ -280,7 +280,7 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                decoration: BoxDecoration(color: const Color(0xFF2C1A47), borderRadius: BorderRadius.circular(14)),
+                decoration: BoxDecoration(color: const Color(0xFFF3ECFF), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF8A4FFF).withOpacity(0.2))),
                 child: Row(
                   children: [
                     const CircleAvatar(radius: 18, backgroundColor: Color(0xFF8A4FFF), child: Icon(Icons.person, color: Colors.white, size: 20)),
@@ -291,12 +291,12 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
                         children: [
                           Row(
                             children: [
-                              Text(_myName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
+                              Text(_myName, style: const TextStyle(color: Colors.black87, fontWeight: FontWeight.bold, fontSize: 13)),
                               const SizedBox(width: 6),
                               if (_mySvip > 0) _svipBadge(_mySvip),
                             ],
                           ),
-                          const Text("What's on your mind?", style: TextStyle(color: Colors.white54, fontSize: 13)),
+                          const Text("What's on your mind?", style: TextStyle(color: Colors.black45, fontSize: 13)),
                         ],
                       ),
                     ),
@@ -311,7 +311,7 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.photo_library_outlined, color: Colors.white24, size: 60),
+                          Icon(Icons.photo_library_outlined, color: Colors.black26, size: 60),
                           SizedBox(height: 10),
                           Text('No posts yet — be the first!', style: TextStyle(color: Colors.white38)),
                         ],
@@ -333,7 +333,7 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFF2C1A47),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8)],
       ),
@@ -352,24 +352,24 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
                     children: [
                       Row(
                         children: [
-                          Text(post.userName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                          Text(post.userName, style: const TextStyle(color: Colors.black87, fontWeight: FontWeight.bold, fontSize: 14)),
                           const SizedBox(width: 6),
                           if (post.svip > 0) _svipBadge(post.svip),
                         ],
                       ),
                       Text('ID: ${post.userId}  •  ${post.time.hour}:${post.time.minute.toString().padLeft(2, '0')}',
-                          style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                          style: const TextStyle(color: Colors.black45, fontSize: 11)),
                     ],
                   ),
                 ),
-                const Icon(Icons.more_horiz, color: Colors.white54),
+                const Icon(Icons.more_horiz, color: Colors.black45),
               ],
             ),
           ),
           if (post.text.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-              child: Text(post.text, style: const TextStyle(color: Colors.white, fontSize: 14)),
+              child: Text(post.text, style: const TextStyle(color: Colors.black87, fontSize: 14)),
             ),
           if (post.mediaPaths.isNotEmpty)
             Padding(
@@ -393,9 +393,9 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
                   child: Row(
                     children: [
                       Icon(post.liked ? Icons.favorite : Icons.favorite_border,
-                          color: post.liked ? Colors.redAccent : Colors.white70, size: 20),
+                          color: post.liked ? Colors.redAccent : Colors.black54, size: 20),
                       const SizedBox(width: 4),
-                      Text('${post.likes}', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                      Text('${post.likes}', style: const TextStyle(color: Colors.black54, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -404,14 +404,14 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
                   onTap: () => _openComments(post),
                   child: Row(
                     children: [
-                      const Icon(Icons.chat_bubble_outline, color: Colors.white70, size: 20),
+                      const Icon(Icons.chat_bubble_outline, color: Colors.black54, size: 20),
                       const SizedBox(width: 4),
-                      Text('${post.comments.length}', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                      Text('${post.comments.length}', style: const TextStyle(color: Colors.black54, fontSize: 12)),
                     ],
                   ),
                 ),
                 const SizedBox(width: 20),
-                const Icon(Icons.share_outlined, color: Colors.white70, size: 20),
+                const Icon(Icons.share_outlined, color: Colors.black54, size: 20),
               ],
             ),
           ),
