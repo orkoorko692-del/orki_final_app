@@ -119,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // Tabs
             TabBar(
-              indicator: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]), borderRadius: BorderRadius.all(Radius.circular(3))),
+              indicator: const BoxDecoration(color: Colors.transparent), indicatorWeight: 0,
               labelColor: Colors.purpleAccent,
               unselectedLabelColor: Colors.grey,
               tabs: [
