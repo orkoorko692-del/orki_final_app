@@ -1,8 +1,6 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:audioplayers/audioplayers.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class MyMusicPage extends StatefulWidget {
   final List<SongModel> initialSongs;
@@ -25,43 +23,6 @@ class _MyMusicPageState extends State<MyMusicPage> {
   void initState() {
     super.initState();
     _selected = List<SongModel>.from(widget.initialSongs);
-    _loadSaved();
-  }
-
-  Future<void> _loadSaved() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString('my_music_list');
-    if (raw != null && raw.isNotEmpty) {
-      try {
-        final List list = jsonDecode(raw);
-        final saved = list.map((e) => SongModel({
-          'id': e['id'] ?? 0,
-          'title': e['title'] ?? 'Unknown',
-          'artist': e['artist'],
-          'data': e['data'],
-          'duration': e['duration'],
-          'album': e['album'],
-          'display_name': e['display_name'],
-        })).toList();
-        setState(() {
-          if (_selected.isEmpty) _selected = saved;
-        });
-      } catch (_) {}
-    }
-  }
-
-  Future<void> _saveSelected() async {
-    final prefs = await SharedPreferences.getInstance();
-    final data = _selected.map((s) => {
-      'id': s.id,
-      'title': s.title,
-      'artist': s.artist,
-      'data': s.data,
-      'duration': s.duration,
-      'album': s.album,
-      'display_name': s.displayName,
-    }).toList();
-    await prefs.setString('my_music_list', jsonEncode(data));
   }
 
   Future<void> _loadPhone() async {
@@ -70,11 +31,6 @@ class _MyMusicPageState extends State<MyMusicPage> {
       bool ok = await _audioQuery.checkAndRequest(retryRequest: true);
       if (!ok) {
         setState(() { _loading = false; });
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Storage permission needed'), backgroundColor: Colors.redAccent),
-          );
-        }
         return;
       }
       final songs = await _audioQuery.querySongs(
@@ -97,15 +53,7 @@ class _MyMusicPageState extends State<MyMusicPage> {
       } else {
         _selected.add(song);
       }
-      _saveSelected();
     });
-  }
-
-  Future<void> _removeFromMyMusic(SongModel song) async {
-    setState(() {
-      _selected.removeWhere((s) => s.data == song.data);
-    });
-    await _saveSelected();
   }
 
   Future<void> _playSong(int index) async {
@@ -199,7 +147,11 @@ class _MyMusicPageState extends State<MyMusicPage> {
                                     ? const Icon(Icons.graphic_eq, color: Colors.purpleAccent)
                                     : IconButton(
                                         icon: const Icon(Icons.delete_outline, color: Colors.white54),
-                                        onPressed: () => _removeFromMyMusic(song),
+                                        onPressed: () {
+                                          setState(() {
+                                            _selected.removeWhere((s) => s.data == song.data);
+                                          });
+                                        },
                                       )),
                           );
                         },

@@ -45,7 +45,7 @@ class _RoomScreenState extends State<RoomScreen> {
     if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
       final result = await Navigator.push<List<SongModel>>(
         context,
-        MaterialPageRoute(builder: (_) => const MyMusicPage()),
+        MaterialPageRoute(builder: (_) => MyMusicPage(initialSongs: _mySongs)),
       );
       if (result != null && result.isNotEmpty && mounted) {
         setState(() {
