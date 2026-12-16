@@ -551,6 +551,7 @@ void _cleanRoomMessages(BuildContext context) {
               ),
             ),
             if (_showYoutubePlayer) Positioned(top: 0, left: 0, right: 0, height: 300, child: YoutubePlayerWidget(embedded: true, onClose: () { setState(() { _showYoutubePlayer = false; }); })),
+          const BroadcastBanner(),
         ],
       ),
     ),
@@ -853,7 +854,6 @@ class _EqualizerBarsState extends State<_EqualizerBars>
             Container(width: 3, height: bar(0.33), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
             const SizedBox(width: 2),
             Container(width: 3, height: bar(0.66), decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(2))),
-          const BroadcastBanner(),
           ],
         );
       },
