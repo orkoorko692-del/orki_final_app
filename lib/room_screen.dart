@@ -319,7 +319,6 @@ void _cleanRoomMessages(BuildContext context) {
       child: Scaffold(
       body: Stack(
       children: [
-            if (_showYoutubePlayer) Positioned(top: 0, left: 0, right: 0, height: 300, child: YoutubePlayerWidget(embedded: true, onClose: () { setState(() { _showYoutubePlayer = false; }); })),
             if (_showFloatingMusicList) Positioned(left: 30, right: 30, top: 220, child: Center(child: FloatingMusicList(onClose: () { setState(() { _showFloatingMusicList = false; }); }, onOpenPlayer: () { setState(() { _showFloatingMusicList = false; _isMusicMinimized = false; }); }))),
         // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
         Positioned(
@@ -550,6 +549,7 @@ void _cleanRoomMessages(BuildContext context) {
                 ),
               ),
             ),
+            if (_showYoutubePlayer) Positioned(top: 0, left: 0, right: 0, height: 300, child: YoutubePlayerWidget(embedded: true, onClose: () { setState(() { _showYoutubePlayer = false; }); })),
         ],
       ),
     ),
