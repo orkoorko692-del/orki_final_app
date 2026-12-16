@@ -242,72 +242,58 @@ class _BroadcastBannerState extends State<BroadcastBanner> with SingleTickerProv
     final screenW = MediaQuery.of(context).size.width;
     const bannerW = 320.0;
     const manW = 60.0;
+    const totalW = manW + bannerW + 40; // rope+man+banner+rope
 
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        // ease-in-out দিয়ে ডান থেকে বাঁয়ে
-        final t = Curves.easeInOut.transform(_controller.value);
-        // start: man+banner পুরোটাই স্ক্রিনের ডানে বাইরে -> শেষে বাঁয়ে বাইরে
-        final totalW = manW + bannerW;
-        final startX = screenW;
-        final endX = -totalW;
-        final x = startX + (endX - startX) * t;
-
-        // মানুষ টানছে — মাঝে মাঝে ধাক্কা
-        final pullPhase = math.sin(t * math.pi * 8);
-        final wobble = 3.0 * pullPhase;
-
-        return Positioned(
-          top: 190,
-          left: 0,
-          height: 50,
-          child: Transform.translate(
-            offset: Offset(x, 0),
-            child: Row(
-              children: [
-                // দড়ি
-                CustomPaint(
-                  size: const Size(20, 20),
-                  painter: _RopePainter(),
-                ),
-                // সাদা ফানি মানুষ (কাস্টম পেইন্টার)
-                CustomPaint(
-                  size: const Size(manW, 50),
-                  painter: _PullingManPainter(wobble: wobble),
-                ),
-                // দড়ির শেষ প্রান্ত
-                CustomPaint(
-                  size: const Size(16, 20),
-                  painter: _RopePainter(),
-                ),
-                // ব্যানার
-                Container(
-                  width: bannerW,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFFF7A18), Color(0xFFFF2D1A)],
+    return Positioned(
+      top: 190,
+      left: 0,
+      height: 50,
+      width: screenW,
+      child: ClipRect(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            final t = Curves.easeInOut.transform(_controller.value);
+            final startX = screenW;
+            final endX = -totalW;
+            final x = startX + (endX - startX) * t;
+            final pullPhase = math.sin(t * math.pi * 8);
+            final wobble = 3.0 * pullPhase;
+            return Transform.translate(
+              offset: Offset(x, 0),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CustomPaint(size: const Size(20, 20), painter: _RopePainter()),
+                  CustomPaint(size: const Size(manW, 50), painter: _PullingManPainter(wobble: wobble)),
+                  CustomPaint(size: const Size(16, 20), painter: _RopePainter()),
+                  Container(
+                    width: bannerW,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFFF7A18), Color(0xFFFF2D1A)],
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 6)],
                     ),
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 6)],
-                  ),
-                  child: Text(
-                    _msg!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
+                    child: Text(
+                      _msg!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+                ],
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }
