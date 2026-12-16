@@ -373,23 +373,13 @@ void _cleanRoomMessages(BuildContext context) {
                           const Icon(Icons.people, color: Colors.greenAccent, size: 20),
                           const SizedBox(width: 5),
                           const Text('241', style: TextStyle(color: Colors.white, fontSize: 16)),
-                          const SizedBox(width: 15),
+                          const Spacer(),
                           CircleAvatar(
                             backgroundColor: Colors.white.withOpacity(0.2),
                             radius: 18,
                             child: IconButton(
                               icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 20),
                               onPressed: () => _showRoomMenu(context),
-                              padding: EdgeInsets.zero,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          CircleAvatar(
-                            backgroundColor: Colors.black45,
-                            radius: 18,
-                            child: IconButton(
-                              icon: const Icon(Icons.close, color: Colors.white, size: 20),
-                              onPressed: () => Navigator.pop(context),
                               padding: EdgeInsets.zero,
                             ),
                           ),
