@@ -25,6 +25,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/orki_login.png
     - assets/
     - assets/icons/
     - assets/

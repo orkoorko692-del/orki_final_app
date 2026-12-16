@@ -4,7 +4,7 @@ import 'main_screen.dart';
 class AuthScreen extends StatelessWidget {
   const AuthScreen({Key? key}) : super(key: key);
 
-  // সরাসরি ভেতরে ঢোকার ফাংশন
+  // সব বাটনের জন্য একই লজিক — আগের মতোই
   void _enterApp(BuildContext context) {
     Navigator.pushReplacement(
       context,
@@ -15,91 +15,51 @@ class AuthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          color: Colors.black,
-          image: DecorationImage(
-            image: AssetImage('assets/login_bg.png'),
+      backgroundColor: Colors.black,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // পুরো স্ক্রিন জুড়ে নতুন ছবি
+          Image.asset(
+            'assets/orki_login.png',
             fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
           ),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              _buildButton(
-                text: 'Sign in with Google',
-                icon: Icons.g_mobiledata,
-                bgColor: Colors.white,
-                textColor: Colors.black,
-                iconColor: Colors.black,
-                onTap: () => _enterApp(context),
-              ),
-              const SizedBox(height: 15),
-              _buildButton(
-                text: 'Sign in with Phone',
-                icon: Icons.phone_iphone,
-                bgColor: const Color(0xFF8A2BE2),
-                textColor: Colors.white,
-                iconColor: Colors.white,
-                onTap: () => _enterApp(context),
-              ),
-              const SizedBox(height: 15),
-              _buildButton(
-                text: 'Sign in with Facebook',
-                icon: Icons.facebook,
-                bgColor: const Color(0xFF1877F2),
-                textColor: Colors.white,
-                iconColor: Colors.white,
-                onTap: () => _enterApp(context),
-              ),
-              const SizedBox(height: 40),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
-  Widget _buildButton({
-    required String text,
-    required IconData icon,
-    required Color bgColor,
-    required Color textColor,
-    required Color iconColor,
-    required VoidCallback onTap,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 30.0),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          height: 60,
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: Row(
-            children: [
-              const SizedBox(width: 20),
-              Icon(icon, color: iconColor, size: 28),
-              Expanded(
-                child: Center(
-                  child: Text(
-                    text,
-                    style: TextStyle(
-                      color: textColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+          // ছবির বাটনগুলোর ওপর transparent ট্যাপ এরিয়া
+          // (ছবির অনুপাত অনুযায়ী শতাংশে বসানো — সব স্ক্রিনে মিলবে)
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final w = constraints.maxWidth;
+              final h = constraints.maxHeight;
+
+              Widget tapArea({required double top, required double height}) {
+                return Positioned(
+                  left: w * 0.10,
+                  right: w * 0.10,
+                  top: h * top,
+                  height: h * height,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _enterApp(context),
                   ),
-                ),
-              ),
-              Icon(Icons.arrow_forward_ios, color: textColor, size: 16),
-              const SizedBox(width: 20),
-            ],
+                );
+              }
+
+              return Stack(
+                children: [
+                  // Google বাটন (ছবিতে প্রায় ৬৫% থেকে ৭২% উচ্চতায়)
+                  tapArea(top: 0.655, height: 0.075),
+                  // Phone বাটন (প্রায় ৭৩% থেকে ৮০%)
+                  tapArea(top: 0.735, height: 0.075),
+                  // Facebook বাটন (প্রায় ৮১% থেকে ৮৮%)
+                  tapArea(top: 0.815, height: 0.075),
+                ],
+              );
+            },
           ),
-        ),
+        ],
       ),
     );
   }
