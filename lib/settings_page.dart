@@ -18,14 +18,22 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget _switchTile(String label, bool value, ValueChanged<bool> onChanged) {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: const TextStyle(color: Colors.black87, fontSize: 15))),
-          Switch(
-            value: value,
-            activeColor: const Color(0xFF8A4FFF),
-            onChanged: onChanged,
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(color: Colors.black87, fontSize: 13),
+            ),
+          ),
+          Transform.scale(
+            scale: 0.75,
+            child: Switch(
+              value: value,
+              activeColor: const Color(0xFF8A4FFF),
+              onChanged: onChanged,
+            ),
           ),
         ],
       ),
@@ -37,18 +45,36 @@ class _SettingsPageState extends State<SettingsPage> {
       onTap: onTap ?? () {},
       child: Container(
         color: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: Row(
           children: [
-            Expanded(child: Text(label, style: const TextStyle(color: Colors.black87, fontSize: 15))),
-            const Icon(Icons.chevron_right, color: Colors.black38),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(color: Colors.black87, fontSize: 13),
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Colors.black38, size: 18),
           ],
         ),
       ),
     );
   }
 
-  Widget _divider() => Container(height: 8, color: const Color(0xFFF3F7FB));
+  Widget _divider() => Container(height: 4, color: const Color(0xFFF3F7FB));
+
+  Widget _centerTile(String label, {Color color = Colors.black87, VoidCallback? onTap}) {
+    return InkWell(
+      onTap: onTap ?? () {},
+      child: Container(
+        color: Colors.white,
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Center(
+          child: Text(label, style: TextStyle(color: color, fontSize: 13)),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +82,8 @@ class _SettingsPageState extends State<SettingsPage> {
       backgroundColor: const Color(0xFFF3F7FB),
       appBar: AppBar(
         backgroundColor: const Color(0xFF8A4FFF),
-        title: const Text('Setting', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text('Setting',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         leading: const BackButton(color: Colors.white),
         elevation: 0,
       ),
@@ -87,27 +114,9 @@ class _SettingsPageState extends State<SettingsPage> {
           _divider(),
           _arrowTile('About'),
           _divider(),
-          InkWell(
-            onTap: () {},
-            child: Container(
-              color: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
-                child: Text('Switch account', style: TextStyle(color: Colors.black87, fontSize: 15)),
-              ),
-            ),
-          ),
+          _centerTile('Switch account'),
           _divider(),
-          InkWell(
-            onTap: () {},
-            child: Container(
-              color: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
-                child: Text('Exit', style: TextStyle(color: Colors.redAccent, fontSize: 15)),
-              ),
-            ),
-          ),
+          _centerTile('Exit', color: Colors.redAccent),
           _divider(),
         ],
       ),
