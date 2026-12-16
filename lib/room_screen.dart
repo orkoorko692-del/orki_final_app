@@ -1,5 +1,6 @@
 import 'chat_system.dart';
 import 'music_player_widget.dart';
+import 'music_player_page.dart';
 import 'generic_wheel_game.dart';
 import 'youtube_player_widget.dart';
 import 'floating_music_list.dart';
@@ -39,7 +40,7 @@ class _RoomScreenState extends State<RoomScreen> {
   void _openMusicPlayer(BuildContext context) {
     Navigator.pop(context);
     if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
-      setState(() { _showMusicPlayer = true; _isMusicMinimized = false; });
+      Navigator.push(context, PageRouteBuilder(opaque: false, barrierColor: Colors.transparent, pageBuilder: (_, __, ___) => const MusicPlayerPage()));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent));
     }
