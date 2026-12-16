@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'settings_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'profile_edit_screen.dart';
 import 'local_service.dart';
@@ -167,7 +168,9 @@ class _MeScreenState extends State<MeScreen> {
                               _buildDivider(),
                               _buildMenuItem(Icons.backpack_outlined, 'Backpack'),
                               _buildDivider(),
-                              _buildMenuItem(Icons.settings_outlined, 'Settings'),
+                              _buildMenuItem(Icons.settings_outlined, 'Settings', onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsPage()));
+            }),
                             ],
                           ),
                         ),
@@ -190,9 +193,9 @@ class _MeScreenState extends State<MeScreen> {
     return const Divider(height: 1, thickness: 1, color: Color(0xFFEEEEEE));
   }
 
-  Widget _buildMenuItem(IconData icon, String title, {Widget? trailing}) {
+  Widget _buildMenuItem(IconData icon, String title, {Widget? trailing, VoidCallback? onTap}) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap ?? () {},
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Row(
