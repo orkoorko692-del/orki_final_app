@@ -336,9 +336,6 @@ void _cleanRoomMessages(BuildContext context) {
             ),
           ),
           Container(color: Colors.black.withOpacity(0.6)),
-
-            if (_showMusicPlayer) Positioned(left: 10, bottom: 200, child: Offstage(offstage: _isMusicMinimized, child: MusicPlayerWidget(songs: _mySongs, onMinimize: () { setState(() { _isMusicMinimized = true; }); }, onClose: () { setState(() { _showMusicPlayer = false; _isMusicMinimized = false; }); }))),
-            if (_showMusicPlayer && _isMusicMinimized) Positioned(left: 10, bottom: 200, child: GestureDetector(onTap: () { setState(() { _isMusicMinimized = false; }); }, child: Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFF1E1E2C), shape: BoxShape.circle, border: Border.all(color: Colors.purpleAccent, width: 1.5), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 8)]), child: const Icon(Icons.music_note, color: Colors.purpleAccent, size: 26)))),
           SafeArea(
             child: Column(
               children: [
@@ -492,6 +489,61 @@ void _cleanRoomMessages(BuildContext context) {
               ],
             ),
           ),
+          if (_showMusicPlayer)
+            Positioned(
+              left: 10,
+              bottom: 200,
+              child: Offstage(
+                offstage: _isMusicMinimized,
+                child: MusicPlayerWidget(
+                  songs: _mySongs,
+                  onMinimize: () {
+                    setState(() {
+                      _isMusicMinimized = true;
+                    });
+                  },
+                  onClose: () {
+                    setState(() {
+                      _showMusicPlayer = false;
+                      _isMusicMinimized = false;
+                    });
+                  },
+                ),
+              ),
+            ),
+          if (_showMusicPlayer && _isMusicMinimized)
+            Positioned(
+              left: 10,
+              bottom: 200,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  setState(() {
+                    _isMusicMinimized = false;
+                  });
+                },
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1E1E2C),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.purpleAccent, width: 1.5),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.5),
+                        blurRadius: 8,
+                      )
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.music_note,
+                    color: Colors.purpleAccent,
+                    size: 26,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     ),

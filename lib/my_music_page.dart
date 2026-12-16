@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:on_audio_query/on_audio_query.dart';
-import 'package:audioplayers/audioplayers.dart';
 
 class MyMusicPage extends StatefulWidget {
   final List<SongModel> initialSongs;
@@ -16,8 +15,6 @@ class _MyMusicPageState extends State<MyMusicPage> {
   List<SongModel> _phoneSongs = [];
   bool _loading = false;
   bool _showPhone = false;
-  AudioPlayer? _player;
-  int _playingIndex = -1;
 
   @override
   void initState() {
@@ -29,10 +26,7 @@ class _MyMusicPageState extends State<MyMusicPage> {
     setState(() { _loading = true; _showPhone = true; });
     try {
       bool ok = await _audioQuery.checkAndRequest(retryRequest: true);
-      if (!ok) {
-        setState(() { _loading = false; });
-        return;
-      }
+      if (!ok) { setState(() { _loading = false; }); return; }
       final songs = await _audioQuery.querySongs(
         sortType: SongSortType.TITLE,
         orderType: OrderType.ASC_OR_SMALLER,
@@ -48,23 +42,18 @@ class _MyMusicPageState extends State<MyMusicPage> {
   void _toggleSelect(SongModel song) {
     setState(() {
       final i = _selected.indexWhere((s) => s.data == song.data);
-      if (i >= 0) {
-        _selected.removeAt(i);
-      } else {
-        _selected.add(song);
-      }
+      if (i >= 0) { _selected.removeAt(i); } else { _selected.add(song); }
     });
   }
 
-  Future<void> _playSong(int index) async {
-    if (mounted) {
-      Navigator.pop(context, _selected);
-    }
+  void _removeFromMyMusic(SongModel song) {
+    setState(() {
+      _selected.removeWhere((s) => s.data == song.data);
+    });
   }
 
   @override
   void dispose() {
-    _player?.dispose();
     _search.dispose();
     super.dispose();
   }
@@ -75,16 +64,7 @@ class _MyMusicPageState extends State<MyMusicPage> {
         ? _phoneSongs.where((s) => s.title.toLowerCase().contains(_search.text.toLowerCase())).toList()
         : _selected.where((s) => s.title.toLowerCase().contains(_search.text.toLowerCase())).toList();
 
-    return WillPopScope(
-      onWillPop: () async {
-        if (_showPhone) {
-          setState(() { _showPhone = false; });
-          return false;
-        }
-        Navigator.pop(context, _selected);
-        return false;
-      },
-      child: Scaffold(
+    return Scaffold(
       backgroundColor: const Color(0xFF1E1E2C),
       appBar: AppBar(
         backgroundColor: const Color(0xFF1E1E2C),
@@ -143,7 +123,7 @@ class _MyMusicPageState extends State<MyMusicPage> {
                           return ListTile(
                             onTap: _showPhone
                                 ? () => _toggleSelect(song)
-                                : () => _playSong(_selected.indexWhere((s) => s.data == song.data)),
+                                : () => Navigator.pop(context, _selected),
                             title: Text(song.title,
                                 style: const TextStyle(color: Colors.white, fontSize: 14),
                                 overflow: TextOverflow.ellipsis),
@@ -155,23 +135,16 @@ class _MyMusicPageState extends State<MyMusicPage> {
                             trailing: _showPhone
                                 ? Icon(selected ? Icons.check_circle : Icons.add_circle_outline,
                                     color: selected ? Colors.green : Colors.white54)
-                                : (i == _playingIndex
-                                    ? const Icon(Icons.graphic_eq, color: Colors.purpleAccent)
-                                    : IconButton(
-                                        icon: const Icon(Icons.delete_outline, color: Colors.white54),
-                                        onPressed: () {
-                                          setState(() {
-                                            _selected.removeWhere((s) => s.data == song.data);
-                                          });
-                                        },
-                                      )),
+                                : IconButton(
+                                    icon: const Icon(Icons.delete_outline, color: Colors.white54),
+                                    onPressed: () => _removeFromMyMusic(song),
+                                  ),
                           );
                         },
                       ),
           ),
         ],
       ),
-    ),
     );
   }
 }

@@ -57,11 +57,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
     });
     _compSub = _player!.onPlayerComplete.listen((_) {
       if (!mounted) return;
-      if (_isLooping) {
-        _playCurrent();
-      } else {
-        _next();
-      }
+      if (_isLooping) { _playCurrent(); } else { _next(); }
     });
   }
 
@@ -111,7 +107,7 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
           _isPlaying = false;
         }
       });
-      if (_songs.isNotEmpty && !_isPlaying) _playCurrent();
+      if (_songs.isNotEmpty) _playCurrent();
     }
   }
 
@@ -134,94 +130,125 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
   @override
   Widget build(BuildContext context) {
     final title = _songs.isNotEmpty ? _songs[_currentIndex].title : 'No song';
-    return Container(
-      width: 290,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-      decoration: BoxDecoration(
-        color: const Color(0xFF28243D),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.deepPurpleAccent.withOpacity(0.6), width: 1.5),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.55), blurRadius: 16)],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(children: [
-            const Icon(Icons.auto_awesome, color: Colors.white54, size: 16),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(title,
-                  style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
-                  overflow: TextOverflow.ellipsis),
-            ),
-            const Icon(Icons.volume_up, color: Colors.white54, size: 20),
-            if (widget.onMinimize != null) ...[
-              const SizedBox(width: 10),
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        width: 290,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+        decoration: BoxDecoration(
+          color: const Color(0xFF28243D),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: Colors.deepPurpleAccent.withOpacity(0.6), width: 1.5),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.55), blurRadius: 16)],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(children: [
+              const Icon(Icons.auto_awesome, color: Colors.white54, size: 16),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(title,
+                    style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+                    overflow: TextOverflow.ellipsis),
+              ),
+              const Icon(Icons.volume_up, color: Colors.white54, size: 20),
+              if (widget.onMinimize != null) ...[
+                const SizedBox(width: 10),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: widget.onMinimize,
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.remove, color: Colors.white54, size: 18),
+                  ),
+                ),
+              ],
+              const SizedBox(width: 4),
               GestureDetector(
-                onTap: widget.onMinimize,
-                child: const Icon(Icons.remove, color: Colors.white54, size: 18),
-              ),
-            ],
-            const SizedBox(width: 6),
-            GestureDetector(
-              onTap: widget.onClose,
-              child: const Icon(Icons.close, color: Colors.white54, size: 18),
-            ),
-          ]),
-          const SizedBox(height: 10),
-          Row(children: [
-            Text(_fmt(_position), style: const TextStyle(color: Colors.white60, fontSize: 11)),
-            Expanded(
-              child: SliderTheme(
-                data: SliderTheme.of(context).copyWith(
-                  trackHeight: 3,
-                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-                  overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
-                  activeTrackColor: Colors.deepPurpleAccent,
-                  inactiveTrackColor: Colors.white24,
-                  thumbColor: Colors.white,
-                ),
-                child: Slider(
-                  value: _position.clamp(0, _duration),
-                  max: _duration,
-                  onChanged: (v) {
-                    _player?.seek(Duration(milliseconds: v.toInt()));
-                    setState(() => _position = v);
-                  },
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onClose,
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(Icons.close, color: Colors.white54, size: 18),
                 ),
               ),
-            ),
-            Text(_fmt(_duration), style: const TextStyle(color: Colors.white60, fontSize: 11)),
-          ]),
-          const SizedBox(height: 6),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            GestureDetector(
-              onTap: () => setState(() => _isLooping = !_isLooping),
-              child: Icon(Icons.repeat,
-                  color: _isLooping ? Colors.deepPurpleAccent : Colors.white54, size: 22),
-            ),
-            GestureDetector(
-              onTap: _prev,
-              child: const Icon(Icons.skip_previous_rounded, color: Colors.deepPurpleAccent, size: 32),
-            ),
-            GestureDetector(
-              onTap: _togglePlay,
-              child: Icon(
-                _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                color: Colors.deepPurpleAccent,
-                size: 42,
+            ]),
+            const SizedBox(height: 10),
+            Row(children: [
+              Text(_fmt(_position), style: const TextStyle(color: Colors.white60, fontSize: 11)),
+              Expanded(
+                child: SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                    trackHeight: 3,
+                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
+                    activeTrackColor: Colors.deepPurpleAccent,
+                    inactiveTrackColor: Colors.white24,
+                    thumbColor: Colors.white,
+                  ),
+                  child: Slider(
+                    value: _position.clamp(0, _duration),
+                    max: _duration,
+                    onChanged: (v) {
+                      _player?.seek(Duration(milliseconds: v.toInt()));
+                      setState(() => _position = v);
+                    },
+                  ),
+                ),
               ),
-            ),
-            GestureDetector(
-              onTap: _next,
-              child: const Icon(Icons.skip_next_rounded, color: Colors.deepPurpleAccent, size: 32),
-            ),
-            GestureDetector(
-              onTap: _openList,
-              child: const Icon(Icons.queue_music, color: Colors.white70, size: 24),
-            ),
-          ]),
-        ],
+              Text(_fmt(_duration), style: const TextStyle(color: Colors.white60, fontSize: 11)),
+            ]),
+            const SizedBox(height: 6),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _isLooping = !_isLooping),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Icon(Icons.repeat,
+                      color: _isLooping ? Colors.deepPurpleAccent : Colors.white54, size: 22),
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _prev,
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(Icons.skip_previous_rounded, color: Colors.deepPurpleAccent, size: 32),
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _togglePlay,
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Icon(
+                    _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    color: Colors.deepPurpleAccent,
+                    size: 42,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _next,
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(Icons.skip_next_rounded, color: Colors.deepPurpleAccent, size: 32),
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _openList,
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(Icons.queue_music, color: Colors.white70, size: 24),
+                ),
+              ),
+            ]),
+          ],
+        ),
       ),
     );
   }
