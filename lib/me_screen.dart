@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'medal_page.dart';
 import 'backpack_page.dart';
 import 'settings_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -165,7 +166,9 @@ class _MeScreenState extends State<MeScreen> {
                               _buildDivider(),
                               _buildMenuItem(Icons.card_giftcard_outlined, 'Invite Friends', trailing: _buildEarnCoins()),
                               _buildDivider(),
-                              _buildMenuItem(Icons.emoji_events_outlined, 'Medal'),
+                              _buildMenuItem(Icons.emoji_events_outlined, 'Medal', onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const MedalPage()));
+            }),
                               _buildDivider(),
                               _buildMenuItem(Icons.backpack_outlined, 'Backpack', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const BackpackPage()));
