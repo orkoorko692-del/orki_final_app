@@ -6,6 +6,7 @@ import 'generic_wheel_game.dart';
 import 'youtube_player_widget.dart';
 import 'floating_music_list.dart';
 import 'dart:ui';
+import 'package:on_audio_query/on_audio_query.dart';
 import 'room_info_screen.dart';
 import 'settings_screen.dart';
 import 'room_details_popup.dart';
@@ -30,6 +31,7 @@ class _RoomScreenState extends State<RoomScreen> {
   // রোল সিস্টেম: owner / manager / admin / member
   String _currentUserRole = 'owner';
   bool _showMusicPlayer = false;
+  List<SongModel> _mySongs = [];
   bool _isMusicMinimized = false;
   bool _showFloatingMusicList = false;
   bool _showYoutubePlayer = false;
@@ -38,12 +40,22 @@ class _RoomScreenState extends State<RoomScreen> {
     return _currentUserRole == 'owner' || _currentUserRole == 'manager';
   }
 
-  void _openMusicPlayer(BuildContext context) {
+  Future<void> _openMusicPlayer(BuildContext context) async {
     Navigator.pop(context);
     if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => const MyMusicPage()));
+      final result = await Navigator.push<List<SongModel>>(
+        context,
+        MaterialPageRoute(builder: (_) => const MyMusicPage()),
+      );
+      if (result != null && result.isNotEmpty && mounted) {
+        setState(() {
+          _mySongs = result;
+          _showMusicPlayer = true;
+          _isMusicMinimized = false;
+        });
+      }
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান প্লে করতে পারবে"), backgroundColor: Colors.redAccent));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("শুধু Owner, Manager ও Admin গান বাজাতে পারবে"), backgroundColor: Colors.redAccent));
     }
   }
 
@@ -310,7 +322,7 @@ void _cleanRoomMessages(BuildContext context) {
       children: [
             if (_showYoutubePlayer) Positioned.fill(child: YoutubePlayerWidget(onClose: () { setState(() { _showYoutubePlayer = false; }); })),
             if (_showFloatingMusicList) Positioned(left: 30, right: 30, top: 220, child: Center(child: FloatingMusicList(onClose: () { setState(() { _showFloatingMusicList = false; }); }, onOpenPlayer: () { setState(() { _showFloatingMusicList = false; _isMusicMinimized = false; }); }))),
-            if (_showMusicPlayer && !_isMusicMinimized) Positioned(left: 10, bottom: 200, child: MusicPlayerWidget(onMinimize: () { setState(() { _isMusicMinimized = true; }); }, onClose: () { setState(() { _showMusicPlayer = false; _isMusicMinimized = false; }); })),
+            if (_showMusicPlayer && !_isMusicMinimized) Positioned(left: 10, bottom: 200, child: MusicPlayerWidget(songs: _mySongs, onMinimize: () { setState(() { _isMusicMinimized = true; }); }, onClose: () { setState(() { _showMusicPlayer = false; _isMusicMinimized = false; }); })),
             if (_showMusicPlayer && _isMusicMinimized) Positioned(left: 10, bottom: 200, child: GestureDetector(onTap: () { setState(() { _showFloatingMusicList = true; }); }, child: Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFF1E1E2C), shape: BoxShape.circle, border: Border.all(color: Colors.purpleAccent, width: 1.5), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 8)]), child: const Icon(Icons.music_note, color: Colors.purpleAccent, size: 26)))),
         // === চ্যাট সিস্টেম (Stack-এর ভেতরে Positioned) ===
         Positioned(

@@ -1,11 +1,21 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:on_audio_query/on_audio_query.dart';
+import 'my_music_page.dart';
 
 class MusicPlayerWidget extends StatefulWidget {
   final VoidCallback onClose;
   final VoidCallback? onMinimize;
-  const MusicPlayerWidget({super.key, required this.onClose, this.onMinimize});
+  final List<SongModel> songs;
+  final int startIndex;
+  const MusicPlayerWidget({
+    super.key,
+    required this.onClose,
+    this.onMinimize,
+    this.songs = const [],
+    this.startIndex = 0,
+  });
 
   @override
   State<MusicPlayerWidget> createState() => _MusicPlayerWidgetState();
@@ -15,93 +25,111 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
   AudioPlayer? _player;
   bool _isPlaying = false;
   int _currentIndex = 0;
-  bool _showPhoneList = false;
-  bool _loadingPhone = false;
-  List<SongModel> _phoneSongs = [];
-  final OnAudioQuery _audioQuery = OnAudioQuery();
-  final List<String> _demoSongs = ['Demo Song 1', 'Demo Song 2', 'Demo Song 3'];
+  double _position = 0;
+  double _duration = 1;
+  StreamSubscription? _posSub;
+  StreamSubscription? _durSub;
+  StreamSubscription? _compSub;
+  late List<SongModel> _songs;
 
-  Future<void> _playCurrentDemo() async {
-    try {
-      _player ??= AudioPlayer();
-      await _player!.stop();
-      await _player!.play(AssetSource('demo.wav'));
-      setState(() { _isPlaying = true; });
-    } catch (e) {
-      debugPrint('Audio error: $e');
-      setState(() { _isPlaying = true; });
-    }
+  @override
+  void initState() {
+    super.initState();
+    _songs = List<SongModel>.from(widget.songs);
+    _currentIndex = widget.startIndex.clamp(0, _songs.isEmpty ? 0 : _songs.length - 1);
+    _initPlayer();
+    if (_songs.isNotEmpty) _playCurrent();
   }
 
-  Future<void> _playPhoneSong(SongModel song) async {
-    try {
-      _player ??= AudioPlayer();
-      await _player!.stop();
-      await _player!.play(DeviceFileSource(song.data));
-      setState(() { _isPlaying = true; });
-    } catch (e) {
-      debugPrint('Phone audio error: $e');
-    }
-  }
-
-  Future<void> _loadPhoneSongs() async {
-    setState(() { _loadingPhone = true; _showPhoneList = true; });
-    try {
-      bool hasPerm = await _audioQuery.checkAndRequest(retryRequest: true);
-      if (!hasPerm) {
-        setState(() { _loadingPhone = false; });
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('গান লোড করতে পারমিশন দরকার')));
-        }
-        return;
-      }
-      final songs = await _audioQuery.querySongs(
-        sortType: SongSortType.TITLE,
-        orderType: OrderType.ASC_OR_SMALLER,
-        uriType: UriType.EXTERNAL,
-        ignoreCase: true,
-      );
-      setState(() { _phoneSongs = songs; _loadingPhone = false; });
-      if (songs.isEmpty && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ফোনে কোনো MP3 গান পাওয়া যায়নি')));
-      }
-    } catch (e) {
-      debugPrint('Load error: $e');
-      setState(() { _loadingPhone = false; });
+  void _initPlayer() {
+    _player ??= AudioPlayer();
+    _posSub?.cancel();
+    _durSub?.cancel();
+    _compSub?.cancel();
+    _posSub = _player!.onPositionChanged.listen((d) {
+      if (mounted) setState(() => _position = d.inMilliseconds.toDouble());
+    });
+    _durSub = _player!.onDurationChanged.listen((d) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('লোড ব্যর্থ: $e')));
+        setState(() => _duration = d.inMilliseconds.toDouble().clamp(1, double.infinity));
       }
-    }
+    });
+    _compSub = _player!.onPlayerComplete.listen((_) {
+      if (mounted) _next();
+    });
+  }
+
+  Future<void> _playCurrent() async {
+    if (_songs.isEmpty) return;
+    try {
+      _player ??= AudioPlayer();
+      await _player!.stop();
+      await _player!.play(DeviceFileSource(_songs[_currentIndex].data));
+      setState(() { _isPlaying = true; _position = 0; });
+    } catch (e) { debugPrint('Play error: $e'); }
   }
 
   Future<void> _togglePlay() async {
     if (_isPlaying) {
       await _player?.pause();
-      setState(() { _isPlaying = false; });
+      setState(() => _isPlaying = false);
     } else {
-      if (_showPhoneList && _phoneSongs.isNotEmpty) {
-        await _playPhoneSong(_phoneSongs[_currentIndex.clamp(0, _phoneSongs.length - 1)]);
-      } else {
-        await _playCurrentDemo();
-      }
+      await _playCurrent();
     }
+  }
+
+  void _next() {
+    if (_songs.isEmpty) return;
+    setState(() => _currentIndex = (_currentIndex + 1) % _songs.length);
+    _playCurrent();
+  }
+
+  void _prev() {
+    if (_songs.isEmpty) return;
+    setState(() => _currentIndex = (_currentIndex - 1 + _songs.length) % _songs.length);
+    _playCurrent();
+  }
+
+  Future<void> _openList() async {
+    final result = await Navigator.push<List<SongModel>>(
+      context,
+      MaterialPageRoute(builder: (_) => MyMusicPage(initialSongs: _songs)),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _songs = List<SongModel>.from(result);
+        if (_songs.isNotEmpty) {
+          _currentIndex = _currentIndex.clamp(0, _songs.length - 1);
+        } else {
+          _currentIndex = 0;
+        }
+      });
+      if (_songs.isNotEmpty && !_isPlaying) _playCurrent();
+    }
+  }
+
+  String _fmt(double ms) {
+    final d = Duration(milliseconds: ms.toInt());
+    final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$m:$s';
   }
 
   @override
   void dispose() {
+    _posSub?.cancel();
+    _durSub?.cancel();
+    _compSub?.cancel();
     _player?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentTitle = _showPhoneList && _phoneSongs.isNotEmpty
-        ? (_phoneSongs[_currentIndex.clamp(0, _phoneSongs.length - 1)].title)
-        : _demoSongs[_currentIndex];
-
+    final title = _songs.isNotEmpty ? _songs[_currentIndex].title : 'No song';
     return Container(
-      width: 250,
-      padding: const EdgeInsets.all(10),
+      width: 280,
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E2C),
         borderRadius: BorderRadius.circular(16),
@@ -114,73 +142,66 @@ class _MusicPlayerWidgetState extends State<MusicPlayerWidget> {
           Row(children: [
             const Icon(Icons.music_note, color: Colors.purpleAccent, size: 18),
             const SizedBox(width: 6),
-            Expanded(child: Text(currentTitle, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold), overflow: TextOverflow.ellipsis)),
-            if (widget.onMinimize != null) GestureDetector(onTap: widget.onMinimize, child: const Icon(Icons.remove, color: Colors.white70, size: 18)),
+            Expanded(
+              child: Text(title,
+                  style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                  overflow: TextOverflow.ellipsis),
+            ),
+            if (widget.onMinimize != null)
+              GestureDetector(
+                onTap: widget.onMinimize,
+                child: const Icon(Icons.remove, color: Colors.white70, size: 18),
+              ),
             const SizedBox(width: 6),
-            GestureDetector(onTap: widget.onClose, child: const Icon(Icons.close, color: Colors.white70, size: 18)),
+            GestureDetector(
+              onTap: widget.onClose,
+              child: const Icon(Icons.close, color: Colors.white70, size: 18),
+            ),
           ]),
-          const SizedBox(height: 10),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            GestureDetector(onTap: () { setState(() { if (_showPhoneList && _phoneSongs.isNotEmpty) { _currentIndex = (_currentIndex - 1 + _phoneSongs.length) % _phoneSongs.length; } else { _currentIndex = (_currentIndex - 1 + _demoSongs.length) % _demoSongs.length; } }); }, child: const Icon(Icons.skip_previous, color: Colors.white, size: 26)),
-            const SizedBox(width: 14),
-            GestureDetector(onTap: _togglePlay, child: Container(padding: const EdgeInsets.all(8), decoration: const BoxDecoration(color: Colors.purpleAccent, shape: BoxShape.circle), child: Icon(_isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 24))),
-            const SizedBox(width: 14),
-            GestureDetector(onTap: () { setState(() { if (_showPhoneList && _phoneSongs.isNotEmpty) { _currentIndex = (_currentIndex + 1) % _phoneSongs.length; } else { _currentIndex = (_currentIndex + 1) % _demoSongs.length; } }); }, child: const Icon(Icons.skip_next, color: Colors.white, size: 26)),
-          ]),
-          const SizedBox(height: 10),
-          Container(height: 4, decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(4)), child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: _isPlaying ? 0.7 : 0.0, child: Container(decoration: BoxDecoration(color: Colors.purpleAccent, borderRadius: BorderRadius.circular(4))))),
           const SizedBox(height: 8),
-          // ট্যাব: Demo / Phone Music
           Row(children: [
-            Expanded(child: GestureDetector(onTap: () { setState(() { _showPhoneList = false; }); }, child: Container(padding: const EdgeInsets.symmetric(vertical: 4), decoration: BoxDecoration(border: Border(bottom: BorderSide(color: _showPhoneList ? Colors.transparent : Colors.purpleAccent, width: 2))), child: const Text('Demo', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold))))),
-            Expanded(child: GestureDetector(onTap: _loadPhoneSongs, child: Container(padding: const EdgeInsets.symmetric(vertical: 4), decoration: BoxDecoration(border: Border(bottom: BorderSide(color: _showPhoneList ? Colors.purpleAccent : Colors.transparent, width: 2))), child: const Text('Phone Music', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold))))),
+            Text(_fmt(_position), style: const TextStyle(color: Colors.white54, fontSize: 10)),
+            Expanded(
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  trackHeight: 2,
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                  overlayShape: const RoundSliderOverlayShape(overlayRadius: 10),
+                ),
+                child: Slider(
+                  value: _position.clamp(0, _duration),
+                  max: _duration,
+                  activeColor: Colors.purpleAccent,
+                  inactiveColor: Colors.white24,
+                  onChanged: (v) {
+                    _player?.seek(Duration(milliseconds: v.toInt()));
+                    setState(() => _position = v);
+                  },
+                ),
+              ),
+            ),
+            Text(_fmt(_duration), style: const TextStyle(color: Colors.white54, fontSize: 10)),
           ]),
-          const SizedBox(height: 6),
-          if (_loadingPhone)
-            const Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator(color: Colors.purpleAccent, strokeWidth: 2))
-          else if (_showPhoneList)
-            _phoneSongs.isEmpty
-                ? const Padding(padding: EdgeInsets.all(8), child: Text('ফোনে কোনো গান পাওয়া যায়নি', style: TextStyle(color: Colors.white54, fontSize: 11)))
-                : SizedBox(
-                    height: 150,
-                    child: ListView.builder(
-                      itemCount: _phoneSongs.length,
-                      itemBuilder: (context, i) => GestureDetector(
-                        onTap: () { setState(() { _currentIndex = i; }); _playPhoneSong(_phoneSongs[i]); },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 2),
-                          child: Row(children: [
-                            Icon(i == _currentIndex ? Icons.music_note : Icons.music_note_outlined, color: i == _currentIndex ? Colors.purpleAccent : Colors.white54, size: 14),
-                            const SizedBox(width: 4),
-                            Expanded(child: Text(_phoneSongs[i].title, style: TextStyle(color: i == _currentIndex ? Colors.purpleAccent : Colors.white70, fontSize: 11), overflow: TextOverflow.ellipsis)),
-                          ]),
-                        ),
-                      ),
-                    ),
-                  )
-          else
-            _buildDemoItems(),
+          const SizedBox(height: 4),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            IconButton(icon: const Icon(Icons.replay, color: Colors.white60, size: 20), onPressed: () { _player?.seek(Duration.zero); }),
+            IconButton(icon: const Icon(Icons.skip_previous, color: Colors.white, size: 28), onPressed: _prev),
+            GestureDetector(
+              onTap: _togglePlay,
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: const BoxDecoration(color: Colors.purpleAccent, shape: BoxShape.circle),
+                child: Icon(_isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 26),
+              ),
+            ),
+            IconButton(icon: const Icon(Icons.skip_next, color: Colors.white, size: 28), onPressed: _next),
+            GestureDetector(
+              onTap: _openList,
+              child: const Icon(Icons.queue_music, color: Colors.purpleAccent, size: 24),
+            ),
+          ]),
         ],
       ),
-    );
-  }
-
-  Widget _buildDemoItems() {
-    return Column(
-      children: [0, 1, 2].map((i) {
-        final active = i == _currentIndex;
-        return GestureDetector(
-          onTap: () { setState(() { _currentIndex = i; }); _playCurrentDemo(); },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(children: [
-              Icon(active ? Icons.music_note : Icons.music_note_outlined, color: active ? Colors.purpleAccent : Colors.white54, size: 14),
-              const SizedBox(width: 4),
-              Expanded(child: Text(_demoSongs[i], style: TextStyle(color: active ? Colors.purpleAccent : Colors.white70, fontSize: 11), overflow: TextOverflow.ellipsis)),
-            ]),
-          ),
-        );
-      }).toList(),
     );
   }
 }
