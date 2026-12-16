@@ -13,6 +13,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int _selectedTab = 0;
   final _supabase = Supabase.instance.client;
   bool _isCreating = false;
 
@@ -118,14 +119,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             // Tabs
-            TabBar(
+            TabBar(onTap: (index) { setState(() { _selectedTab = index; }); },
               indicator: const BoxDecoration(color: Colors.transparent), indicatorWeight: 0,
               labelColor: Colors.purpleAccent,
               unselectedLabelColor: Colors.grey,
               tabs: [
-                Tab(child: _shineText('Recently')),
-                Tab(child: _shineText('Follow')),
-                Tab(child: _shineText('Joined')),
+                Tab(child: _shineText('Recently', isSelected: _selectedTab == 0)),
+                Tab(child: _shineText('Follow', isSelected: _selectedTab == 1)),
+                Tab(child: _shineText('Joined', isSelected: _selectedTab == 2)),
               ],
             ),
 
@@ -293,7 +294,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _shineText(String text) {
+  Widget _shineText(String text, {bool isSelected = false}) {
+    if (!isSelected) {
+      return Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.grey));
+    }
     return ShaderMask(
       blendMode: BlendMode.srcIn,
       shaderCallback: (Rect bounds) {
