@@ -48,7 +48,7 @@ class _RoomScreenState extends State<RoomScreen> {
           child: Padding(
             padding: const EdgeInsets.only(left: 12),
             child: MusicPlayerWidget(
-              onMinimize: () { Navigator.pop(ctx); setState(() { _showMusicPlayer = true; _isMusicMinimized = true; }); },
+              onMinimize: () { Navigator.pop(ctx); Future.delayed(const Duration(milliseconds: 100), () { if (mounted) setState(() { _showMusicPlayer = true; _isMusicMinimized = true; }); }); },
               onClose: () { Navigator.pop(ctx); },
             ),
           ),

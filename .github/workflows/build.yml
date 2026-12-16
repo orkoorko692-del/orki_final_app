@@ -15,6 +15,7 @@ jobs:
           channel: 'stable'
       - run: flutter create --platforms=android .
       - run: flutter pub get
+      - run: sed -i 's|<application|<uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
