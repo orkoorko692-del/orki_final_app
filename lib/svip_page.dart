@@ -291,13 +291,17 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
             ],
           ),
-          // স্টেজ/চাদর (ইনভিজিবল করা হয়েছে)
+          // স্টেজ/চাদর (svip_bg.png বসানো হয়েছে - সব লেভেলে)
           Container(
             height: 65,
             margin: const EdgeInsets.only(top: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              color: Colors.transparent,
+              image: const DecorationImage(
+                image: AssetImage('assets/svip_bg.png'),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
             ),
           ),
         ],
