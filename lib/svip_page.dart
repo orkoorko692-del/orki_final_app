@@ -564,8 +564,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                         style: TextStyle(
                           color: unlocked ? Colors.white : Colors.white38,
                           fontSize: 9,
-                          height: 1.2,
-                        , shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))]),
+                          height: 1.2, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))]),
                       ),
                     ],
                   ),
