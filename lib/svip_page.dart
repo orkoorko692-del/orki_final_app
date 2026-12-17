@@ -280,8 +280,6 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
               Padding(
-                padding: const EdgeInsets.only(top: 35),
-                child: Padding(
                 padding: const EdgeInsets.only(top: 45, right: 8),
                 child: SizedBox(
                   width: 185,
