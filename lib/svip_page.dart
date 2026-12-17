@@ -564,7 +564,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             crossAxisCount: 3,
             crossAxisSpacing: 6,
             mainAxisSpacing: 6,
-            childAspectRatio: 1.05,
+            childAspectRatio: 0.95,
           ),
           itemCount: _privileges.length,
           itemBuilder: (context, i) {
