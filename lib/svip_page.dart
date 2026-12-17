@@ -442,17 +442,17 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
       padding: const EdgeInsets.only(top: 14),
       child: Column(
         children: [
-          _giftCard('Daily gifts from the official team',
+          _giftCard('assets/svip_gift_purple.png', 'Daily gifts from the official team',
               'Collection time:Every day 00:00-23:59(KSA time)', '🪙${lvl.dailyGiftM}.0M'),
           if (lvl.mondayTreasure != null)
-            _giftCard('Monday exclusive golds treasure',
+            _giftCard('assets/svip_gift_red.png', 'Monday exclusive golds treasure',
                 'Every Monday 00:00~23:59 (KSA time)', '🪙${lvl.mondayTreasure}'),
         ],
       ),
     );
   }
 
-  Widget _giftCard(String title, String subtitle, String amount) {
+  Widget _giftCard(String imageAsset, String title, String subtitle, String amount) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(12),
