@@ -583,35 +583,33 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               animation: _shine,
               builder: (context, _) {
                 final glow = unlocked ? (0.4 + 0.6 * _shine.value) : 0.0;
-                return Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF140826),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: unlocked ? const Color(0xFFFFD700).withOpacity(glow) : Colors.white12,
+                final asset = 'assets/svip_priv/priv_${i + 1}.png';
+                Widget img = ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.asset(asset, fit: BoxFit.cover),
+                );
+                if (!unlocked) {
+                  img = Opacity(
+                    opacity: 0.45,
+                    child: ColorFiltered(
+                      colorFilter: const ColorFilter.matrix(<double>[
+                        0.2126, 0.7152, 0.0722, 0, 0,
+                        0.2126, 0.7152, 0.0722, 0, 0,
+                        0.2126, 0.7152, 0.0722, 0, 0,
+                        0, 0, 0, 1, 0,
+                      ]),
+                      child: img,
                     ),
+                  );
+                }
+                return Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
                     boxShadow: unlocked
-                        ? [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.15 * glow), blurRadius: 8)]
+                        ? [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.25 * glow), blurRadius: 8, spreadRadius: 1)]
                         : null,
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(p.icon, color: unlocked ? const Color(0xFFFFD700) : Colors.white38, size: 22),
-                      const SizedBox(height: 6),
-                      Text(
-                        p.name,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: unlocked ? Colors.white : Colors.white38,
-                          fontSize: 9,
-                          height: 1.2, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))]),
-                      ),
-                    ],
-                  ),
+                  child: img,
                 );
               },
             );
