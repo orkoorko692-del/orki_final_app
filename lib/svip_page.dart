@@ -564,7 +564,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             crossAxisCount: 3,
             crossAxisSpacing: 6,
             mainAxisSpacing: 6,
-            childAspectRatio: 0.85,
+            childAspectRatio: 1.05,
           ),
           itemCount: _privileges.length,
           itemBuilder: (context, i) {
@@ -577,7 +577,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 final asset = 'assets/svip_priv/priv_${i + 1}.png';
                 Widget img = ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(asset, fit: BoxFit.cover),
+                  child: Image.asset(asset, fit: BoxFit.contain),
                 );
                 if (!unlocked) {
                   img = Opacity(
