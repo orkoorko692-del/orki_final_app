@@ -279,17 +279,21 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 ),
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
-              SizedBox(
-                width: 135,
-                height: 135,
-                child: AnimatedBuilder(
+              Padding(
+                padding: const EdgeInsets.only(top: 35),
+                child: Padding(
+                padding: const EdgeInsets.only(top: 45, right: 8),
+                child: SizedBox(
+                  width: 185,
+                  height: 185,
+                  child: AnimatedBuilder(
                   animation: _shine,
                   builder: (context, _) {
                     return Center(
                       child: Image.asset(
                         lvl.badgeAsset,
-                        width: 125,
-                        height: 125,
+                        width: 180,
+                        height: 180,
                         errorBuilder: (context, error, stack) {
                           // asset না থাকলে placeholder
                           return CustomPaint(
@@ -300,6 +304,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                       ),
                     );
                   },
+                  ),
                 ),
               ),
             ],
@@ -392,8 +397,8 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   Widget _buildMedal(SvipLevel lvl) {
     return Image.asset(
       lvl.badgeAsset,
-      width: 42,
-      height: 42,
+      width: 180,
+      height: 180,
       errorBuilder: (context, error, stack) {
         return Container(
           width: 36,
