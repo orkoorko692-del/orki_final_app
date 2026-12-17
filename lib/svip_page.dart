@@ -9,7 +9,7 @@ class SvipLevel {
   final int? dailyGiftM;
   final String? mondayTreasure;
   final int unlockedCount;
-  final Color badgeColor;
+  final String badgeAsset;
   SvipLevel({
     required this.level,
     required this.unlockPoints,
@@ -18,7 +18,7 @@ class SvipLevel {
     this.dailyGiftM,
     this.mondayTreasure,
     required this.unlockedCount,
-    required this.badgeColor,
+    required this.badgeAsset,
   });
 }
 
@@ -36,7 +36,7 @@ class SvipPage extends StatefulWidget {
 
 class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin {
   late AnimationController _shine;
-  int _selected = 0; // SVIP1
+  int _selected = 0;
 
   final List<SvipPrivilege> _privileges = [
     SvipPrivilege('Room online users pinned', Icons.push_pin),
@@ -73,16 +73,16 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   ];
 
   final List<SvipLevel> _levels = [
-    SvipLevel(level: 1, unlockPoints: 2940000, unlockUsd: 98, rechargeBonus: 0, unlockedCount: 6, badgeColor: Colors.amber),
-    SvipLevel(level: 2, unlockPoints: 2940000, unlockUsd: 98, rechargeBonus: 0, unlockedCount: 8, badgeColor: Colors.blueAccent),
-    SvipLevel(level: 3, unlockPoints: 17640000, unlockUsd: 588, rechargeBonus: 6, dailyGiftM: 100, mondayTreasure: '50.0M', unlockedCount: 14, badgeColor: Colors.purpleAccent),
-    SvipLevel(level: 4, unlockPoints: 74640000, unlockUsd: 2488, rechargeBonus: 12, dailyGiftM: 150, mondayTreasure: '80.0M', unlockedCount: 17, badgeColor: Colors.deepOrangeAccent),
-    SvipLevel(level: 5, unlockPoints: 179640000, unlockUsd: 5988, rechargeBonus: 18, dailyGiftM: 200, mondayTreasure: '100.0M', unlockedCount: 21, badgeColor: Colors.redAccent),
-    SvipLevel(level: 6, unlockPoints: 419640000, unlockUsd: 13988, rechargeBonus: 24, dailyGiftM: 250, mondayTreasure: '200.0M', unlockedCount: 23, badgeColor: Colors.amberAccent),
-    SvipLevel(level: 7, unlockPoints: 839640000, unlockUsd: 27988, rechargeBonus: 30, dailyGiftM: 300, mondayTreasure: '300.0M', unlockedCount: 27, badgeColor: Colors.pinkAccent),
-    SvipLevel(level: 8, unlockPoints: 1799640000, unlockUsd: 59988, rechargeBonus: 40, dailyGiftM: 350, mondayTreasure: '500.0M', unlockedCount: 30, badgeColor: Colors.deepPurpleAccent),
-    SvipLevel(level: 9, unlockPoints: 2999640000, unlockUsd: 99988, rechargeBonus: 50, dailyGiftM: 400, mondayTreasure: '800.0M', unlockedCount: 31, badgeColor: Colors.orangeAccent),
-    SvipLevel(level: 10, unlockPoints: 4499640000, unlockUsd: 149988, rechargeBonus: 60, dailyGiftM: 450, mondayTreasure: '1.0B', unlockedCount: 31, badgeColor: Colors.lightGreenAccent),
+    SvipLevel(level: 1, unlockPoints: 2940000, unlockUsd: 98, rechargeBonus: 0, unlockedCount: 6, badgeAsset: 'assets/svip/badge1.png'),
+    SvipLevel(level: 2, unlockPoints: 2940000, unlockUsd: 98, rechargeBonus: 0, unlockedCount: 8, badgeAsset: 'assets/svip/badge2.png'),
+    SvipLevel(level: 3, unlockPoints: 17640000, unlockUsd: 588, rechargeBonus: 6, dailyGiftM: 100, mondayTreasure: '50.0M', unlockedCount: 14, badgeAsset: 'assets/svip/badge3.png'),
+    SvipLevel(level: 4, unlockPoints: 74640000, unlockUsd: 2488, rechargeBonus: 12, dailyGiftM: 150, mondayTreasure: '80.0M', unlockedCount: 17, badgeAsset: 'assets/svip/badge4.png'),
+    SvipLevel(level: 5, unlockPoints: 179640000, unlockUsd: 5988, rechargeBonus: 18, dailyGiftM: 200, mondayTreasure: '100.0M', unlockedCount: 21, badgeAsset: 'assets/svip/badge5.png'),
+    SvipLevel(level: 6, unlockPoints: 419640000, unlockUsd: 13988, rechargeBonus: 24, dailyGiftM: 250, mondayTreasure: '200.0M', unlockedCount: 23, badgeAsset: 'assets/svip/badge6.png'),
+    SvipLevel(level: 7, unlockPoints: 839640000, unlockUsd: 27988, rechargeBonus: 30, dailyGiftM: 300, mondayTreasure: '300.0M', unlockedCount: 27, badgeAsset: 'assets/svip/badge7.png'),
+    SvipLevel(level: 8, unlockPoints: 1799640000, unlockUsd: 59988, rechargeBonus: 40, dailyGiftM: 350, mondayTreasure: '500.0M', unlockedCount: 30, badgeAsset: 'assets/svip/badge8.png'),
+    SvipLevel(level: 9, unlockPoints: 2999640000, unlockUsd: 99988, rechargeBonus: 50, dailyGiftM: 400, mondayTreasure: '800.0M', unlockedCount: 31, badgeAsset: 'assets/svip/badge9.png'),
+    SvipLevel(level: 10, unlockPoints: 4499640000, unlockUsd: 149988, rechargeBonus: 60, dailyGiftM: 450, mondayTreasure: '1.0B', unlockedCount: 31, badgeAsset: 'assets/svip/badge10.png'),
   ];
 
   @override
@@ -101,30 +101,38 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   Widget build(BuildContext context) {
     final lvl = _levels[_selected];
     return Scaffold(
-      backgroundColor: const Color(0xFF2A0B3E), // ডার্ক পার্পেল বেস
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildTopBar(),
-            _buildTabs(),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildHero(lvl),
-                    _buildExclusivePrivileges(lvl),
-                    _buildGifts(lvl),
-                    _buildPrivilegesGrid(lvl),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 16),
-                      child: Text('More SVIP privileges will be available in the future',
-                          style: TextStyle(color: Colors.white38, fontSize: 11)),
-                    ),
-                  ],
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF08030F), Color(0xFF140826), Color(0xFF08030F)],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              _buildTopBar(),
+              _buildTabs(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      _buildHero(lvl),
+                      _buildExclusivePrivileges(lvl),
+                      _buildGifts(lvl),
+                      _buildPrivilegesGrid(lvl),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        child: Text('More SVIP privileges will be available in the future',
+                            style: TextStyle(color: Colors.white38, fontSize: 11)),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -139,14 +147,19 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 20),
             onPressed: () => Navigator.pop(context),
           ),
-          const Expanded(
+          Expanded(
             child: Center(
-              child: Text('SVIP', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              child: ShaderMask(
+                shaderCallback: (bounds) => const LinearGradient(
+                  colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
+                ).createShader(bounds),
+                child: Text('SVIP', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
+              ),
             ),
           ),
-          const Icon(Icons.assignment_outlined, color: Colors.amber, size: 22),
+          const Icon(Icons.assignment_outlined, color: Color(0xFFD4A017), size: 22),
           const SizedBox(width: 10),
-          const Icon(Icons.help_outline, color: Colors.amber, size: 22),
+          const Icon(Icons.help_outline, color: Color(0xFFD4A017), size: 22),
           const SizedBox(width: 6),
         ],
       ),
@@ -167,13 +180,25 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Center(
-                child: Text(
-                  'SVIP${_levels[i].level}',
-                  style: TextStyle(
-                    color: selected ? Colors.amber : Colors.white54,
-                    fontSize: 15,
-                    fontWeight: selected ? FontWeight.bold : FontWeight.w500,
-                  ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'SVIP${_levels[i].level}',
+                      style: TextStyle(
+                        color: selected ? const Color(0xFFFFD700) : Colors.white54,
+                        fontSize: 15,
+                        fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+                      ),
+                    ),
+                    if (selected)
+                      Container(
+                        margin: const EdgeInsets.only(top: 4),
+                        width: 20,
+                        height: 2,
+                        color: const Color(0xFFFFD700),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -185,63 +210,94 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildHero(SvipLevel lvl) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+        gradient: RadialGradient(
+          center: const Alignment(0.6, -0.3),
+          radius: 1.2,
           colors: [
-            const Color(0xFF4A148C).withOpacity(0.6),
-            const Color(0xFF2A0B3E),
+            const Color(0xFFD4A017).withOpacity(0.3),
+            const Color(0xFF140826).withOpacity(0.6),
+            Colors.transparent,
           ],
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
         children: [
-          // বাম দিকের তথ্য
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('SVIP${lvl.level}',
-                    style: const TextStyle(color: Colors.amber, fontSize: 26, fontWeight: FontWeight.w900)),
-                const SizedBox(height: 4),
-                Text('${lvl.unlockPoints} points(\$${lvl.unlockUsd}) to unlock SVIP${lvl.level + 1}',
-                    style: const TextStyle(color: Colors.white70, fontSize: 11)),
-                const SizedBox(height: 4),
-                const Icon(Icons.lock_outline, color: Colors.white54, size: 16),
-                const SizedBox(height: 8),
-                const Text('0', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 4),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: 0.1,
-                    minHeight: 6,
-                    backgroundColor: Colors.white12,
-                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.amber),
-                  ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ShaderMask(
+                      shaderCallback: (bounds) => const LinearGradient(
+                        colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
+                      ).createShader(bounds),
+                      child: Text('SVIP${lvl.level}',
+                          style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900)),
+                    ),
+                    const SizedBox(height: 6),
+                    Text('${lvl.unlockPoints} points(\$${lvl.unlockUsd}) to unlock SVIP${lvl.level + 1}',
+                        style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                    const SizedBox(height: 6),
+                    const Icon(Icons.lock_outline, color: Color(0xFFD4A017), size: 16),
+                    const SizedBox(height: 8),
+                    const Text('0', style: TextStyle(color: Color(0xFFFFD700), fontSize: 13, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 4),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        value: 0.15,
+                        minHeight: 8,
+                        backgroundColor: Colors.white12,
+                        valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFFFD700)),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white60, fontSize: 10)),
+                    const SizedBox(height: 4),
+                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white60, fontSize: 10)),
-                const SizedBox(height: 4),
-                const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white54, fontSize: 10)),
-              ],
-            ),
+              ),
+              // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
+              SizedBox(
+                width: 150,
+                height: 150,
+                child: AnimatedBuilder(
+                  animation: _shine,
+                  builder: (context, _) {
+                    return Center(
+                      child: Image.asset(
+                        lvl.badgeAsset,
+                        width: 140,
+                        height: 140,
+                        errorBuilder: (context, error, stack) {
+                          // asset না থাকলে placeholder
+                          return CustomPaint(
+                            painter: _SvipBadgePainter(level: lvl.level, t: _shine.value),
+                            child: const SizedBox.expand(),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
-          // ডান দিকে ব্যাজ (কাস্টম আঁকা + অ্যানিমেশন)
-          SizedBox(
-            width: 150,
-            height: 150,
-            child: AnimatedBuilder(
-              animation: _shine,
-              builder: (context, _) {
-                return CustomPaint(
-                  painter: _SvipBadgePainter(level: lvl.level, color: lvl.badgeColor, t: _shine.value),
-                  child: const SizedBox.expand(),
-                );
-              },
+          // স্টেজ/প্ল্যাটফর্ম
+          Container(
+            height: 40,
+            margin: const EdgeInsets.only(top: 4),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(80),
+              gradient: const LinearGradient(colors: [Color(0xFF2A1652), Color(0xFF4A2B7A), Color(0xFF2A1652)]),
+              boxShadow: [
+                BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.3), blurRadius: 12),
+              ],
             ),
           ),
         ],
@@ -253,14 +309,20 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
     final hasHeadwear = lvl.level >= 3;
     return Column(
       children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('🌿  ', style: TextStyle(color: Colors.amber)),
-              Text('Exclusive Privileges', style: TextStyle(color: Colors.amber, fontSize: 14, fontWeight: FontWeight.bold)),
-              Text('  🌿', style: TextStyle(color: Colors.amber)),
+              const Text('🌿  ', style: TextStyle(color: Color(0xFFD4A017))),
+              ShaderMask(
+                shaderCallback: (bounds) => const LinearGradient(
+                  colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
+                ).createShader(bounds),
+                child: const Text('Exclusive Privileges',
+                    style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+              ),
+              const Text('  🌿', style: TextStyle(color: Color(0xFFD4A017))),
             ],
           ),
         ),
@@ -268,7 +330,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              Expanded(child: _privCard('Medal', _buildSmallBadge(lvl))),
+              Expanded(child: _privCard('Medal', _buildMedal(lvl))),
               const SizedBox(width: 10),
               Expanded(child: _privCard('Nameplate', _buildNameplate(lvl))),
               if (hasHeadwear) ...[
@@ -286,63 +348,76 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
     return Container(
       height: 120,
       decoration: BoxDecoration(
-        color: const Color(0xFF3A1652),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.amber.withOpacity(0.4)),
+        color: const Color(0xFF140826),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.6), width: 1.2),
+        boxShadow: [
+          BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.15), blurRadius: 8),
+        ],
       ),
       child: Column(
         children: [
           Expanded(
             child: Container(
-              margin: const EdgeInsets.all(6),
+              margin: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF4A148C).withOpacity(0.5),
+                color: const Color(0xFF08030F),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(child: child),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Text(label, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(label, style: const TextStyle(color: Color(0xFFFFD700), fontSize: 12, fontWeight: FontWeight.w600)),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSmallBadge(SvipLevel lvl) {
-    return Container(
-      width: 50,
-      height: 50,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(colors: [Colors.amber, lvl.badgeColor]),
-      ),
-      child: Center(
-        child: Text('${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-      ),
+  Widget _buildMedal(SvipLevel lvl) {
+    return Image.asset(
+      lvl.badgeAsset,
+      width: 60,
+      height: 60,
+      errorBuilder: (context, error, stack) {
+        return Container(
+          width: 52,
+          height: 52,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: const LinearGradient(colors: [Color(0xFFFFD700), Color(0xFF8A4FFF)]),
+            boxShadow: [BoxShadow(color: const Color(0xFFFFD700).withOpacity(0.4), blurRadius: 10)],
+          ),
+          child: Center(
+            child: Text('${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+          ),
+        );
+      },
     );
   }
 
   Widget _buildNameplate(SvipLevel lvl) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [Colors.amber, lvl.badgeColor]),
+        gradient: const LinearGradient(colors: [Color(0xFFFFD700), Color(0xFF8A4FFF)]),
         borderRadius: BorderRadius.circular(8),
+        boxShadow: [BoxShadow(color: const Color(0xFFFFD700).withOpacity(0.4), blurRadius: 8)],
       ),
-      child: Text('SVIP${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold)),
+      child: Text('SVIP${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
     );
   }
 
   Widget _buildHeadwear(SvipLevel lvl) {
     return Container(
-      width: 50,
-      height: 50,
+      width: 52,
+      height: 52,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: lvl.badgeColor, width: 3),
+        border: Border.all(color: const Color(0xFFD4A017), width: 3),
+        boxShadow: [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.4), blurRadius: 8)],
       ),
       child: const Icon(Icons.face, color: Colors.white70, size: 30),
     );
@@ -369,9 +444,10 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF3A1652),
+        color: const Color(0xFF140826),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.amber.withOpacity(0.3)),
+        border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.5), width: 1.2),
+        boxShadow: [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.12), blurRadius: 8)],
       ),
       child: Row(
         children: [
@@ -379,10 +455,11 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             width: 60,
             height: 60,
             decoration: BoxDecoration(
-              color: const Color(0xFF4A148C),
+              color: const Color(0xFF08030F),
               borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.4)),
             ),
-            child: const Icon(Icons.card_giftcard, color: Colors.amber, size: 34),
+            child: const Icon(Icons.card_giftcard, color: Color(0xFFFFD700), size: 34),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -397,8 +474,12 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(color: const Color(0xFF2A0B3E), borderRadius: BorderRadius.circular(12)),
-            child: Text(amount, style: const TextStyle(color: Colors.amber, fontSize: 12, fontWeight: FontWeight.bold)),
+            decoration: BoxDecoration(
+              color: const Color(0xFF08030F),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.4)),
+            ),
+            child: Text(amount, style: const TextStyle(color: Color(0xFFFFD700), fontSize: 12, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -411,10 +492,16 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Text('🌿  ', style: TextStyle(color: Colors.amber)),
-            Text('SVIP Privileges', style: TextStyle(color: Colors.amber, fontSize: 14, fontWeight: FontWeight.bold)),
-            Text('  🌿', style: TextStyle(color: Colors.amber)),
+          children: [
+            const Text('🌿  ', style: TextStyle(color: Color(0xFFD4A017))),
+            ShaderMask(
+              shaderCallback: (bounds) => const LinearGradient(
+                colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
+              ).createShader(bounds),
+              child: const Text('SVIP Privileges',
+                  style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+            ),
+            const Text('  🌿', style: TextStyle(color: Color(0xFFD4A017))),
           ],
         ),
         const SizedBox(height: 6),
@@ -442,16 +529,19 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 return Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF3A1652),
+                    color: const Color(0xFF140826),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: unlocked ? Colors.amber.withOpacity(glow) : Colors.white12,
+                      color: unlocked ? const Color(0xFFFFD700).withOpacity(glow) : Colors.white12,
                     ),
+                    boxShadow: unlocked
+                        ? [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.15 * glow), blurRadius: 8)]
+                        : null,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(p.icon, color: unlocked ? Colors.amber : Colors.white38, size: 26),
+                      Icon(p.icon, color: unlocked ? const Color(0xFFFFD700) : Colors.white38, size: 26),
                       const SizedBox(height: 6),
                       Text(
                         p.name,
@@ -476,20 +566,17 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   }
 }
 
-/// SVIP ব্যাজ আঁকার কাস্টম পেইন্টার (প্রতি লেভেলে আলাদা রঙ + অ্যানিমেশন)
 class _SvipBadgePainter extends CustomPainter {
   final int level;
-  final Color color;
   final double t;
-  _SvipBadgePainter({required this.level, required this.color, required this.t});
+  _SvipBadgePainter({required this.level, required this.t});
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = Offset(size.width / 2, size.height / 2);
     final pulse = 1.0 + 0.05 * math.sin(t * math.pi * 2);
 
-    // ডানা
-    final wingPaint = Paint()..color = Colors.amber.withOpacity(0.7);
+    final wingPaint = Paint()..color = const Color(0xFFD4A017).withOpacity(0.8);
     for (int i = 0; i < 3; i++) {
       final off = 6.0 * i;
       final l = Path()
@@ -504,23 +591,21 @@ class _SvipBadgePainter extends CustomPainter {
       canvas.drawPath(r, wingPaint);
     }
 
-    // ঢাল
     final shield = Path()
       ..moveTo(c.dx - 32 * pulse, c.dy - 30)
       ..lineTo(c.dx + 32 * pulse, c.dy - 30)
       ..lineTo(c.dx + 24, c.dy + 30)
       ..quadraticBezierTo(c.dx, c.dy + 46, c.dx - 24, c.dy + 30)
       ..close();
-    canvas.drawPath(shield, Paint()..color = color.withOpacity(0.85));
+    canvas.drawPath(shield, Paint()..color = const Color(0xFF8A4FFF));
     canvas.drawPath(
       shield,
       Paint()
-        ..color = Colors.amber
+        ..color = const Color(0xFFFFD700)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.5,
     );
 
-    // সংখ্যা
     final tp = TextPainter(
       text: TextSpan(
         text: '$level',
