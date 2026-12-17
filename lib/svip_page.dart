@@ -447,14 +447,9 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   }
 
   Widget _buildNameplate(SvipLevel lvl) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [Color(0xFFFFD700), Color(0xFF8A4FFF)]),
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [BoxShadow(color: const Color(0xFFFFD700).withOpacity(0.4), blurRadius: 8)],
-      ),
-      child: Text('SVIP${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+    return Image.asset(
+      'assets/nameplate${lvl.level}.png',
+      fit: BoxFit.contain,
     );
   }
 
