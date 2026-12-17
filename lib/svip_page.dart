@@ -291,6 +291,19 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
             ],
           ),
+          // স্টেজ/চাদর (ডেকোরেটিভ)
+          Container(
+            height: 65,
+            margin: const EdgeInsets.only(top: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              gradient: LinearGradient(
+                colors: [
+                  const Color(0xFF3A0A0A).withOpacity(0.9),
+                  const Color(0xFF7A2A0A).withOpacity(0.8),
+                  const Color(0xFF3A0A0A).withOpacity(0.9),
+                ],
+              ),
               boxShadow: [
                 BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.25), blurRadius: 12),
               ],
