@@ -210,7 +210,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildHero(SvipLevel lvl) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         gradient: RadialGradient(
           center: const Alignment(0.6, -0.3),
@@ -246,13 +246,16 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                     const SizedBox(height: 8),
                     const Text('0', style: TextStyle(color: Color(0xFFFFD700), fontSize: 11, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 4),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: 0.15,
-                        minHeight: 5,
-                        backgroundColor: Colors.white12,
-                        valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFFFD700)),
+                    SizedBox(
+                      width: 120,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: LinearProgressIndicator(
+                          value: 0.15,
+                          minHeight: 5,
+                          backgroundColor: Colors.white12,
+                          valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFFFD700)),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -264,16 +267,16 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
               SizedBox(
-                width: 110,
-                height: 110,
+                width: 135,
+                height: 135,
                 child: AnimatedBuilder(
                   animation: _shine,
                   builder: (context, _) {
                     return Center(
                       child: Image.asset(
                         lvl.badgeAsset,
-                        width: 100,
-                        height: 100,
+                        width: 125,
+                        height: 125,
                         errorBuilder: (context, error, stack) {
                           // asset না থাকলে placeholder
                           return CustomPaint(
@@ -288,15 +291,21 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
             ],
           ),
-          // স্টেজ/প্ল্যাটফর্ম
+          // স্টেজ/চাদর (ডেকোরেটিভ)
           Container(
-            height: 28,
-            margin: const EdgeInsets.only(top: 4),
+            height: 65,
+            margin: const EdgeInsets.only(top: 6),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(80),
-              gradient: const LinearGradient(colors: [Color(0xFF2A1652), Color(0xFF4A2B7A), Color(0xFF2A1652)]),
+              borderRadius: BorderRadius.circular(16),
+              gradient: LinearGradient(
+                colors: [
+                  const Color(0xFF3A0A0A).withOpacity(0.9),
+                  const Color(0xFF7A2A0A).withOpacity(0.8),
+                  const Color(0xFF3A0A0A).withOpacity(0.9),
+                ],
+              ),
               boxShadow: [
-                BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.3), blurRadius: 12),
+                BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.25), blurRadius: 12),
               ],
             ),
           ),
