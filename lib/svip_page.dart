@@ -128,6 +128,40 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   ],
                 ),
               ),
+              // ---------- জোড়ের মাঝখানে পার্পেল শাইনিং লাইন (ডান → বাম) ----------
+              SizedBox(
+                height: 2,
+                child: AnimatedBuilder(
+                  animation: _shine,
+                  builder: (context, _) {
+                    // ডান (1.0) থেকে বাম (-1.0) — লুপে অনবরত
+                    final pos = 1.0 - (_shine.value * 2.0);
+                    return Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment(pos, 0),
+                          end: Alignment(pos - 0.35, 0),
+                          colors: const [
+                            Colors.transparent,
+                            Color(0xFF8A2BE2),
+                            Color(0xFFD580FF),
+                            Color(0xFF8A2BE2),
+                            Colors.transparent,
+                          ],
+                          stops: const [0.0, 0.35, 0.5, 0.65, 1.0],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFF8A2BE2).withOpacity(0.7),
+                            blurRadius: 6,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
