@@ -103,9 +103,10 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/svip/svip_bg.png'),
-            fit: BoxFit.cover,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF08030F), Color(0xFF140826), Color(0xFF08030F)],
           ),
         ),
         child: SafeArea(
