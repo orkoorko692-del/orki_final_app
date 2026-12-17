@@ -321,18 +321,18 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
               Padding(
-                padding: const EdgeInsets.only(top: 110, right: 35),
+                padding: const EdgeInsets.only(top: 60, right: 10),
                 child: SizedBox(
-                  width: 230,
-                  height: 230,
+                  width: 205,
+                  height: 205,
                   child: AnimatedBuilder(
                   animation: _shine,
                   builder: (context, _) {
                     return Center(
                       child: Image.asset(
                         lvl.badgeAsset,
-                        width: 220,
-                        height: 220,
+                        width: 195,
+                        height: 195,
                         errorBuilder: (context, error, stack) {
                           // asset না থাকলে placeholder
                           return CustomPaint(
