@@ -153,7 +153,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 shaderCallback: (bounds) => const LinearGradient(
                   colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
                 ).createShader(bounds),
-                child: Text('SVIP', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
+                child: Text('SVIP', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
               ),
             ),
           ),
@@ -168,7 +168,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildTabs() {
     return SizedBox(
-      height: 40,
+      height: 32,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: _levels.length,
@@ -187,7 +187,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                       'SVIP${_levels[i].level}',
                       style: TextStyle(
                         color: selected ? const Color(0xFFFFD700) : Colors.white54,
-                        fontSize: 15,
+                        fontSize: 12,
                         fontWeight: selected ? FontWeight.bold : FontWeight.w500,
                       ),
                     ),
@@ -236,44 +236,44 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                         colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
                       ).createShader(bounds),
                       child: Text('SVIP${lvl.level}',
-                          style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900)),
+                          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
                     ),
                     const SizedBox(height: 6),
                     Text('${lvl.unlockPoints} points(\$${lvl.unlockUsd}) to unlock SVIP${lvl.level + 1}',
-                        style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                        style: const TextStyle(color: Colors.white70, fontSize: 9)),
                     const SizedBox(height: 6),
                     const Icon(Icons.lock_outline, color: Color(0xFFD4A017), size: 16),
                     const SizedBox(height: 8),
-                    const Text('0', style: TextStyle(color: Color(0xFFFFD700), fontSize: 13, fontWeight: FontWeight.bold)),
+                    const Text('0', style: TextStyle(color: Color(0xFFFFD700), fontSize: 11, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 4),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(6),
                       child: LinearProgressIndicator(
                         value: 0.15,
-                        minHeight: 8,
+                        minHeight: 5,
                         backgroundColor: Colors.white12,
                         valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFFFD700)),
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white60, fontSize: 10)),
+                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white60, fontSize: 9)),
                     const SizedBox(height: 4),
-                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white54, fontSize: 9)),
                   ],
                 ),
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
               SizedBox(
-                width: 150,
-                height: 150,
+                width: 110,
+                height: 110,
                 child: AnimatedBuilder(
                   animation: _shine,
                   builder: (context, _) {
                     return Center(
                       child: Image.asset(
                         lvl.badgeAsset,
-                        width: 140,
-                        height: 140,
+                        width: 100,
+                        height: 100,
                         errorBuilder: (context, error, stack) {
                           // asset না থাকলে placeholder
                           return CustomPaint(
@@ -290,7 +290,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           ),
           // স্টেজ/প্ল্যাটফর্ম
           Container(
-            height: 40,
+            height: 28,
             margin: const EdgeInsets.only(top: 4),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(80),
@@ -320,14 +320,14 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
                 ).createShader(bounds),
                 child: const Text('Exclusive Privileges',
-                    style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
               ),
               const Text('  🌿', style: TextStyle(color: Color(0xFFD4A017))),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             children: [
               Expanded(child: _privCard('Medal', _buildMedal(lvl))),
@@ -346,7 +346,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _privCard(String label, Widget child) {
     return Container(
-      height: 120,
+      height: 90,
       decoration: BoxDecoration(
         color: const Color(0xFF140826),
         borderRadius: BorderRadius.circular(12),
@@ -359,7 +359,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
         children: [
           Expanded(
             child: Container(
-              margin: const EdgeInsets.all(8),
+              margin: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 color: const Color(0xFF08030F),
                 borderRadius: BorderRadius.circular(8),
@@ -369,7 +369,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Text(label, style: const TextStyle(color: Color(0xFFFFD700), fontSize: 12, fontWeight: FontWeight.w600)),
+            child: Text(label, style: const TextStyle(color: Color(0xFFFFD700), fontSize: 10, fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -379,19 +379,19 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   Widget _buildMedal(SvipLevel lvl) {
     return Image.asset(
       lvl.badgeAsset,
-      width: 60,
-      height: 60,
+      width: 42,
+      height: 42,
       errorBuilder: (context, error, stack) {
         return Container(
-          width: 52,
-          height: 52,
+          width: 36,
+          height: 36,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: const LinearGradient(colors: [Color(0xFFFFD700), Color(0xFF8A4FFF)]),
             boxShadow: [BoxShadow(color: const Color(0xFFFFD700).withOpacity(0.4), blurRadius: 10)],
           ),
           child: Center(
-            child: Text('${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+            child: Text('${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold)),
           ),
         );
       },
@@ -400,26 +400,26 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildNameplate(SvipLevel lvl) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [Color(0xFFFFD700), Color(0xFF8A4FFF)]),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [BoxShadow(color: const Color(0xFFFFD700).withOpacity(0.4), blurRadius: 8)],
       ),
-      child: Text('SVIP${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+      child: Text('SVIP${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
     );
   }
 
   Widget _buildHeadwear(SvipLevel lvl) {
     return Container(
-      width: 52,
-      height: 52,
+      width: 36,
+      height: 36,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(color: const Color(0xFFD4A017), width: 3),
         boxShadow: [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.4), blurRadius: 8)],
       ),
-      child: const Icon(Icons.face, color: Colors.white70, size: 30),
+      child: const Icon(Icons.face, color: Colors.white70, size: 20),
     );
   }
 
@@ -452,21 +452,21 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
       child: Row(
         children: [
           Container(
-            width: 60,
-            height: 60,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
               color: const Color(0xFF08030F),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.4)),
             ),
-            child: const Icon(Icons.card_giftcard, color: Color(0xFFFFD700), size: 34),
+            child: const Icon(Icons.card_giftcard, color: Color(0xFFFFD700), size: 22),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                Text(title, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 4),
                 Text(subtitle, style: const TextStyle(color: Colors.white54, fontSize: 10)),
               ],
@@ -479,7 +479,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.4)),
             ),
-            child: Text(amount, style: const TextStyle(color: Color(0xFFFFD700), fontSize: 12, fontWeight: FontWeight.bold)),
+            child: Text(amount, style: const TextStyle(color: Color(0xFFFFD700), fontSize: 10, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -499,24 +499,24 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
               ).createShader(bounds),
               child: const Text('SVIP Privileges',
-                  style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+                  style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
             ),
             const Text('  🌿', style: TextStyle(color: Color(0xFFD4A017))),
           ],
         ),
         const SizedBox(height: 6),
         Text('(${lvl.unlockedCount}/${_privileges.length})',
-            style: const TextStyle(color: Colors.white54, fontSize: 12)),
+            style: const TextStyle(color: Colors.white54, fontSize: 10)),
         const SizedBox(height: 10),
         GridView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            crossAxisSpacing: 8,
-            mainAxisSpacing: 8,
-            childAspectRatio: 0.9,
+            crossAxisSpacing: 6,
+            mainAxisSpacing: 6,
+            childAspectRatio: 0.85,
           ),
           itemCount: _privileges.length,
           itemBuilder: (context, i) {
@@ -527,7 +527,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               builder: (context, _) {
                 final glow = unlocked ? (0.4 + 0.6 * _shine.value) : 0.0;
                 return Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: const Color(0xFF140826),
                     borderRadius: BorderRadius.circular(10),
@@ -541,7 +541,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(p.icon, color: unlocked ? const Color(0xFFFFD700) : Colors.white38, size: 26),
+                      Icon(p.icon, color: unlocked ? const Color(0xFFFFD700) : Colors.white38, size: 22),
                       const SizedBox(height: 6),
                       Text(
                         p.name,
@@ -550,7 +550,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: unlocked ? Colors.white : Colors.white38,
-                          fontSize: 10,
+                          fontSize: 9,
                           height: 1.2,
                         ),
                       ),
