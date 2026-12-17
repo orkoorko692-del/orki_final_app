@@ -110,6 +110,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           ),
         ),
         child: SafeArea(
+        child: SingleChildScrollView(
           child: Column(
             children: [
               Container(
@@ -128,13 +129,11 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   ],
                 ),
               ),
-              // ---------- জোড়ের মাঝখানে পার্পেল শাইনিং লাইন (ডান → বাম) ----------
               SizedBox(
                 height: 2,
                 child: AnimatedBuilder(
                   animation: _shine,
                   builder: (context, _) {
-                    // ডান (1.0) থেকে বাম (-1.0) — লুপে অনবরত
                     final pos = 1.0 - (_shine.value * 2.0);
                     return Container(
                       decoration: BoxDecoration(
@@ -162,28 +161,21 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   },
                 ),
               ),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      _buildExclusivePrivileges(lvl),
-                      _buildGifts(lvl),
-                      _buildPrivilegesGrid(lvl),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        child: Text('More SVIP privileges will be available in the future',
-                            style: TextStyle(color: Colors.white38, fontSize: 11, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
-                      ),
-                    ],
-                  ),
-                ),
+              _buildExclusivePrivileges(lvl),
+              _buildGifts(lvl),
+              _buildPrivilegesGrid(lvl),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Text('More SVIP privileges will be available in the future',
+                    style: TextStyle(color: Colors.white38, fontSize: 11, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
+          ),
+          ),
+          ),
+          );
+    }
 
   Widget _buildTopBar() {
     return Padding(
