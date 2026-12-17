@@ -112,13 +112,26 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
         child: SafeArea(
           child: Column(
             children: [
-              _buildTopBar(),
-              _buildTabs(),
+              Container(
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage('assets/svip_bg.png'),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    _buildTopBar(),
+                    _buildTabs(),
+                    _buildHero(lvl),
+                  ],
+                ),
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      _buildHero(lvl),
                       _buildExclusivePrivileges(lvl),
                       _buildGifts(lvl),
                       _buildPrivilegesGrid(lvl),
@@ -291,17 +304,13 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               ),
             ],
           ),
-          // স্টেজ/চাদর (svip_bg.png বসানো হয়েছে - সব লেভেলে)
+          // স্টেজ/চাদর (ট্রান্সপারেন্ট - ছবি উপরে বসবে)
           Container(
             height: 65,
             margin: const EdgeInsets.only(top: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              image: const DecorationImage(
-                image: AssetImage('assets/svip_bg.png'),
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
-              ),
+              color: Colors.transparent,
             ),
           ),
         ],
