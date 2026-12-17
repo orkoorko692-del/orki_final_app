@@ -241,7 +241,13 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Column(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.45),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ShaderMask(
@@ -253,7 +259,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                     ),
                     const SizedBox(height: 6),
                     Text('${lvl.unlockPoints} points(\$${lvl.unlockUsd}) to unlock SVIP${lvl.level + 1}',
-                        style: const TextStyle(color: Colors.white70, fontSize: 9, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                        style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
                     const SizedBox(height: 6),
                     const Icon(Icons.lock_outline, color: Color(0xFFD4A017), size: 16),
                     const SizedBox(height: 8),
@@ -272,10 +278,11 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white60, fontSize: 9, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
                     const SizedBox(height: 4),
-                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white54, fontSize: 9, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
                   ],
+                ),
                 ),
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
