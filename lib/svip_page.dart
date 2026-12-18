@@ -141,16 +141,16 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                           end: Alignment(pos - 0.35, 0),
                           colors: const [
                             Colors.transparent,
-                            Color(0xFF8A2BE2),
-                            Color(0xFFD580FF),
-                            Color(0xFF8A2BE2),
+                            Color(0xFFFFD700),
+                            Color(0xFFFFF8DC),
+                            Color(0xFFFFD700),
                             Colors.transparent,
                           ],
                           stops: const [0.0, 0.35, 0.5, 0.65, 1.0],
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF8A2BE2).withOpacity(0.7),
+                            color: const Color(0xFFFFD700).withOpacity(0.7),
                             blurRadius: 6,
                             spreadRadius: 1,
                           ),
@@ -458,7 +458,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF140826),
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.5), width: 1.2),
         boxShadow: [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.12), blurRadius: 8)],
@@ -685,9 +685,9 @@ class _BadgeCirclePainter extends CustomPainter {
         startAngle: 0,
         endAngle: 2 * 3.14159,
         colors: const [
-          Color(0xFFD580FF),
-          Color(0xFF8A2BE2),
-          Color(0xFFD580FF),
+          Color(0xFFFFF8DC),
+          Color(0xFFFFD700),
+          Color(0xFFFFF8DC),
         ],
       ).createShader(Rect.fromCircle(center: center, radius: radius))
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
