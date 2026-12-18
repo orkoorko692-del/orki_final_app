@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'generic_wheel_game.dart';
+import 'fruit_master_page.dart';
 import 'leaderboard_screen.dart';
 
 class GameTab extends StatelessWidget {
@@ -7,7 +8,16 @@ class GameTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> games = [];
+    final List<Map<String, dynamic>> games = [
+      {
+        'roundId': 5,
+        'gameId': 'fruit_master',
+        'name': 'Fruit Master',
+        'image': 'assets/fruif_game_icon.png',
+        'themeColor': Colors.orange,
+        'items': [],
+      },
+    ];
 
     return Container(
       color: Colors.black87,
