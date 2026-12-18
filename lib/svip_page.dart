@@ -587,7 +587,8 @@ class _FloatingBadgeWithCircle extends StatefulWidget {
   final String asset;
   final int level;
   final double size;
-  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 150, super.key});
+  final double topPadding;
+  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 150, this.topPadding = 75, super.key});
 
   @override
   State<_FloatingBadgeWithCircle> createState() => _FloatingBadgeWithCircleState();
@@ -614,10 +615,12 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
   @override
   Widget build(BuildContext context) {
     final liftHeight = widget.size * 0.30;
-    return SizedBox(
-      width: widget.size + 60,
-      height: widget.size + liftHeight + 60,
-      child: AnimatedBuilder(
+    return Padding(
+      padding: EdgeInsets.only(top: widget.topPadding),
+      child: SizedBox(
+        width: widget.size + 60,
+        height: widget.size + 40,
+        child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
           final t = _controller.value;
@@ -668,6 +671,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
           },
         ),
       ),
+    ),
     );
   }
 }
