@@ -441,7 +441,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildNameplate(SvipLevel lvl) {
     return Image.asset(
-      'assets/nameplate${lvl.level}.png',
+      'assets/new_nameplate${lvl.level}.png',
       fit: BoxFit.contain,
     );
   }
