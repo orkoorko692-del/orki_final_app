@@ -608,7 +608,8 @@ class _BrightImage extends StatelessWidget {
   final double? width;
   final double? height;
   final BoxFit fit;
-  const _BrightImage(this.asset, {this.width, this.height, this.fit = BoxFit.contain, super.key});
+  final ImageErrorWidgetBuilder? errorBuilder;
+  const _BrightImage(this.asset, {this.width, this.height, this.fit = BoxFit.contain, this.errorBuilder, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -619,7 +620,7 @@ class _BrightImage extends StatelessWidget {
         0, 0, 1.25, 0, 20,
         0, 0, 0, 1, 0,
       ]),
-      child: Image.asset(asset, width: width, height: height, fit: fit),
+      child: Image.asset(asset, width: width, height: height, fit: fit, errorBuilder: errorBuilder),
     );
   }
 }
