@@ -492,16 +492,10 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
       ),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: const Color(0xFF08030F),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.4)),
-            ),
-            padding: const EdgeInsets.all(4),
-          child: Image.asset(imageAsset, fit: BoxFit.contain),
+          SizedBox(
+            width: 58,
+            height: 58,
+            child: Image.asset(imageAsset, fit: BoxFit.contain),
           ),
           const SizedBox(width: 12),
           Expanded(
