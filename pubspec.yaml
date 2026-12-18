@@ -25,6 +25,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/svip_static/
     - assets/svip_bg_new.png
     - assets/nameplate10.png
     - assets/nameplate9.png
