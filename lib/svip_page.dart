@@ -249,7 +249,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildHero(SvipLevel lvl) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
       decoration: BoxDecoration(
         gradient: RadialGradient(
           center: const Alignment(0.6, -0.3),
@@ -275,6 +275,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const SizedBox(height: 30),
                     ShaderMask(
                       shaderCallback: (bounds) => const LinearGradient(
                         colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
