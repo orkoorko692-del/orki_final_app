@@ -394,7 +394,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
     return Container(
       height: 90,
       decoration: BoxDecoration(
-        color: const Color(0xFF140826),
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.6), width: 1.2),
         boxShadow: [
@@ -407,7 +407,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             child: Container(
               margin: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: const Color(0xFF08030F),
+                color: Colors.transparent,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(child: child),
