@@ -595,7 +595,22 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                         ? [BoxShadow(color: const Color(0xFFD4A017).withOpacity(0.25 * glow), blurRadius: 8, spreadRadius: 1)]
                         : null,
                   ),
-                  child: img,
+                  child: unlocked
+                      ? Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            img,
+                            IgnorePointer(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  color: Colors.black.withOpacity(0.28),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      : img,
                 );
               },
             );
