@@ -7,65 +7,7 @@ class GameTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> games = [
-      {
-        'roundId': 1, 'gameId': 'fruity_wheel', 'name': 'Fruity Wheel', 
-        'image': 'assets/icon_fruity.png',
-        'themeColor': Colors.purple,
-        'items': [
-          {'name': 'Orange', 'image': 'assets/fruit_orange.png', 'multiplier': 5, 'color': Colors.orange},
-          {'name': 'Kiwi', 'image': 'assets/fruit_kiwi.png', 'multiplier': 5, 'color': Colors.lightGreen},
-          {'name': 'Tomato', 'image': 'assets/fruit_tomato.png', 'multiplier': 5, 'color': Colors.redAccent},
-          {'name': 'Avocado', 'image': 'assets/fruit_avocado.png', 'multiplier': 45, 'color': Colors.green},
-          {'name': 'Watermelon', 'image': 'assets/fruit_watermelon.png', 'multiplier': 5, 'color': Colors.greenAccent},
-          {'name': 'Lemon', 'image': 'assets/fruit_lemon.png', 'multiplier': 25, 'color': Colors.yellow},
-          {'name': 'Dates', 'image': 'assets/fruit_dates.png', 'multiplier': 15, 'color': Colors.brown},
-          {'name': 'Pomegranate', 'image': 'assets/fruit_pomegranate.png', 'multiplier': 10, 'color': Colors.red},
-        ]
-      },
-      {
-        'roundId': 2, 'gameId': 'lucky_animals', 'name': 'Lucky Animals', 'image': 'assets/icon_animals.png',
-        'themeColor': Colors.blue,
-        'items': [
-          {'name': 'Dog', 'image': 'assets/animal_dog.png', 'multiplier': 5, 'color': Colors.brown},
-          {'name': 'Cat', 'image': 'assets/animal_cat.png', 'multiplier': 5, 'color': Colors.orange},
-          {'name': 'Mouse', 'image': 'assets/animal_mouse.png', 'multiplier': 5, 'color': Colors.grey},
-          {'name': 'Hamster', 'image': 'assets/animal_hamster.png', 'multiplier': 45, 'color': Colors.amber},
-          {'name': 'Rabbit', 'image': 'assets/animal_rabbit.png', 'multiplier': 5, 'color': Colors.white},
-          {'name': 'Fox', 'image': 'assets/animal_fox.png', 'multiplier': 25, 'color': Colors.deepOrange},
-          {'name': 'Bear', 'image': 'assets/animal_bear.png', 'multiplier': 15, 'color': Colors.brown},
-          {'name': 'Panda', 'image': 'assets/animal_panda.png', 'multiplier': 10, 'color': Colors.black},
-        ]
-      },
-      {
-        'roundId': 3, 'gameId': 'candy_wheel', 'name': 'Candy Wheel', 'image': 'assets/icon_candy.png',
-        'themeColor': Colors.pink,
-        'items': [
-          {'name': 'Candy', 'image': 'assets/candy_candy.png', 'multiplier': 5, 'color': Colors.pinkAccent},
-          {'name': 'Lollipop', 'image': 'assets/candy_lollipop.png', 'multiplier': 5, 'color': Colors.purpleAccent},
-          {'name': 'Chocolate', 'image': 'assets/candy_chocolate.png', 'multiplier': 5, 'color': Colors.brown},
-          {'name': 'Cupcake', 'image': 'assets/candy_cupcake.png', 'multiplier': 45, 'color': Colors.amber},
-          {'name': 'Donut', 'image': 'assets/candy_donut.png', 'multiplier': 5, 'color': Colors.pink},
-          {'name': 'Cookie', 'image': 'assets/candy_cookie.png', 'multiplier': 25, 'color': Colors.orange},
-          {'name': 'Cake', 'image': 'assets/candy_cake.png', 'multiplier': 15, 'color': Colors.white},
-          {'name': 'Pudding', 'image': 'assets/candy_pudding.png', 'multiplier': 10, 'color': Colors.yellow},
-        ]
-      },
-      {
-        'roundId': 4, 'gameId': 'diamond_wheel', 'name': 'Diamond Wheel', 'image': 'assets/icon_diamond.png',
-        'themeColor': Colors.teal,
-        'items': [
-          {'name': 'Ring', 'image': 'assets/diamond_ring.png', 'multiplier': 5, 'color': Colors.amberAccent},
-          {'name': 'Money', 'image': 'assets/diamond_money.png', 'multiplier': 5, 'color': Colors.greenAccent},
-          {'name': 'Dollar', 'image': 'assets/diamond_dollar.png', 'multiplier': 5, 'color': Colors.green},
-          {'name': 'Diamond', 'image': 'assets/diamond_diamond.png', 'multiplier': 45, 'color': Colors.cyanAccent},
-          {'name': 'Star', 'image': 'assets/diamond_star.png', 'multiplier': 5, 'color': Colors.amber},
-          {'name': 'Coin', 'image': 'assets/diamond_coin.png', 'multiplier': 25, 'color': Colors.yellow},
-          {'name': 'Crown', 'image': 'assets/diamond_crown.png', 'multiplier': 15, 'color': Colors.amber},
-          {'name': 'Gem', 'image': 'assets/diamond_gem.png', 'multiplier': 10, 'color': Colors.purpleAccent},
-        ]
-      },
-    ];
+    final List<Map<String, dynamic>> games = [];
 
     return Container(
       color: Colors.black87,
