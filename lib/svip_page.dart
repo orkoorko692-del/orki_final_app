@@ -587,7 +587,7 @@ class _FloatingBadgeWithCircle extends StatefulWidget {
   final int level;
   final double size;
   final double topPadding;
-  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 150, this.topPadding = 135, super.key});
+  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 150, this.topPadding = 75, super.key});
 
   @override
   State<_FloatingBadgeWithCircle> createState() => _FloatingBadgeWithCircleState();
@@ -618,7 +618,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
       padding: EdgeInsets.only(top: widget.topPadding),
       child: SizedBox(
         width: widget.size + 60,
-        height: widget.size + 40,
+        height: widget.size + liftHeight + 10,
         child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
@@ -637,7 +637,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
             children: [
               // ব্যাজ (উপরে-নিচে ভাসমান, ডানে সরানো)
               Transform.translate(
-                offset: Offset(15, dy),
+                offset: Offset(15, dy + 30),
                 child: child,
               ),
             ],
