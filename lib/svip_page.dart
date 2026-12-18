@@ -633,7 +633,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
           }
           final dy = -liftHeight * moveProgress;
 
-                    final glow = (moveProgress < 0.15)
+          final glow = (moveProgress < 0.15)
               ? (1.0 - moveProgress / 0.15)
               : 0.0;
           return Stack(
@@ -647,22 +647,10 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
                   children: [
                     if (child != null) child,
                     if (glow > 0.01)
-                      IgnorePointer(
-                        child: Container(
-                          width: widget.size,
-                          height: widget.size,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: SweepGradient(
-                              colors: [
-                                Colors.transparent,
-                                const Color(0xFFFFD700).withOpacity(0.55 * glow),
-                                const Color(0xFFFFF8DC).withOpacity(0.85 * glow),
-                                const Color(0xFFFFD700).withOpacity(0.55 * glow),
-                                Colors.transparent,
-                              ],
-                              stops: const [0.0, 0.25, 0.5, 0.75, 1.0],
-                            ),
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: CustomPaint(
+                            painter: _WingShinePainter(sweep: glow),
                           ),
                         ),
                       ),
@@ -859,4 +847,68 @@ class _SvipBadgePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SvipBadgePainter old) => old.t != t || old.level != level;
+}
+
+
+class _WingShinePainter extends CustomPainter {
+  final double sweep;
+  _WingShinePainter({required this.sweep});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Trigger point: bottom tip of shield/banner that touches the drum
+    final hitPoint = Offset(size.width * 0.50, size.height * 0.93);
+
+    // Wing-only bounds: exclude chest center and outside screen
+    final leftWing = Rect.fromLTRB(
+      size.width * 0.04,
+      size.height * 0.16,
+      size.width * 0.38,
+      size.height * 0.58,
+    );
+    final rightWing = Rect.fromLTRB(
+      size.width * 0.62,
+      size.height * 0.16,
+      size.width * 0.96,
+      size.height * 0.58,
+    );
+
+    final gold = const Color(0xFFFFD700).withOpacity(0.9 * sweep);
+    final bright = const Color(0xFFFFF8DC).withOpacity(0.95 * sweep);
+
+    // Small golden flicker exactly at the drum-hit point
+    final hitPaint = Paint()
+      ..shader = RadialGradient(
+        colors: [bright, gold, Colors.transparent],
+        stops: const [0.0, 0.5, 1.0],
+      ).createShader(Rect.fromCircle(center: hitPoint, radius: size.width * 0.16));
+    canvas.drawCircle(hitPoint, size.width * 0.16 * sweep, hitPaint);
+
+    void drawWing(Rect wing, bool isLeft) {
+      canvas.save();
+      canvas.clipRect(wing);
+      final progress = 1.0 - sweep;
+      final from = Offset(isLeft ? wing.right : wing.left, wing.bottom);
+      final to = Offset(isLeft ? wing.left : wing.right, wing.top);
+      final current = Offset.lerp(from, to, progress.clamp(0.0, 1.0))!;
+
+      final paint = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.bottomRight,
+          end: Alignment.topLeft,
+          colors: [bright, gold, Colors.transparent],
+          stops: const [0.0, 0.45, 1.0],
+        ).createShader(Rect.fromCircle(center: current, radius: wing.longestSide * 0.6));
+
+      canvas.drawCircle(current, wing.shortestSide * 0.35, paint);
+      canvas.restore();
+    }
+
+    drawWing(leftWing, true);
+    drawWing(rightWing, false);
+  }
+
+  @override
+  bool shouldRepaint(covariant _WingShinePainter oldDelegate) =>
+      oldDelegate.sweep != sweep;
 }
