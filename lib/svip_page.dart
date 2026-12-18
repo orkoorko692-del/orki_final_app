@@ -516,9 +516,9 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            crossAxisSpacing: 6,
-            mainAxisSpacing: 6,
-            childAspectRatio: 1.0,
+            crossAxisSpacing: 4,
+            mainAxisSpacing: 4,
+            childAspectRatio: 0.78,
           ),
           itemCount: _privileges.length,
           itemBuilder: (context, i) {
