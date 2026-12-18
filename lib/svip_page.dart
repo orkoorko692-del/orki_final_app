@@ -602,7 +602,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 5),
+      duration: const Duration(seconds: 6),
     )..repeat();
   }
 
@@ -626,20 +626,48 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
           final t = _controller.value;
           // 0→0.5: নিচ থেকে উপরে, 0.5→1: উপরে থেকে নিচে
           final double moveProgress;
-          if (t < 0.5) {
-            moveProgress = Curves.easeInOut.transform(t * 2.0);
+          if (t < 0.65) {
+            moveProgress = Curves.easeInOut.transform(t / 0.65);
           } else {
-            moveProgress = 1.0 - Curves.easeInOut.transform((t - 0.5) * 2.0);
+            moveProgress = 1.0 - Curves.easeInOut.transform((t - 0.65) / 0.35);
           }
           final dy = -liftHeight * moveProgress;
 
+                    final glow = (moveProgress < 0.15)
+              ? (1.0 - moveProgress / 0.15)
+              : 0.0;
           return Stack(
             alignment: Alignment.center,
             children: [
-              // ব্যাজ (উপরে-নিচে ভাসমান, ডানে সরানো)
+              // ব্যঞ্জ (উপরে-নিচে ওঠানামা, ডানে সরানো)
               Transform.translate(
                 offset: Offset(30, dy + 30),
-                child: child,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    if (child != null) child,
+                    if (glow > 0.01)
+                      IgnorePointer(
+                        child: Container(
+                          width: widget.size,
+                          height: widget.size,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: SweepGradient(
+                              colors: [
+                                Colors.transparent,
+                                const Color(0xFFFFD700).withOpacity(0.55 * glow),
+                                const Color(0xFFFFF8DC).withOpacity(0.85 * glow),
+                                const Color(0xFFFFD700).withOpacity(0.55 * glow),
+                                Colors.transparent,
+                              ],
+                              stops: const [0.0, 0.25, 0.5, 0.75, 1.0],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ],
           );
