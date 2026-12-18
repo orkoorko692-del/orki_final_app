@@ -312,31 +312,10 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 ),
               ),
               // ---------- ব্যাজের জায়গা (asset পরে বসবে) ----------
-              Padding(
-                padding: const EdgeInsets.only(top: 75, right: 0),
-                child: SizedBox(
-                  width: 157,
-                  height: 157,
-                  child: AnimatedBuilder(
-                  animation: _shine,
-                  builder: (context, _) {
-                    return Center(
-                      child: _BrightImage(
-                        lvl.badgeAsset,
-                        width: 150,
-                        height: 150,
-                        errorBuilder: (context, error, stack) {
-                          // asset না থাকলে placeholder
-                          return CustomPaint(
-                            painter: _SvipBadgePainter(level: lvl.level, t: _shine.value),
-                            child: const SizedBox.expand(),
-                          );
-                        },
-                      ),
-                    );
-                  },
-                  ),
-                ),
+              _FloatingBadgeWithCircle(
+                asset: lvl.badgeAsset,
+                level: lvl.level,
+                size: 150,
               ),
             ],
           ),
@@ -602,6 +581,150 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 }
 
 
+
+
+class _FloatingBadgeWithCircle extends StatefulWidget {
+  final String asset;
+  final int level;
+  final double size;
+  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 150, super.key});
+
+  @override
+  State<_FloatingBadgeWithCircle> createState() => _FloatingBadgeWithCircleState();
+}
+
+class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 5),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final liftHeight = widget.size * 0.30;
+    return SizedBox(
+      width: widget.size + 60,
+      height: widget.size + liftHeight + 60,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          final t = _controller.value;
+          // 0→0.5: নিচ থেকে উপরে, 0.5→1: উপরে থেকে নিচে
+          final double moveProgress;
+          if (t < 0.5) {
+            moveProgress = Curves.easeInOut.transform(t * 2.0);
+          } else {
+            moveProgress = 1.0 - Curves.easeInOut.transform((t - 0.5) * 2.0);
+          }
+          final dy = -liftHeight * moveProgress;
+
+          // পার্পেল সার্কেল শুধু নিচে থাকার সময় (t প্রায় 0 বা 1)
+          // circleProgress: চক্রের শেষে (0.85-1.0) সার্কেল আঁকা শুরু হয়, 0.0-0.15 শেষ হয়
+          double circleProgress = 0.0;
+          if (t >= 0.80) {
+            circleProgress = (t - 0.80) / 0.20;
+          } else if (t <= 0.20) {
+            circleProgress = 1.0 - (t / 0.20);
+          }
+
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              // পার্পেল সার্কেল
+              if (circleProgress > 0.01)
+                CustomPaint(
+                  size: Size(widget.size + 45, widget.size + 45),
+                  painter: _BadgeCirclePainter(progress: circleProgress),
+                ),
+              // ব্যাজ (উপরে-নিচে ভাসমান)
+              Transform.translate(
+                offset: Offset(0, dy),
+                child: child,
+              ),
+            ],
+          );
+        },
+        child: _BrightImage(
+          widget.asset,
+          width: widget.size,
+          height: widget.size,
+          errorBuilder: (context, error, stack) {
+            return CustomPaint(
+              painter: _SvipBadgePainter(level: widget.level, t: _controller.value),
+              child: const SizedBox.expand(),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _BadgeCirclePainter extends CustomPainter {
+  final double progress;
+  _BadgeCirclePainter({required this.progress});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 4;
+
+    // নিচের অংশ থেকে দুই পাশে উঠে উপরে মিলবে — মোট ~270° আর্ক
+    // শুরু নিচ থেকে (90°), দুই পাশে (180° ও 0°) হয়ে উপরে (270°) মিলবে
+    // progress 0→1: প্রথমে বাম পাশে উঠবে, তারপর ডান পাশে
+    final totalAngle = 4.2; // ~240°
+    final sweep = totalAngle * progress;
+
+    // বাম পাশের আর্ক (নিচ থেকে উপরে বাম দিকে)
+    final startAngle = 1.5 * 3.14159; // নিচ (90° → 270°)
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..shader = SweepGradient(
+        startAngle: 0,
+        endAngle: 2 * 3.14159,
+        colors: const [
+          Color(0xFFD580FF),
+          Color(0xFF8A2BE2),
+          Color(0xFFD580FF),
+        ],
+      ).createShader(Rect.fromCircle(center: center, radius: radius))
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+
+    // দুই পাশে সমানভাবে আঁকা হবে
+    final halfSweep = sweep / 2;
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      startAngle - halfSweep,
+      halfSweep,
+      false,
+      paint,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      startAngle,
+      halfSweep,
+      false,
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BadgeCirclePainter oldDelegate) => oldDelegate.progress != progress;
+}
 
 class _BrightImage extends StatelessWidget {
   final String asset;
