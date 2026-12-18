@@ -115,7 +115,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage('assets/svip_bg_new.png'),
+                    image: AssetImage('assets/svip_bg_new2.png'),
                     fit: BoxFit.cover,
                     alignment: Alignment.topCenter,
                   ),
