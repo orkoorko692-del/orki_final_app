@@ -117,7 +117,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   image: DecorationImage(
                     image: AssetImage('assets/svip_bg_new.png'),
                     fit: BoxFit.cover,
-                    alignment: Alignment.bottomCenter,
+                    alignment: Alignment.topCenter,
                   ),
                 ),
                 child: Column(
@@ -275,7 +275,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 60),
                     ShaderMask(
                       shaderCallback: (bounds) => const LinearGradient(
                         colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
