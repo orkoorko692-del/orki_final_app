@@ -314,7 +314,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               _FloatingBadgeWithCircle(
                 asset: lvl.badgeAsset,
                 level: lvl.level,
-                size: 150,
+                size: 165,
               ),
             ],
           ),
@@ -637,7 +637,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
             children: [
               // ব্যাজ (উপরে-নিচে ভাসমান, ডানে সরানো)
               Transform.translate(
-                offset: Offset(15, dy + 30),
+                offset: Offset(30, dy + 30),
                 child: child,
               ),
             ],
