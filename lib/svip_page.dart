@@ -321,7 +321,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   animation: _shine,
                   builder: (context, _) {
                     return Center(
-                      child: Image.asset(
+                      child: _BrightImage(
                         lvl.badgeAsset,
                         width: 150,
                         height: 150,
@@ -418,7 +418,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   }
 
   Widget _buildMedal(SvipLevel lvl) {
-    return Image.asset(
+    return _BrightImage(
       lvl.badgeAsset,
       width: 180,
       height: 180,
@@ -440,7 +440,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   }
 
   Widget _buildNameplate(SvipLevel lvl) {
-    return Image.asset(
+    return _BrightImage(
       'assets/new_nameplate${lvl.level}.png',
       fit: BoxFit.contain,
     );
@@ -601,6 +601,28 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   }
 }
 
+
+
+class _BrightImage extends StatelessWidget {
+  final String asset;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  const _BrightImage(this.asset, {this.width, this.height, this.fit = BoxFit.contain, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ColorFiltered(
+      colorFilter: const ColorFilter.matrix(<double>[
+        1.25, 0, 0, 0, 20,
+        0, 1.25, 0, 0, 20,
+        0, 0, 1.25, 0, 20,
+        0, 0, 0, 1, 0,
+      ]),
+      child: Image.asset(asset, width: width, height: height, fit: fit),
+    );
+  }
+}
 
 class _ShimmerText extends StatelessWidget {
   final String text;
