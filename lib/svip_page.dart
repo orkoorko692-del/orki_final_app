@@ -587,7 +587,7 @@ class _FloatingBadgeWithCircle extends StatefulWidget {
   final int level;
   final double size;
   final double topPadding;
-  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 150, this.topPadding = 75, super.key});
+  const _FloatingBadgeWithCircle({required this.asset, required this.level, this.size = 170, this.topPadding = 75, super.key});
 
   @override
   State<_FloatingBadgeWithCircle> createState() => _FloatingBadgeWithCircleState();
