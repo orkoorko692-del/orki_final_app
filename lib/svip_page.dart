@@ -188,7 +188,13 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           ),
           Expanded(
             child: Center(
-              _ShimmerText('Exclusive Privileges'),
+              child: ShaderMask(
+                shaderCallback: (bounds) => const LinearGradient(
+                  colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
+                ).createShader(bounds),
+                child: const Text('SVIP',
+                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+              ),
             ),
           ),
           const Icon(Icons.assignment_outlined, color: Color(0xFFD4A017), size: 22),
@@ -357,13 +363,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ShaderMask(
-                shaderCallback: (bounds) => const LinearGradient(
-                  colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
-                ).createShader(bounds),
-                child: const Text('Exclusive Privileges',
-                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
-              ),
+              _ShimmerText('Exclusive Privileges'),
             ],
           ),
         ),
