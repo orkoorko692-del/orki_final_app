@@ -500,7 +500,8 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: const Color(0xFFD4A017).withOpacity(0.4)),
             ),
-            child: const Icon(Icons.card_giftcard, color: Color(0xFFFFD700), size: 22),
+            padding: const EdgeInsets.all(4),
+          child: Image.asset(imageAsset, fit: BoxFit.contain),
           ),
           const SizedBox(width: 12),
           Expanded(
