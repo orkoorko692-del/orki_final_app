@@ -614,7 +614,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
 
   @override
   Widget build(BuildContext context) {
-    final liftHeight = widget.size * 0.30;
+    final liftHeight = widget.size * 0.12;
     return Padding(
       padding: EdgeInsets.only(top: widget.topPadding),
       child: SizedBox(
@@ -633,27 +633,12 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
           }
           final dy = -liftHeight * moveProgress;
 
-          // পার্পেল সার্কেল শুধু নিচে থাকার সময় (t প্রায় 0 বা 1)
-          // circleProgress: চক্রের শেষে (0.85-1.0) সার্কেল আঁকা শুরু হয়, 0.0-0.15 শেষ হয়
-          double circleProgress = 0.0;
-          if (t >= 0.80) {
-            circleProgress = (t - 0.80) / 0.20;
-          } else if (t <= 0.20) {
-            circleProgress = 1.0 - (t / 0.20);
-          }
-
           return Stack(
             alignment: Alignment.center,
             children: [
-              // পার্পেল সার্কেল
-              if (circleProgress > 0.01)
-                CustomPaint(
-                  size: Size(widget.size + 45, widget.size + 45),
-                  painter: _BadgeCirclePainter(progress: circleProgress),
-                ),
-              // ব্যাজ (উপরে-নিচে ভাসমান)
+              // ব্যাজ (উপরে-নিচে ভাসমান, ডানে সরানো)
               Transform.translate(
-                offset: Offset(0, dy),
+                offset: Offset(15, dy),
                 child: child,
               ),
             ],
