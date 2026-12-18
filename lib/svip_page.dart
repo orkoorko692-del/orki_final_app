@@ -188,12 +188,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           ),
           Expanded(
             child: Center(
-              child: ShaderMask(
-                shaderCallback: (bounds) => const LinearGradient(
-                  colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
-                ).createShader(bounds),
-                child: Text('SVIP', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
-              ),
+              _ShimmerText('Exclusive Privileges'),
             ),
           ),
           const Icon(Icons.assignment_outlined, color: Color(0xFFD4A017), size: 22),
@@ -529,13 +524,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
-              ).createShader(bounds),
-              child: const Text('SVIP Privileges',
-                  style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
-            ),
+            _ShimmerText('SVIP Privileges'),
           ],
         ),
         const SizedBox(height: 6),
@@ -608,6 +597,49 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           },
         ),
       ],
+    );
+  }
+}
+
+
+class _ShimmerText extends StatelessWidget {
+  final String text;
+  const _ShimmerText(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final shine = context.findAncestorStateOfType<_SvipPageState>()?._shine;
+    if (shine == null) {
+      return Text(text, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold));
+    }
+    return AnimatedBuilder(
+      animation: shine,
+      builder: (context, child) {
+        final t = shine.value;
+        return ShaderMask(
+          shaderCallback: (bounds) => LinearGradient(
+            begin: Alignment(-1.5 + t * 3.0, 0),
+            end: Alignment(-0.5 + t * 3.0, 0),
+            colors: const [
+              Color(0xFFFFD700),
+              Color(0xFFFFF8DC),
+              Color(0xFFFFF8DC),
+              Color(0xFFFFD700),
+            ],
+            stops: const [0.0, 0.45, 0.55, 1.0],
+          ).createShader(bounds),
+          child: child,
+        );
+      },
+      child: Text(
+        text,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+          shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))],
+        ),
+      ),
     );
   }
 }
