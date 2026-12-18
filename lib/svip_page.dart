@@ -362,7 +362,6 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('🌿  ', style: TextStyle(color: Color(0xFFD4A017))),
               ShaderMask(
                 shaderCallback: (bounds) => const LinearGradient(
                   colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
@@ -370,7 +369,6 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 child: const Text('Exclusive Privileges',
                     style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
               ),
-              const Text('  🌿', style: TextStyle(color: Color(0xFFD4A017))),
             ],
           ),
         ),
@@ -536,7 +534,6 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('🌿  ', style: TextStyle(color: Color(0xFFD4A017))),
             ShaderMask(
               shaderCallback: (bounds) => const LinearGradient(
                 colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
@@ -544,7 +541,6 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               child: const Text('SVIP Privileges',
                   style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
             ),
-            const Text('  🌿', style: TextStyle(color: Color(0xFFD4A017))),
           ],
         ),
         const SizedBox(height: 6),
