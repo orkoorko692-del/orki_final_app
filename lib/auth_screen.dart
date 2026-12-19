@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'main_screen.dart';
+import 'user_profile.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({Key? key}) : super(key: key);
 
   // সব বাটনের জন্য একই লজিক — আগের মতোই
-  void _enterApp(BuildContext context) {
+  void _enterApp(BuildContext context) async {
+    await UserProfile.seedDemoAccount();
+    if (!context.mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const MainScreen()),
