@@ -38,7 +38,7 @@ class _OrkiSmPageState extends State<OrkiSmPage> with SingleTickerProviderStateM
   int _tab = 0;
   final ImagePicker _picker = ImagePicker();
   final List<SmPost> _posts = [];
-  String _myName = 'orko';
+  String _myName = 'Orko';
   String _myId = '56005600';
   int _mySvip = 0;
 

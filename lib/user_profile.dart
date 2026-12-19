@@ -6,7 +6,7 @@ class UserProfile {
 
   static Future<String> getName() async {
     final p = await SharedPreferences.getInstance();
-    return p.getString('user_name') ?? 'অর্ক';
+    return p.getString('user_name') ?? 'Orko';
   }
 
   static Future<String> getId() async {
@@ -48,17 +48,9 @@ class UserProfile {
   static Future<void> seedDemoAccount() async {
     if (!isDemoMode) return;
     final p = await SharedPreferences.getInstance();
-    if (p.getString('user_name') == null) {
-      await p.setString('user_name', 'অর্ক');
-    }
-    if (p.getString('user_id') == null) {
-      await p.setString('user_id', '99999999');
-    }
-    if (!p.containsKey('user_svip')) {
-      await p.setInt('user_svip', 10);
-    }
-    if (!p.containsKey('user_balance')) {
-      await p.setInt('user_balance', 999999999999);
-    }
+    await p.setString('user_name', 'Orko');
+    await p.setString('user_id', '99999999');
+    await p.setInt('user_svip', 10);
+    await p.setInt('user_balance', 999999999999);
   }
 }
