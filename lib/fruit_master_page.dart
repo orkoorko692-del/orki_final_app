@@ -31,6 +31,7 @@ class _FruitMasterPageState extends State<FruitMasterPage>
   double _wheelTurns = 0; // final rotation in turns
   bool _spinning = false;
   int? _winnerIndex;
+  final List<int> _recentResults = [];
   final Random _random = Random();
 
   @override
@@ -96,6 +97,10 @@ class _FruitMasterPageState extends State<FruitMasterPage>
       if (mounted) {
         setState(() {
           _spinning = false;
+          _recentResults.insert(0, winner);
+          if (_recentResults.length > 8) {
+            _recentResults.removeLast();
+          }
         });
       }
     });
@@ -161,7 +166,7 @@ class _FruitMasterPageState extends State<FruitMasterPage>
                       left: 0,
                       right: 0,
                       child: Align(
-                        alignment: const Alignment(0.0, 0.22),
+                        alignment: const Alignment(0.0, 0.26),
                         child: Text(
                           _spinning
                               ? 'SPIN'
@@ -179,6 +184,35 @@ class _FruitMasterPageState extends State<FruitMasterPage>
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+
+          // Recent Results row (newest at left, older shifted right)
+          Align(
+            alignment: const Alignment(0.0, 0.545),
+            child: Padding(
+              padding: const EdgeInsets.only(left: 150, right: 12),
+              child: Row(
+                children: List.generate(8, (i) {
+                  final hasResult = i < _recentResults.length;
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: hasResult
+                            ? ClipOval(
+                                child: Image.asset(
+                                  'assets/fruit_icons/fruit_${_recentResults[i]}.png',
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                    ),
+                  );
+                }),
               ),
             ),
           ),
