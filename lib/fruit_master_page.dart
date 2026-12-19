@@ -140,34 +140,29 @@ class _FruitMasterPageState extends State<FruitMasterPage>
             ),
           ),
 
-          // Toucan timer bird + countdown overlay
+          // Toucan timer bird + countdown inside its blue box
           Align(
-            alignment: const Alignment(0.0, -0.27),
+            alignment: const Alignment(0.0, -0.30),
             child: FractionallySizedBox(
-              widthFactor: 0.18,
+              widthFactor: 0.26,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   Image.asset('assets/fruit_timer_bird.png',
                       fit: BoxFit.contain),
                   Positioned(
-                    bottom: 18,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: Colors.black54,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        _spinning
-                            ? 'SPIN...'
-                            : '${_secondsLeft.toString().padLeft(2, '0')}s',
-                        style: const TextStyle(
-                          color: Color(0xFFFFD700),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
+                    bottom: 8,
+                    child: Text(
+                      _spinning
+                          ? 'SPIN'
+                          : '${_secondsLeft.toString().padLeft(2, '0')}s',
+                      style: const TextStyle(
+                        color: Color(0xFFFFD700),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                        shadows: [
+                          Shadow(color: Colors.black, blurRadius: 4, offset: Offset(0, 1)),
+                        ],
                       ),
                     ),
                   ),
