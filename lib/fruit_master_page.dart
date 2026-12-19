@@ -161,7 +161,7 @@ class _FruitMasterPageState extends State<FruitMasterPage>
                       left: 0,
                       right: 0,
                       child: Align(
-                        alignment: const Alignment(0.0, 0.30),
+                        alignment: const Alignment(0.0, 0.22),
                         child: Text(
                           _spinning
                               ? 'SPIN'
