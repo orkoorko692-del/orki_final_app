@@ -190,15 +190,15 @@ class _FruitMasterPageState extends State<FruitMasterPage>
 
           // Recent Results row (newest at left, older shifted right)
           Align(
-            alignment: const Alignment(0.0, 0.545),
+            alignment: const Alignment(0.0, 0.585),
             child: Padding(
-              padding: const EdgeInsets.only(left: 150, right: 12),
+              padding: const EdgeInsets.only(left: 175, right: 18),
               child: Row(
                 children: List.generate(8, (i) {
                   final hasResult = i < _recentResults.length;
                   return Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
                       child: AspectRatio(
                         aspectRatio: 1,
                         child: hasResult
