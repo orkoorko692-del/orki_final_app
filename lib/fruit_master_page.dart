@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 
 class FruitMasterPage extends StatefulWidget {
@@ -7,7 +9,105 @@ class FruitMasterPage extends StatefulWidget {
   State<FruitMasterPage> createState() => _FruitMasterPageState();
 }
 
-class _FruitMasterPageState extends State<FruitMasterPage> {
+class _FruitMasterPageState extends State<FruitMasterPage>
+    with SingleTickerProviderStateMixin {
+  // Fruits in order from top (12 o'clock) clockwise:
+  // 0: Pineapple (top), 1: Watermelon, 2: Grapes, 3: Strawberry,
+  // 4: Kiwi (bottom), 5: Papaya, 6: Banana, 7: Mango
+  final List<double> _weights = [
+    12, // pineapple
+    10, // watermelon
+    5,  // grapes
+    20, // strawberry
+    5,  // kiwi
+    50, // papaya
+    5,  // banana
+    10, // mango
+  ];
+
+  int _secondsLeft = 30;
+  Timer? _timer;
+  late AnimationController _spinController;
+  double _wheelTurns = 0; // final rotation in turns
+  bool _spinning = false;
+  int? _winnerIndex;
+  final Random _random = Random();
+
+  @override
+  void initState() {
+    super.initState();
+    _spinController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 5),
+    );
+    _startCountdown();
+  }
+
+  void _startCountdown() {
+    _timer?.cancel();
+    _secondsLeft = 30;
+    _winnerIndex = null;
+    _wheelTurns = 0;
+    _spinController.reset();
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return;
+      setState(() {
+        if (_secondsLeft > 0) {
+          _secondsLeft--;
+        }
+        if (_secondsLeft <= 0) {
+          _timer?.cancel();
+          _startSpin();
+        }
+      });
+    });
+  }
+
+  int _pickWeightedResult() {
+    final total = _weights.reduce((a, b) => a + b);
+    double r = _random.nextDouble() * total;
+    for (int i = 0; i < _weights.length; i++) {
+      r -= _weights[i];
+      if (r <= 0) return i;
+    }
+    return 0;
+  }
+
+  void _startSpin() {
+    final winner = _pickWeightedResult();
+    final fruitCount = _weights.length;
+    // fruit i sits at angle = i * (360/fruitCount) from top, clockwise.
+    // We need wheel to stop so that winner is at top (0 deg).
+    // Wheel rotation in turns (clockwise): finalTurns such that
+    // winner angle + finalTurns*360 ≡ 0 (mod 360)
+    final fruitAngle = winner * (360 / fruitCount);
+    // negative to rotate clockwise so that fruitAngle moves to top
+    double neededTurns = (360 - fruitAngle) / 360.0;
+    // add many full spins
+    final fullSpins = 6 + _random.nextInt(3);
+    final targetTurns = fullSpins + neededTurns;
+
+    _wheelTurns = targetTurns;
+    setState(() {
+      _spinning = true;
+      _winnerIndex = winner;
+    });
+    _spinController.forward(from: 0).whenComplete(() {
+      if (mounted) {
+        setState(() {
+          _spinning = false;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _spinController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,34 +116,87 @@ class _FruitMasterPageState extends State<FruitMasterPage> {
         fit: StackFit.expand,
         children: [
           // Main background
-          Image.asset(
-            'assets/fruit_master.png',
-            fit: BoxFit.fill,
-          ),
+          Image.asset('assets/fruit_master.png', fit: BoxFit.fill),
 
-          // Wheel positioned at center-upper area (your red mark)
+          // Spinning wheel
           Align(
-            alignment: const Alignment(0.0, -0.32),
+            alignment: const Alignment(0.0, -0.40),
             child: FractionallySizedBox(
-              widthFactor: 0.98,
-              child: Image.asset(
-                'assets/fruit_wheel.png',
-                fit: BoxFit.contain,
+              widthFactor: 0.88,
+              child: AnimatedBuilder(
+                animation: _spinController,
+                builder: (context, child) {
+                  final curved = Curves.easeOutCubic
+                      .transform(_spinController.value);
+                  final turns = _wheelTurns * curved;
+                  return Transform.rotate(
+                    angle: turns * 2 * pi,
+                    child: child,
+                  );
+                },
+                child: Image.asset('assets/fruit_wheel.png', fit: BoxFit.contain),
               ),
             ),
           ),
 
-          // Toucan timer bird at the wheel center
+          // Toucan timer bird + countdown overlay
           Align(
-            alignment: const Alignment(0.0, -0.32),
+            alignment: const Alignment(0.0, -0.27),
             child: FractionallySizedBox(
-              widthFactor: 0.28,
-              child: Image.asset(
-                'assets/fruit_timer_bird.png',
-                fit: BoxFit.contain,
+              widthFactor: 0.18,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.asset('assets/fruit_timer_bird.png',
+                      fit: BoxFit.contain),
+                  Positioned(
+                    bottom: 18,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.black54,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        _spinning
+                            ? 'SPIN...'
+                            : '${_secondsLeft.toString().padLeft(2, '0')}s',
+                        style: const TextStyle(
+                          color: Color(0xFFFFD700),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
+
+          // Winner banner after spin
+          if (_winnerIndex != null && !_spinning)
+            Align(
+              alignment: const Alignment(0.0, -0.72),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.75),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0xFFFFD700), width: 2),
+                ),
+                child: Text(
+                  'Winner: ${_fruitNames[_winnerIndex!]}',
+                  style: const TextStyle(
+                    color: Color(0xFFFFD700),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
 
           // Back button
           SafeArea(
@@ -52,7 +205,8 @@ class _FruitMasterPageState extends State<FruitMasterPage> {
               child: Padding(
                 padding: const EdgeInsets.all(8),
                 child: IconButton(
-                  icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+                  icon:
+                      const Icon(Icons.arrow_back_ios_new, color: Colors.white),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
@@ -62,4 +216,15 @@ class _FruitMasterPageState extends State<FruitMasterPage> {
       ),
     );
   }
+
+  static const List<String> _fruitNames = [
+    'Pineapple',
+    'Watermelon',
+    'Grapes',
+    'Strawberry',
+    'Kiwi',
+    'Papaya',
+    'Banana',
+    'Mango',
+  ];
 }
