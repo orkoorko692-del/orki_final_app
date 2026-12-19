@@ -140,33 +140,45 @@ class _FruitMasterPageState extends State<FruitMasterPage>
             ),
           ),
 
-          // Toucan timer bird + countdown inside its blue box
+          // Toucan timer bird (bigger) + countdown inside its blue box
           Align(
             alignment: const Alignment(0.0, -0.30),
             child: FractionallySizedBox(
-              widthFactor: 0.26,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Image.asset('assets/fruit_timer_bird.png',
-                      fit: BoxFit.contain),
-                  Positioned(
-                    bottom: 8,
-                    child: Text(
-                      _spinning
-                          ? 'SPIN'
-                          : '${_secondsLeft.toString().padLeft(2, '0')}s',
-                      style: const TextStyle(
-                        color: Color(0xFFFFD700),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
-                        shadows: [
-                          Shadow(color: Colors.black, blurRadius: 4, offset: Offset(0, 1)),
-                        ],
+              widthFactor: 0.40,
+              child: AspectRatio(
+                aspectRatio: 704 / 1439,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned.fill(
+                      child: Image.asset('assets/fruit_timer_bird.png',
+                          fit: BoxFit.contain),
+                    ),
+                    // Blue box sits around 60-70% height from top
+                    Positioned(
+                      top: 0,
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: Align(
+                        alignment: const Alignment(0.0, 0.30),
+                        child: Text(
+                          _spinning
+                              ? 'SPIN'
+                              : '${_secondsLeft.toString().padLeft(2, '0')}s',
+                          style: const TextStyle(
+                            color: Color(0xFFFFD700),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            shadows: [
+                              Shadow(color: Colors.black, blurRadius: 4, offset: Offset(0, 1)),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
