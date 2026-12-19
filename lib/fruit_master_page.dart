@@ -25,7 +25,7 @@ class _FruitMasterPageState extends State<FruitMasterPage> {
           Align(
             alignment: const Alignment(0.0, -0.32),
             child: FractionallySizedBox(
-              widthFactor: 0.82,
+              widthFactor: 0.98,
               child: Image.asset(
                 'assets/fruit_wheel.png',
                 fit: BoxFit.contain,
@@ -37,7 +37,7 @@ class _FruitMasterPageState extends State<FruitMasterPage> {
           Align(
             alignment: const Alignment(0.0, -0.32),
             child: FractionallySizedBox(
-              widthFactor: 0.36,
+              widthFactor: 0.28,
               child: Image.asset(
                 'assets/fruit_timer_bird.png',
                 fit: BoxFit.contain,
