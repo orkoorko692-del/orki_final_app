@@ -131,6 +131,7 @@ class _FruitMasterPageState extends State<FruitMasterPage>
                   final turns = _wheelTurns * curved;
                   return Transform.rotate(
                     angle: turns * 2 * pi,
+                    alignment: const Alignment(0.0, -0.113),
                     child: child,
                   );
                 },
