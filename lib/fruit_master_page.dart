@@ -1,31 +1,51 @@
 import 'package:flutter/material.dart';
 
-class FruitMasterPage extends StatelessWidget {
+class FruitMasterPage extends StatefulWidget {
   const FruitMasterPage({super.key});
 
+  @override
+  State<FruitMasterPage> createState() => _FruitMasterPageState();
+}
+
+class _FruitMasterPageState extends State<FruitMasterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned.fill(
-            child: Image.asset(
-              'assets/fruit_master.png',
-              fit: BoxFit.fill,
-              errorBuilder: (c, e, s) {
-                return const ColoredBox(
-                  color: Colors.red,
-                  child: Center(
-                    child: Text(
-                      'IMAGE FAILED',
-                      style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                );
-              },
+          // Main background
+          Image.asset(
+            'assets/fruit_master.png',
+            fit: BoxFit.fill,
+          ),
+
+          // Wheel positioned at center-upper area (your red mark)
+          Align(
+            alignment: const Alignment(0.0, -0.32),
+            child: FractionallySizedBox(
+              widthFactor: 0.82,
+              child: Image.asset(
+                'assets/fruit_wheel.png',
+                fit: BoxFit.contain,
+              ),
             ),
           ),
+
+          // Toucan timer bird at the wheel center
+          Align(
+            alignment: const Alignment(0.0, -0.32),
+            child: FractionallySizedBox(
+              widthFactor: 0.36,
+              child: Image.asset(
+                'assets/fruit_timer_bird.png',
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
+
+          // Back button
           SafeArea(
             child: Align(
               alignment: Alignment.topLeft,
