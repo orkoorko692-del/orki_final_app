@@ -77,13 +77,17 @@ class GameTab extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context, 
-          MaterialPageRoute(builder: (context) => GenericWheelGame(
-            roundId: game['roundId'],
-            gameId: game['gameId'],
-            title: game['name'],
-            items: game['items'],
-            themeColor: game['themeColor'],
-          ))
+          MaterialPageRoute(
+              builder: (context) => game['gameId'] == 'fruit_master'
+                  ? const FruitMasterPage()
+                  : GenericWheelGame(
+                      roundId: game['roundId'],
+                      gameId: game['gameId'],
+                      title: game['name'],
+                      items: game['items'],
+                      themeColor: game['themeColor'],
+                    ),
+            )
         );
       },
       child: Container(
