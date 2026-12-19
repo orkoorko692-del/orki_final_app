@@ -24,38 +24,27 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _isCreating = true);
 
     try {
-      final userId = await LocalService.getData('user_id');
-      if (userId == null) throw Exception("User not logged in");
-
-      // ৮ ডিজিটের ইউনিক রুম আইডি (নাম) জেনারেট করা
+      // অফলাইন: র্যান্ডম রুম আইডি/নাম তৈরি করে সরাসরি রুমে ঢুকি
       int roomNumber = Random().nextInt(90000000) + 10000000;
       String roomName = roomNumber.toString();
 
-      // সার্ভারে রুম তৈরি করা
-      final response = await _supabase.from('rooms').insert({
-        'name': roomName,
-        'host_id': userId,
-        'description': 'Welcome to join my party!',
-        'is_active': true,
-      }).select().single();
-
-      // রুম তৈরি হয়ে গেলে সরাসরি রুমের ভেতরে ঢুকে যাবে
       if (mounted) {
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => RoomScreen(
-              roomId: response['id'],
-              roomName: response['name'],
+              roomId: roomName,
+              roomName: roomName,
               isHost: true,
             ),
           ),
         );
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('রুম তৈরি করতে সমস্যা: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('রুম তৈরি করতে সমস্যা: $e')));
     } finally {
-      setState(() => _isCreating = false);
+      if (mounted) setState(() => _isCreating = false);
     }
   }
 
