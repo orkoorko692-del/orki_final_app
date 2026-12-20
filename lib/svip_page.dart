@@ -654,14 +654,6 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
                   alignment: Alignment.center,
                   children: [
                     if (child != null) child,
-                    if (glow > 0.01)
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: CustomPaint(
-                            painter: _WingShinePainter(sweep: glow),
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),
