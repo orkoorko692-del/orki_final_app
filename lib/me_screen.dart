@@ -161,38 +161,38 @@ class _MeScreenState extends State<MeScreen> {
                           ),
                           child: Column(
                             children: [
-                              _buildMenuItem(Icons.account_balance_wallet_outlined, 'Wallet', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_wallet.png'), 'Wallet', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WalletPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.workspace_premium_outlined, 'Level', trailing: _buildLevelBadge(), onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_level.png'), 'Level', trailing: _buildLevelBadge(), onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const LevelPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.verified_outlined, 'SVIP', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_svip.png'), 'SVIP', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const SvipPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.workspace_premium_outlined, 'Aristocracy', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_aristocracy.png'), 'Aristocracy', onTap: () {
                                 // TODO: navigate to Aristocracy page
                               }),
-                              _buildMenuItem(Icons.favorite_border_rounded, 'CP', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_cp.png'), 'CP', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const CpPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.card_giftcard_outlined, 'Invite Friends', trailing: _buildEarnCoins(), onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_invite_friends.png'), 'Invite Friends', trailing: _buildEarnCoins(), onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const InviteFriendsPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.emoji_events_outlined, 'Medal', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_medal.png'), 'Medal', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const MedalPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.backpack_outlined, 'Backpack', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_backpack.png'), 'Backpack', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const BackpackPage()));
             }),
                               _buildDivider(),
-                              _buildMenuItem(Icons.settings_outlined, 'Settings', onTap: () {
+                              _buildMenuItem(Image.asset('assets/me_icons/me_settings.png'), 'Settings', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsPage()));
             }),
                             ],
@@ -217,14 +217,14 @@ class _MeScreenState extends State<MeScreen> {
     return const Divider(height: 1, thickness: 1, color: Color(0xFFEEEEEE));
   }
 
-  Widget _buildMenuItem(IconData icon, String title, {Widget? trailing, VoidCallback? onTap}) {
+  Widget _buildMenuItem(Widget icon, String title, {Widget? trailing, VoidCallback? onTap}) {
     return InkWell(
       onTap: onTap ?? () {},
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Row(
           children: [
-            Icon(icon, color: const Color(0xFF5A6478), size: 24),
+            SizedBox(width: 30, height: 30, child: FittedBox(fit: BoxFit.contain, child: icon)),
             const SizedBox(width: 14),
             Expanded(
               child: Text(
