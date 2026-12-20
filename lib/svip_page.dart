@@ -73,16 +73,16 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
   ];
 
   final List<SvipLevel> _levels = [
-    SvipLevel(level: 1, unlockPoints: 2940000, unlockUsd: 98, rechargeBonus: 0, unlockedCount: 6, badgeAsset: 'assets/svip/badge1.png'),
-    SvipLevel(level: 2, unlockPoints: 2940000, unlockUsd: 98, rechargeBonus: 0, unlockedCount: 8, badgeAsset: 'assets/svip/badge2.png'),
-    SvipLevel(level: 3, unlockPoints: 17640000, unlockUsd: 588, rechargeBonus: 6, dailyGiftM: 100, mondayTreasure: '50.0M', unlockedCount: 14, badgeAsset: 'assets/svip/badge3.png'),
-    SvipLevel(level: 4, unlockPoints: 74640000, unlockUsd: 2488, rechargeBonus: 12, dailyGiftM: 150, mondayTreasure: '80.0M', unlockedCount: 17, badgeAsset: 'assets/svip/badge4.png'),
-    SvipLevel(level: 5, unlockPoints: 179640000, unlockUsd: 5988, rechargeBonus: 18, dailyGiftM: 200, mondayTreasure: '100.0M', unlockedCount: 21, badgeAsset: 'assets/svip/badge5.png'),
-    SvipLevel(level: 6, unlockPoints: 419640000, unlockUsd: 13988, rechargeBonus: 24, dailyGiftM: 250, mondayTreasure: '200.0M', unlockedCount: 23, badgeAsset: 'assets/svip/badge6.png'),
-    SvipLevel(level: 7, unlockPoints: 839640000, unlockUsd: 27988, rechargeBonus: 30, dailyGiftM: 300, mondayTreasure: '300.0M', unlockedCount: 27, badgeAsset: 'assets/svip/badge7.png'),
-    SvipLevel(level: 8, unlockPoints: 1799640000, unlockUsd: 59988, rechargeBonus: 40, dailyGiftM: 350, mondayTreasure: '500.0M', unlockedCount: 30, badgeAsset: 'assets/svip/badge8.png'),
-    SvipLevel(level: 9, unlockPoints: 2999640000, unlockUsd: 99988, rechargeBonus: 50, dailyGiftM: 400, mondayTreasure: '800.0M', unlockedCount: 31, badgeAsset: 'assets/svip/badge9.png'),
-    SvipLevel(level: 10, unlockPoints: 4499640000, unlockUsd: 149988, rechargeBonus: 60, dailyGiftM: 450, mondayTreasure: '1.0B', unlockedCount: 31, badgeAsset: 'assets/svip/badge10.png'),
+    SvipLevel(level: 1, unlockPoints: 360000, unlockUsd: 12, rechargeBonus: 0, unlockedCount: 6, badgeAsset: 'assets/svip/badge1.png'),
+    SvipLevel(level: 2, unlockPoints: 3300000, unlockUsd: 110, rechargeBonus: 0, unlockedCount: 8, badgeAsset: 'assets/svip/badge2.png'),
+    SvipLevel(level: 3, unlockPoints: 18000000, unlockUsd: 600, rechargeBonus: 6, dailyGiftM: 100, mondayTreasure: '50.0M', unlockedCount: 14, badgeAsset: 'assets/svip/badge3.png'),
+    SvipLevel(level: 4, unlockPoints: 75000000, unlockUsd: 2500, rechargeBonus: 12, dailyGiftM: 150, mondayTreasure: '80.0M', unlockedCount: 17, badgeAsset: 'assets/svip/badge4.png'),
+    SvipLevel(level: 5, unlockPoints: 180000000, unlockUsd: 6000, rechargeBonus: 18, dailyGiftM: 200, mondayTreasure: '100.0M', unlockedCount: 21, badgeAsset: 'assets/svip/badge5.png'),
+    SvipLevel(level: 6, unlockPoints: 420000000, unlockUsd: 14000, rechargeBonus: 24, dailyGiftM: 250, mondayTreasure: '200.0M', unlockedCount: 23, badgeAsset: 'assets/svip/badge6.png'),
+    SvipLevel(level: 7, unlockPoints: 840000000, unlockUsd: 28000, rechargeBonus: 30, dailyGiftM: 300, mondayTreasure: '300.0M', unlockedCount: 27, badgeAsset: 'assets/svip/badge7.png'),
+    SvipLevel(level: 8, unlockPoints: 1800000000, unlockUsd: 60000, rechargeBonus: 40, dailyGiftM: 350, mondayTreasure: '500.0M', unlockedCount: 30, badgeAsset: 'assets/svip/badge8.png'),
+    SvipLevel(level: 9, unlockPoints: 3000000000, unlockUsd: 100000, rechargeBonus: 50, dailyGiftM: 400, mondayTreasure: '800.0M', unlockedCount: 31, badgeAsset: 'assets/svip/badge9.png'),
+    SvipLevel(level: 10, unlockPoints: 4500000000, unlockUsd: 150000, rechargeBonus: 60, dailyGiftM: 450, mondayTreasure: '1.0B', unlockedCount: 31, badgeAsset: 'assets/svip/badge10.png'),
   ];
 
   @override
