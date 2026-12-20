@@ -122,8 +122,17 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                 ),
                 child: Column(
                   children: [
-                    _buildTopBar(),
-                    _buildTabs(),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.35),
+                      ),
+                      child: Column(
+                        children: [
+                          _buildTopBar(),
+                          _buildTabs(),
+                        ],
+                      ),
+                    ),
                     _buildHero(lvl),
                   ],
                 ),
