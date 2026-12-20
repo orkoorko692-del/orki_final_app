@@ -53,14 +53,9 @@ class _MeScreenState extends State<MeScreen> {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFB8F1F5),
-              Color(0xFFE8F8FA),
-              Color(0xFFF4FCFD),
-            ],
+          image: const DecorationImage(
+            image: AssetImage('assets/me_icons/me_cover_up.png'),
+            fit: BoxFit.cover,
           ),
         ),
         child: SafeArea(
