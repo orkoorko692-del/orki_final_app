@@ -215,7 +215,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
 
   Widget _buildTabs() {
     return SizedBox(
-      height: 20,
+      height: 35,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: _levels.length,
