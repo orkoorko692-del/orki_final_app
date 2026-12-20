@@ -117,7 +117,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   image: DecorationImage(
                     image: AssetImage('assets/svip_bg_new2.png'),
                     fit: BoxFit.cover,
-                    alignment: Alignment(0.6, -1.0),
+                    alignment: Alignment(0.8, -1.0),
                   ),
                 ),
                 child: Column(
@@ -174,7 +174,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
                 child: Text('More SVIP privileges will be available in the future',
-                    style: TextStyle(color: Colors.white38, fontSize: 11, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                    style: TextStyle(color: Colors.white38, fontSize: 11, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
               ),
             ],
           ),
@@ -200,7 +200,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                   colors: [Color(0xFFFFD700), Color(0xFFFFA500)],
                 ).createShader(bounds),
                 child: const Text('SVIP',
-                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
               ),
             ),
           ),
@@ -234,7 +234,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                       'SVIP${_levels[i].level}',
                       style: TextStyle(
                         color: selected ? const Color(0xFFFFD700) : Colors.white54,
-                        fontSize: 12,
+                        fontSize: 15,
                         fontWeight: selected ? FontWeight.bold : FontWeight.w500,
                       ),
                     ),
@@ -289,11 +289,11 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                         colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
                       ).createShader(bounds),
                       child: Text('SVIP${lvl.level}',
-                          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
                     ),
                     const SizedBox(height: 6),
                     Text('${lvl.unlockPoints} points(\$${lvl.unlockUsd}) to unlock SVIP${lvl.level + 1}',
-                        style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                        style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
                     const SizedBox(height: 6),
                     const Icon(Icons.lock_outline, color: Color(0xFFD4A017), size: 16),
                     const SizedBox(height: 8),
@@ -312,9 +312,9 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                    const Text('Settlement Date: 2027/01/27 01:00', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
                     const SizedBox(height: 4),
-                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                    const Text('360,000 points(\$12) to keep level', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
                   ],
                 ),
                 ),
@@ -419,7 +419,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             boxShadow: [BoxShadow(color: const Color(0xFFFFD700).withOpacity(0.4), blurRadius: 10)],
           ),
           child: Center(
-            child: Text('${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+            child: Text('${lvl.level}', style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
           ),
         );
       },
@@ -484,9 +484,9 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                Text(title, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
                 const SizedBox(height: 4),
-                Text(subtitle, style: const TextStyle(color: Colors.white54, fontSize: 10, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+                Text(subtitle, style: const TextStyle(color: Colors.white54, fontSize: 10, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
               ],
             ),
           ),
@@ -516,7 +516,7 @@ class _SvipPageState extends State<SvipPage> with SingleTickerProviderStateMixin
         ),
         const SizedBox(height: 6),
         Text('(${lvl.unlockedCount}/${_privileges.length})',
-            style: const TextStyle(color: Colors.white54, fontSize: 10, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))])),
+            style: const TextStyle(color: Colors.white54, fontSize: 10, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))])),
         const SizedBox(height: 10),
         GridView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -788,7 +788,7 @@ class _ShimmerText extends StatelessWidget {
           color: Colors.white,
           fontSize: 12,
           fontWeight: FontWeight.bold,
-          shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))],
+          shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))],
         ),
       ),
     );
@@ -838,7 +838,7 @@ class _SvipBadgePainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: '$level',
-        style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 6, offset: Offset(0, 1))]),
+        style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w900, shadows: [const Shadow(color: Colors.black, blurRadius: 10, offset: Offset(0, 2))]),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
