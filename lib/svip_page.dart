@@ -660,7 +660,35 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
             ],
           );
         },
-        child: _BrightImage(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, badgeChild) {
+            final tt = _controller.value;
+            final double mp = tt < 0.65
+                ? Curves.easeInOut.transform(tt / 0.65)
+                : 1.0 - Curves.easeInOut.transform((tt - 0.65) / 0.35);
+            final g = (mp < 0.15) ? (1.0 - mp / 0.15) : 0.0;
+            if (g <= 0.01) return badgeChild!;
+            final pr = 1.0 - g;
+            return ShaderMask(
+              blendMode: BlendMode.srcATop,
+              shaderCallback: (bounds) {
+                return LinearGradient(
+                  begin: Alignment(0, 1.0 - pr * 1.6),
+                  end: Alignment(0, 1.6 - pr * 1.6),
+                  colors: [
+                    Colors.transparent,
+                    Colors.white.withOpacity(0.75 * g),
+                    Colors.white.withOpacity(0.9 * g),
+                    Colors.transparent,
+                  ],
+                  stops: const [0.0, 0.4, 0.6, 1.0],
+                ).createShader(bounds);
+              },
+              child: badgeChild,
+            );
+          },
+          child: _BrightImage(
           widget.asset,
           width: widget.size,
           height: widget.size,
@@ -670,6 +698,7 @@ class _FloatingBadgeWithCircleState extends State<_FloatingBadgeWithCircle> with
               child: const SizedBox.expand(),
             );
           },
+        ),
         ),
       ),
     ),
