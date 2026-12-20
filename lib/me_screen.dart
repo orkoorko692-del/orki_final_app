@@ -173,6 +173,9 @@ class _MeScreenState extends State<MeScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const SvipPage()));
             }),
                               _buildDivider(),
+                              _buildMenuItem(Icons.workspace_premium_outlined, 'Aristocracy', onTap: () {
+                                // TODO: navigate to Aristocracy page
+                              }),
                               _buildMenuItem(Icons.favorite_border_rounded, 'CP', onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const CpPage()));
             }),
