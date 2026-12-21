@@ -4,7 +4,8 @@ import 'orki_sm_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:math';
 import 'local_service.dart';
-import 'room_screen.dart'; // রুমের ভেতরের পেজ (পরের ধাপে বানাবো)
+import 'room_screen.dart';
+import 'create_room_screen.dart'; // রুমের ভেতরের পেজ (পরের ধাপে বানাবো)
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -19,30 +20,24 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isCreating = false;
 
   // নতুন রুম তৈরি করার ফাংশন
+  // নতুন রুম তৈরির ফাংশন
   Future<void> _createNewRoom() async {
     if (_isCreating) return;
     setState(() => _isCreating = true);
 
     try {
-      // অফলাইন: র্যান্ডম রুম আইডি/নাম তৈরি করে সরাসরি রুমে ঢুকি
-      int roomNumber = Random().nextInt(90000000) + 10000000;
-      String roomName = roomNumber.toString();
-
-      if (mounted) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => RoomScreen(
-              roomId: roomName,
-              roomName: roomName,
-              isHost: true,
-            ),
-          ),
-        );
-      }
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const CreateRoomScreen(),
+        ),
+      );
+      if (mounted) setState(() {});
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('রুম তৈরি করতে সমস্যা: $e')));
+      }
     } finally {
       if (mounted) setState(() => _isCreating = false);
     }
@@ -171,26 +166,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // সার্ভার থেকে ডেটা আনার ফাংশন (আপাতত ডেমো ডেটা, পরে সার্ভার থেকে আসবে)
   Future<List<Map<String, dynamic>>> _fetchRooms(String type) async {
-    // আপাতত কিছু ডামি ডেটা দেখাচ্ছি, যাতে ডিজাইনটা বুঝতে পারো
-    await Future.delayed(const Duration(seconds: 1)); // লোডিং এফেক্ট
-    return [
-      {
-        'id': '1',
-        'name': 'Chai Time Adda',
-        'image': 'assets/icon_fruity.png', // ডেমো ছবি
-        'description': 'Welcome to join my party!',
-        'listeners': 1918,
-        'is_locked': false,
-      },
-      {
-        'id': '2',
-        'name': 'Gaming Zone',
-        'image': 'assets/icon_animals.png',
-        'description': "Let's play games together",
-        'listeners': 736,
-        'is_locked': true,
-      },
-    ];
+    try {
+      final data = await Supabase.instance.client
+          .from('rooms')
+          .select()
+          .eq('is_active', true)
+          .order('created_at', ascending: false);
+      return List<Map<String, dynamic>>.from(data);
+    } catch (e) {
+      print('Error fetching rooms: $e');
+      return [];
+    }
   }
 
   // রুমের কার্ড ডিজাইন (আপনার দেওয়া স্ক্রিনশটের মতো)
@@ -224,7 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset(
-                    room['image'],
+                    room['cover_image'],
                     width: 70,
                     height: 70,
                     fit: BoxFit.cover,
@@ -279,7 +265,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const Icon(Icons.graphic_eq, color: Colors.greenAccent, size: 20),
                 const SizedBox(height: 5),
                 Text(
-                  '${room['listeners']}',
+                  '${room['listeners_count']}',
                   style: const TextStyle(color: Colors.greenAccent, fontSize: 12, fontWeight: FontWeight.bold),
                 ),
               ],
