@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'user_profile_page.dart';
 import 'wallet_page.dart';
 import 'level_page.dart';
 import 'svip_page.dart';
@@ -75,13 +76,21 @@ class _MeScreenState extends State<MeScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Row(
                             children: [
-                              CircleAvatar(
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (_) => const UserProfilePage()),
+                                  );
+                                },
+                                child: CircleAvatar(
                                 radius: 34,
                                 backgroundColor: Colors.orange,
                                 backgroundImage: avatarUrl != null ? NetworkImage(avatarUrl) : null,
                                 child: avatarUrl == null
                                     ? const Icon(Icons.person, size: 34, color: Colors.white)
                                     : null,
+                              ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
