@@ -46,6 +46,8 @@ jobs:
           EOF
       - name: Debug key.properties and keystore
         run: |
+          echo "=== base64 length ==="
+          echo -n "${{ secrets.KEYSTORE_BASE64 }}" | wc -c
           echo "=== key.properties ==="
           cat android/key.properties || echo "NOT FOUND"
           echo "=== keystore file ==="
