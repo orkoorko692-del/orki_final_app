@@ -138,7 +138,7 @@ class _CreateRoomScreenState extends State<CreateRoomScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.purpleAccent.withValues(alpha: 0.4), width: 2),
+                    border: Border.all(color: Colors.purpleAccent.withOpacity(0.4), width: 2),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(14),
