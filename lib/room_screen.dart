@@ -82,6 +82,15 @@ void _cleanRoomMessages(BuildContext context) {
     super.initState();
     _fetchMicCount();
     _saveToHistory();
+    _joinRoomAsMember();
+    _fetchRoomVisitorsAndMembers();
+    _setupVisitorRealtime();
+  }
+
+  @override
+  void dispose() {
+    _visitorChannel?.unsubscribe();
+    super.dispose();
   }
 
   Future<void> _fetchMicCount() async {
@@ -132,6 +141,197 @@ void _cleanRoomMessages(BuildContext context) {
 
   bool _isOnMic = false;
   int _micCount = 5;
+
+  // === Visitor & Active Member state ===
+  int _visitorCount = 0;
+  List<Map<String, dynamic>> _visitorUsers = [];
+  List<Map<String, dynamic>> _activeMembers = [];
+  RealtimeChannel? _visitorChannel;
+
+  // রুমে ঢুকলে member হিসেবে join করা (ইতিমধ্যে থাকলে ignore)
+  Future<void> _joinRoomAsMember() async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return;
+    try {
+      final existing = await Supabase.instance.client
+          .from('room_members')
+          .select('id')
+          .eq('user_id', userId)
+          .eq('room_id', widget.roomId)
+          .maybeSingle();
+      if (existing == null) {
+        await Supabase.instance.client.from('room_members').insert({
+          'user_id': userId,
+          'room_id': widget.roomId,
+          'role': widget.isHost ? 'owner' : 'member',
+          'joined_at': DateTime.now().toIso8601String(),
+        });
+      }
+    } catch (e) {
+      print('Join room error: $e');
+    }
+  }
+
+  // Visitor count (room_history) + Active members এর avatar (room_members) একসাথে আনা
+  Future<void> _fetchRoomVisitorsAndMembers() async {
+    try {
+      // ১. মোট ভিজিটর (room_history থেকে unique user_id)
+      final history = await Supabase.instance.client
+          .from('room_history')
+          .select('user_id, visited_at')
+          .eq('room_id', widget.roomId)
+          .order('visited_at', ascending: false);
+
+      final visitorIds = (history as List)
+          .map((h) => h['user_id'])
+          .whereType<String>()
+          .toSet()
+          .toList();
+
+      List<Map<String, dynamic>> visitorUsers = [];
+      if (visitorIds.isNotEmpty) {
+        final users = await Supabase.instance.client
+            .from('users')
+            .select('id, name, avatar_url')
+            .inFilter('id', visitorIds);
+        visitorUsers = List<Map<String, dynamic>>.from(users);
+      }
+
+      // ২. একটিভ মেম্বার (room_members থেকে)
+      final members = await Supabase.instance.client
+          .from('room_members')
+          .select('user_id')
+          .eq('room_id', widget.roomId);
+
+      final memberIds = (members as List)
+          .map((m) => m['user_id'])
+          .whereType<String>()
+          .toSet()
+          .toList();
+
+      List<Map<String, dynamic>> activeUsers = [];
+      if (memberIds.isNotEmpty) {
+        final users = await Supabase.instance.client
+            .from('users')
+            .select('id, name, avatar_url')
+            .inFilter('id', memberIds);
+        activeUsers = List<Map<String, dynamic>>.from(users);
+      }
+
+      if (mounted) {
+        setState(() {
+          _visitorCount = visitorIds.length;
+          _visitorUsers = visitorUsers;
+          _activeMembers = activeUsers;
+        });
+      }
+    } catch (e) {
+      print('Error fetching visitors/members: $e');
+    }
+  }
+
+  // রিয়েল-টাইম আপডেট (room_history ও room_members এ পরিবর্তন এলে)
+  void _setupVisitorRealtime() {
+    try {
+      _visitorChannel = Supabase.instance.client
+          .channel('room_visitors_${widget.roomId}')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'room_history',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'room_id',
+              value: widget.roomId,
+            ),
+            callback: (payload) {
+              _fetchRoomVisitorsAndMembers();
+            },
+          )
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'room_members',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'room_id',
+              value: widget.roomId,
+            ),
+            callback: (payload) {
+              _fetchRoomVisitorsAndMembers();
+            },
+          )
+          .subscribe();
+    } catch (e) {
+      print('Realtime setup error: $e');
+    }
+  }
+
+  // Visitor count এ ট্যাপ করলে সব ভিজিটরের লিস্ট দেখাবে
+  void _showVisitorsSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF1A1A2E),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => Container(
+        height: 420,
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.people, color: Colors.greenAccent),
+                const SizedBox(width: 8),
+                Text(
+                  'Room Visitors ($_visitorCount)',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: _visitorUsers.isEmpty
+                  ? const Center(
+                      child: Text('No visitors yet',
+                          style: TextStyle(color: Colors.grey)),
+                    )
+                  : ListView.builder(
+                      itemCount: _visitorUsers.length,
+                      itemBuilder: (_, i) {
+                        final v = _visitorUsers[i];
+                        final hasAvatar =
+                            (v['avatar_url'] ?? '').toString().startsWith('http');
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: Colors.white.withOpacity(0.2),
+                            backgroundImage:
+                                hasAvatar ? NetworkImage(v['avatar_url']) : null,
+                            child: hasAvatar
+                                ? null
+                                : const Icon(Icons.person, color: Colors.white),
+                          ),
+                          title: Text(v['name'] ?? 'User',
+                              style: const TextStyle(color: Colors.white)),
+                          subtitle: Text('ID: ${v['id'].toString()}',
+                              style: const TextStyle(
+                                  color: Colors.grey, fontSize: 11),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   void _showEmojiMenu(BuildContext context) {
     showModalBottomSheet(
@@ -398,23 +598,84 @@ void _cleanRoomMessages(BuildContext context) {
                           ),
                         ],
                       ),
-                      Row(
-                        children: [
-                          const Icon(Icons.people, color: Colors.greenAccent, size: 20),
-                          const SizedBox(width: 5),
-                          const Text('241', style: TextStyle(color: Colors.white, fontSize: 16)),
-                          const Spacer(),
-                          CircleAvatar(
-                            backgroundColor: Colors.white.withOpacity(0.2),
-                            radius: 18,
-                            child: IconButton(
-                              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 20),
-                              onPressed: () => _showRoomMenu(context),
-                              padding: EdgeInsets.zero,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            CircleAvatar(
+                              backgroundColor: Colors.white.withOpacity(0.2),
+                              radius: 16,
+                              child: IconButton(
+                                icon: const Icon(Icons.keyboard_arrow_up,
+                                    color: Colors.white, size: 18),
+                                onPressed: () => _showRoomMenu(context),
+                                padding: EdgeInsets.zero,
+                              ),
                             ),
-                          ),
-                        ],
-                      )
+                            const SizedBox(height: 6),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (_activeMembers.isNotEmpty)
+                                  Container(
+                                    height: 32,
+                                    constraints: const BoxConstraints(maxWidth: 42),
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: _activeMembers.length,
+                                      itemBuilder: (context, i) {
+                                        final m = _activeMembers[i];
+                                        final hasAvatar = (m['avatar_url'] ?? '')
+                                            .toString()
+                                            .startsWith('http');
+                                        return Padding(
+                                          padding: const EdgeInsets.only(right: 4),
+                                          child: CircleAvatar(
+                                            radius: 14,
+                                            backgroundColor:
+                                                Colors.white.withOpacity(0.2),
+                                            backgroundImage: hasAvatar
+                                                ? NetworkImage(m['avatar_url'])
+                                                : null,
+                                            child: hasAvatar
+                                                ? null
+                                                : const Icon(Icons.person,
+                                                    size: 14, color: Colors.white),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                const SizedBox(width: 6),
+                                GestureDetector(
+                                  onTap: () => _showVisitorsSheet(context),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.25),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(Icons.graphic_eq,
+                                            color: Colors.greenAccent, size: 16),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          '$_visitorCount',
+                                          style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        )
                     ],
                   ),
                 ),
