@@ -247,17 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           style: const TextStyle(color: Colors.black87, fontSize: 16, fontWeight: FontWeight.bold),
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: Colors.purpleAccent,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Text(
-                          'HOST',
-                          style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
-                        ),
-                      ),
+
                     ],
                   ),
                   const SizedBox(height: 5),
@@ -350,7 +340,11 @@ class _HomeScreenState extends State<HomeScreen> {
             .select()
             .inFilter('id', roomIds)
             .eq('is_active', true);
-        return List<Map<String, dynamic>>.from(rooms);
+        // Filter out own rooms (host_id == userId)
+        final filtered = List<Map<String, dynamic>>.from(rooms)
+            .where((r) => r['host_id'] != userId)
+            .toList();
+        return filtered;
       } else if (type == 'follow') {
         // Follow: followed_rooms from user
         final follows = await Supabase.instance.client
@@ -366,7 +360,7 @@ class _HomeScreenState extends State<HomeScreen> {
             .select()
             .inFilter('id', roomIds)
             .eq('is_active', true);
-        return List<Map<String, dynamic>>.from(rooms);
+          return List<Map<String, dynamic>>.from(rooms);
       } else if (type == 'joined') {
         // Joined: room_members from user (member/admin/manager)
         final members = await Supabase.instance.client
