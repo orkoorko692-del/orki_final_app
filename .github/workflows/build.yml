@@ -15,6 +15,63 @@ jobs:
           channel: 'stable'
       - run: flutter create --platforms=android .
       - run: flutter pub get
+      - name: Decode keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+      - name: Create key.properties
+        run: |
+          cat > android/key.properties << EOF
+          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          storeFile=upload-keystore.jks
+          EOF
+      - name: Configure signing in build.gradle
+        run: |
+          python3 - << 'PYEOF2'
+          import re
+          p = 'android/app/build.gradle'
+          with open(p, 'r') as f:
+              c = f.read()
+
+          # 1. signingConfigs যোগ করি android {} ব্লকের ভেতরে
+          if 'signingConfigs' not in c:
+              c = c.replace(
+                  'android {',
+                  '''android {
+              signingConfigs {
+                  release {
+                      keyAlias = keystoreProperties['keyAlias']
+                      keyPassword = keystoreProperties['keyPassword']
+                      storeFile = file(keystoreProperties['storeFile'])
+                      storePassword = keystoreProperties['storePassword']
+                  }
+              }'''
+              )
+
+          # 2. keystoreProperties লোড করি ফাইলের শুরুতে
+          if 'keystoreProperties' not in c:
+              c = c.replace(
+                  'def flutterRoot',
+                  '''def keystoreProperties = new Properties()
+          def keystorePropertiesFile = rootProject.file('key.properties')
+          if (keystorePropertiesFile.exists()) {
+              keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+          }
+
+          def flutterRoot'''
+              )
+
+          # 3. buildTypes এ release-এ signingConfig সেট করি
+          c = c.replace(
+              'signingConfig signingConfigs.debug',
+              'signingConfig signingConfigs.release'
+          )
+
+          with open(p, 'w') as f:
+              f.write(c)
+          print("build.gradle signing config applied")
+          PYEOF2
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
