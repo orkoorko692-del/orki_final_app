@@ -49,17 +49,17 @@ jobs:
               buildTypes {'''
               )
 
-          # 2. keystoreProperties লোড করি ফাইলের শুরুতে
-          if 'keystoreProperties' not in c:
+          # 2. keystoreProperties লোড করি android {} ব্লকের ঠিক আগে
+          if 'def keystoreProperties' not in c:
               c = c.replace(
-                  'def flutterRoot',
+                  'android {',
                   '''def keystoreProperties = new Properties()
           def keystorePropertiesFile = rootProject.file('key.properties')
           if (keystorePropertiesFile.exists()) {
               keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
           }
 
-          def flutterRoot'''
+          android {'''
               )
 
           # 3. buildTypes এ release-এ signingConfig সেট করি
