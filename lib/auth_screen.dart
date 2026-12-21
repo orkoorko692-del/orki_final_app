@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'local_service.dart';
 import 'main_screen.dart';
 
 class AuthScreen extends StatelessWidget {
@@ -32,6 +33,10 @@ class AuthScreen extends StatelessWidget {
         idToken: idToken,
         accessToken: accessToken,
       );
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId != null) {
+        await LocalService.saveData('user_id', userId);
+      }
       if (context.mounted) {
         _enterApp(context);
       }
