@@ -1,0 +1,20 @@
+[33m2b680dc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Restore svip_page.dart to working Build #486 state (db7b326)
+[33mc994ad9[m SVIP: remove decorative red/gold stage bar from all levels
+[33mdb7b326[m SVIP: badge larger, progress bar 55% width, bigger red/gold decorative stage, more gap before Exclusive Privileges
+[33m24f0c76[m SVIP: all sizes reduced to match compact premium design
+[33m5d21118[m Revert "SVIP: add purple premium background image"
+[33m3d2a3a6[m SVIP: add purple premium background image
+[33m3b54309[m SVIP: remove const from Expanded with ShaderMask
+[33m15f9ede[m Orki S/M: white background with purple header
+[33m91235f4[m Fix image_picker version for Dart 3.3.0 + add Orki S/M page
+[33mc9ed7c1[m Add Orki S/M feed page + user profile + home tab integration
+[33m6f672b2[m Add missing wallet_page.dart
+[33m17cb2c2[m Home: rename News tab to Orki S/M
+[33m265f07f[m Wallet: Golds/Diamonds tabs, 5 packs (3M per $1, no commas), purple theme
+[33m003e2ba[m Level: 3 tabs (Wealth/Charm/Active), auto level-up from points, privileges, how-to-update (purple theme)
+[33m27e7a76[m SVIP: 10 levels with tabs, exclusive privileges, 31 privileges, gifts, animated badge (purple theme)
+[33mca2fcca[m CP: hero section, Couple Shop (Proposal), Comment tab, Blessing + Gift box (purple shining theme)
+[33m3cd6395[m Invite Friends: purple/violet shining scrollable page with treasure, tasks, rank
+[33m4916055[m Medal: all 3 tabs (Honor Medal, Room Medal, Honor Title) with custom animated painters
+[33mf09d26d[m Backpack: all 5 tabs, all items with prices, animated placeholders
+[33m697c7c9[m Settings: all 14 options implemented (Account, BlockedList, Invitation, About, toggles, level dialog, switch/logout)
