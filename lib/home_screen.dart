@@ -2,10 +2,9 @@ import 'popular_screen.dart';
 import 'package:flutter/material.dart';
 import 'orki_sm_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'dart:math';
 import 'local_service.dart';
 import 'room_screen.dart';
-import 'create_room_screen.dart'; // রুমের ভেতরের পেজ (পরের ধাপে বানাবো)
+import 'create_room_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -18,25 +17,57 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedTab = 0;
   final _supabase = Supabase.instance.client;
   bool _isCreating = false;
+  Map<String, dynamic>? _myRoom;
+  bool _loadingMyRoom = true;
 
-  // নতুন রুম তৈরি করার ফাংশন
-  // নতুন রুম তৈরির ফাংশন
+  @override
+  void initState() {
+    super.initState();
+    _fetchMyRoom();
+  }
+
+  Future<void> _fetchMyRoom() async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) {
+      if (mounted) setState(() => _loadingMyRoom = false);
+      return;
+    }
+    try {
+      final data = await Supabase.instance.client
+          .from('rooms')
+          .select()
+          .eq('host_id', userId)
+          .eq('is_active', true)
+          .order('created_at', ascending: false)
+          .limit(1)
+          .maybeSingle();
+      if (mounted) {
+        setState(() {
+          _myRoom = data;
+          _loadingMyRoom = false;
+        });
+      }
+    } catch (e) {
+      print('Error fetching my room: $e');
+      if (mounted) setState(() => _loadingMyRoom = false);
+    }
+  }
+
   Future<void> _createNewRoom() async {
     if (_isCreating) return;
     setState(() => _isCreating = true);
-
     try {
       await Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (context) => const CreateRoomScreen(),
-        ),
+        MaterialPageRoute(builder: (context) => const CreateRoomScreen()),
       );
+      await _fetchMyRoom();
       if (mounted) setState(() {});
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('রুম তৈরি করতে সমস্যা: $e')));
+          SnackBar(content: Text('Failed to create room: $e')),
+        );
       }
     } finally {
       if (mounted) setState(() => _isCreating = false);
@@ -55,65 +86,79 @@ class _HomeScreenState extends State<HomeScreen> {
           title: Row(
             children: [
               Text('Mine', style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold)),
-                  SizedBox(width: 15),
-                InkWell(
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const PopularScreen()),
-    );
-  },
-  child: Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-),
-                SizedBox(width: 15),
-                Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-                SizedBox(width: 15),
-                InkWell(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => const OrkiSmPage()),
-                          );
-                        },
-                        child: Text('Orki S/M', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
-                      ),
+              SizedBox(width: 15),
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const PopularScreen()),
+                  );
+                },
+                child: Text('Popular', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+              ),
+              SizedBox(width: 15),
+              Text('Activity', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+              SizedBox(width: 15),
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const OrkiSmPage()),
+                  );
+                },
+                child: Text('Orki S/M', style: TextStyle(color: Colors.grey, fontSize: 18, fontWeight: FontWeight.bold)),
+              ),
             ],
           ),
           actions: [
             IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
-            
           ],
         ),
         body: Column(
           children: [
-            // Create New Room Button
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: GestureDetector(
-                onTap: _createNewRoom,
-                child: Container(
-                  width: double.infinity,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(colors: [Color(0xFF8A2BE2), Color(0xFF4A148C)]),
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [BoxShadow(color: Colors.purple.withOpacity(0.4), blurRadius: 10, spreadRadius: 1)],
-                  ),
-                  child: Center(
-                    child: _isCreating
-                        ? const CircularProgressIndicator(color: Colors.black87)
-                        : const Text(
-                            '+ Create New Room',
-                            style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold),
-                          ),
+            // === MY ROOM SECTION ===
+            if (_loadingMyRoom)
+              const Padding(
+                padding: EdgeInsets.all(20),
+                child: Center(child: CircularProgressIndicator(color: Colors.purpleAccent)),
+              )
+            else if (_myRoom != null)
+              // Own room card (always visible)
+              Padding(
+                padding: const EdgeInsets.all(15),
+                child: _buildMyRoomCard(_myRoom!),
+              )
+            else
+              // Create Room button (only if no own room)
+              Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: GestureDetector(
+                  onTap: _createNewRoom,
+                  child: Container(
+                    width: double.infinity,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(colors: [Color(0xFF8A2BE2), Color(0xFF4A148C)]),
+                      borderRadius: BorderRadius.circular(15),
+                      boxShadow: [BoxShadow(color: Colors.purple.withOpacity(0.4), blurRadius: 10, spreadRadius: 1)],
+                    ),
+                    child: Center(
+                      child: _isCreating
+                          ? const CircularProgressIndicator(color: Colors.black87)
+                          : const Text(
+                              '+ Create New Room',
+                              style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold),
+                            ),
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // Tabs
-            TabBar(onTap: (index) { setState(() { _selectedTab = index; }); },
-              indicator: const BoxDecoration(color: Colors.transparent), indicatorWeight: 0,
+            // === Tabs ===
+            TabBar(
+              onTap: (index) { setState(() { _selectedTab = index; }); },
+              indicator: const BoxDecoration(color: Colors.transparent),
+              indicatorWeight: 0,
               labelColor: Colors.purpleAccent,
               unselectedLabelColor: Colors.grey,
               tabs: [
@@ -123,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
 
-            // Tab Views (Lists)
+            // === Tab Views ===
             Expanded(
               child: TabBarView(
                 children: [
@@ -139,7 +184,119 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // রুমের লিস্ট তৈরি করার ফাংশন
+  // Own room card (host view)
+  Widget _buildMyRoomCard(Map<String, dynamic> room) {
+    return GestureDetector(
+      onTap: () async {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => RoomScreen(
+              roomId: room['id'],
+              roomName: room['name'],
+              isHost: true,
+            ),
+          ),
+        );
+        await _fetchMyRoom();
+      },
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF5F5F5),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: Colors.purpleAccent.withOpacity(0.3), width: 1),
+        ),
+        child: Row(
+          children: [
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: (room['cover_image'] ?? '').toString().startsWith('http')
+                      ? Image.network(
+                          room['cover_image'],
+                          width: 70, height: 70, fit: BoxFit.cover,
+                          errorBuilder: (c, e, s) => Container(
+                            width: 70, height: 70, color: Colors.grey[300],
+                            child: const Icon(Icons.image, color: Colors.black87),
+                          ),
+                        )
+                      : Container(
+                          width: 70, height: 70, color: Colors.grey[300],
+                          child: const Icon(Icons.image, color: Colors.black87),
+                        ),
+                ),
+                if (room['is_locked'] == true)
+                  const Positioned(
+                    bottom: 0, right: 0,
+                    child: Icon(Icons.lock, color: Colors.amber, size: 20),
+                  ),
+              ],
+            ),
+            const SizedBox(width: 15),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          room['name'] ?? '',
+                          style: const TextStyle(color: Colors.black87, fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.purpleAccent,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text(
+                          'HOST',
+                          style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    children: [
+                      const Text('BD ', style: TextStyle(fontSize: 14)),
+                      const Icon(Icons.military_tech, color: Colors.amber, size: 16),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          room['description'] ?? '',
+                          style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Column(
+              children: [
+                const Icon(Icons.graphic_eq, color: Colors.greenAccent, size: 20),
+                const SizedBox(height: 5),
+                Text(
+                  '${room['listeners_count'] ?? 0}',
+                  style: const TextStyle(color: Colors.greenAccent, fontSize: 12, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Room list based on tab
   Widget _buildRoomList(String type) {
     return FutureBuilder<List<Map<String, dynamic>>>(
       future: _fetchRooms(type),
@@ -152,39 +309,93 @@ class _HomeScreenState extends State<HomeScreen> {
         }
 
         final rooms = snapshot.data!;
-        return ListView.builder(
-          padding: const EdgeInsets.all(15),
-          itemCount: rooms.length,
-          itemBuilder: (context, index) {
-            var room = rooms[index];
-            return _buildRoomCard(room);
+        return RefreshIndicator(
+          onRefresh: () async {
+            await _fetchMyRoom();
+            setState(() {});
           },
+          child: ListView.builder(
+            padding: const EdgeInsets.all(15),
+            itemCount: rooms.length,
+            itemBuilder: (context, index) {
+              final room = rooms[index];
+              return _buildRoomCard(room);
+            },
+          ),
         );
       },
     );
   }
 
-  // সার্ভার থেকে ডেটা আনার ফাংশন (আপাতত ডেমো ডেটা, পরে সার্ভার থেকে আসবে)
+  // Fetch rooms based on tab type
   Future<List<Map<String, dynamic>>> _fetchRooms(String type) async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return [];
+
     try {
-      final data = await Supabase.instance.client
-          .from('rooms')
-          .select()
-          .eq('is_active', true)
-          .order('created_at', ascending: false);
-      return List<Map<String, dynamic>>.from(data);
+      if (type == 'recently') {
+        // Recently: room_history from user
+        final history = await Supabase.instance.client
+            .from('room_history')
+            .select('room_id, visited_at')
+            .eq('user_id', userId)
+            .order('visited_at', ascending: false)
+            .limit(20);
+
+        final roomIds = (history as List).map((h) => h['room_id']).whereType<String>().toSet().toList();
+        if (roomIds.isEmpty) return [];
+
+        final rooms = await Supabase.instance.client
+            .from('rooms')
+            .select()
+            .inFilter('id', roomIds)
+            .eq('is_active', true);
+        return List<Map<String, dynamic>>.from(rooms);
+      } else if (type == 'follow') {
+        // Follow: followed_rooms from user
+        final follows = await Supabase.instance.client
+            .from('followed_rooms')
+            .select('room_id')
+            .eq('user_id', userId);
+
+        final roomIds = (follows as List).map((f) => f['room_id']).whereType<String>().toSet().toList();
+        if (roomIds.isEmpty) return [];
+
+        final rooms = await Supabase.instance.client
+            .from('rooms')
+            .select()
+            .inFilter('id', roomIds)
+            .eq('is_active', true);
+        return List<Map<String, dynamic>>.from(rooms);
+      } else if (type == 'joined') {
+        // Joined: room_members from user (member/admin/manager)
+        final members = await Supabase.instance.client
+            .from('room_members')
+            .select('room_id')
+            .eq('user_id', userId);
+
+        final roomIds = (members as List).map((m) => m['room_id']).whereType<String>().toSet().toList();
+        if (roomIds.isEmpty) return [];
+
+        final rooms = await Supabase.instance.client
+            .from('rooms')
+            .select()
+            .inFilter('id', roomIds)
+            .eq('is_active', true);
+        return List<Map<String, dynamic>>.from(rooms);
+      }
+      return [];
     } catch (e) {
-      print('Error fetching rooms: $e');
+      print('Error fetching $type rooms: $e');
       return [];
     }
   }
 
-  // রুমের কার্ড ডিজাইন (আপনার দেওয়া স্ক্রিনশটের মতো)
+  // Room card for other users' rooms
   Widget _buildRoomCard(Map<String, dynamic> room) {
     return GestureDetector(
-      onTap: () {
-        // রুমে ক্লিক করলে ভেতরে ঢুকবে
-        Navigator.push(
+      onTap: () async {
+        await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => RoomScreen(
@@ -194,6 +405,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         );
+        await _fetchMyRoom();
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 15),
@@ -204,55 +416,49 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: Row(
           children: [
-            // রুমের প্রোফাইল ছবি
             Stack(
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                      child: (room['cover_image'] ?? '').toString().startsWith('http')
-                          ? Image.network(
-                              room['cover_image'],
-                              width: 70,
-                              height: 70,
-                              fit: BoxFit.cover,
-                              errorBuilder: (c, e, s) => Container(
-                                width: 70, height: 70, color: Colors.grey[300],
-                                child: const Icon(Icons.image, color: Colors.black87),
-                              ),
-                            )
-                          : Container(
-                              width: 70, height: 70, color: Colors.grey[300],
-                              child: const Icon(Icons.image, color: Colors.black87),
-                            ),
+                  child: (room['cover_image'] ?? '').toString().startsWith('http')
+                      ? Image.network(
+                          room['cover_image'],
+                          width: 70, height: 70, fit: BoxFit.cover,
+                          errorBuilder: (c, e, s) => Container(
+                            width: 70, height: 70, color: Colors.grey[300],
+                            child: const Icon(Icons.image, color: Colors.black87),
+                          ),
+                        )
+                      : Container(
+                          width: 70, height: 70, color: Colors.grey[300],
+                          child: const Icon(Icons.image, color: Colors.black87),
+                        ),
                 ),
-                if (room['is_locked'])
+                if (room['is_locked'] == true)
                   const Positioned(
-                    bottom: 0,
-                    right: 0,
+                    bottom: 0, right: 0,
                     child: Icon(Icons.lock, color: Colors.amber, size: 20),
-                  )
+                  ),
               ],
             ),
             const SizedBox(width: 15),
-            
-            // রুমের তথ্য
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    room['name'],
+                    room['name'] ?? '',
                     style: const TextStyle(color: Colors.black87, fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 5),
                   Row(
                     children: [
-                      const Text('🇧🇩 ', style: TextStyle(fontSize: 14)), // ডেমো ফ্ল্যাগ
+                      const Text('BD ', style: TextStyle(fontSize: 14)),
                       const Icon(Icons.military_tech, color: Colors.amber, size: 16),
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(
-                          room['description'],
+                          room['description'] ?? '',
                           style: const TextStyle(color: Colors.grey, fontSize: 12),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -263,14 +469,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            
-            // কতজন শুনছে
+            const SizedBox(width: 10),
             Column(
               children: [
                 const Icon(Icons.graphic_eq, color: Colors.greenAccent, size: 20),
                 const SizedBox(height: 5),
                 Text(
-                  '${room['listeners_count']}',
+                  '${room['listeners_count'] ?? 0}',
                   style: const TextStyle(color: Colors.greenAccent, fontSize: 12, fontWeight: FontWeight.bold),
                 ),
               ],
@@ -284,22 +489,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _shineText(String text, {bool isSelected = false}) {
-    if (!isSelected) {
-      return Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.grey));
-    }
-    return ShaderMask(
-      blendMode: BlendMode.srcIn,
-      shaderCallback: (Rect bounds) {
-        return const LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [Color(0xFF7B1FA2), Color(0xFFE040FB), Color(0xFF7B1FA2)],
-          stops: [0.0, 0.5, 1.0],
-        ).createShader(bounds);
-      },
-      child: Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+    return Text(
+      text,
+      style: TextStyle(
+        color: isSelected ? Colors.purpleAccent : Colors.grey,
+        fontSize: 16,
+        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+      ),
     );
   }
-
 }
-// test

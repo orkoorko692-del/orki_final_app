@@ -81,6 +81,7 @@ void _cleanRoomMessages(BuildContext context) {
   void initState() {
     super.initState();
     _fetchMicCount();
+    _saveToHistory();
   }
 
   Future<void> _fetchMicCount() async {
@@ -99,6 +100,35 @@ void _cleanRoomMessages(BuildContext context) {
       print('Error fetching mic count: $e');
     }
   }
+
+  Future<void> _saveToHistory() async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return;
+    try {
+      final existing = await Supabase.instance.client
+          .from('room_history')
+          .select('id')
+          .eq('user_id', userId)
+          .eq('room_id', widget.roomId)
+          .maybeSingle();
+
+      if (existing != null) {
+        await Supabase.instance.client
+            .from('room_history')
+            .update({'visited_at': DateTime.now().toIso8601String()})
+            .eq('id', existing['id']);
+      } else {
+        await Supabase.instance.client.from('room_history').insert({
+          'user_id': userId,
+          'room_id': widget.roomId,
+          'visited_at': DateTime.now().toIso8601String(),
+        });
+      }
+    } catch (e) {
+      print('History save error: $e');
+    }
+  }
+
 
   bool _isOnMic = false;
   int _micCount = 5;
