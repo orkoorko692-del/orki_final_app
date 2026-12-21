@@ -16,8 +16,22 @@ jobs:
       - run: flutter create --platforms=android .
       - name: Set Kotlin version to 1.8.0
         run: |
-          sed -i 's/id "org.jetbrains.kotlin.android" version "1.6.0" apply false/id "org.jetbrains.kotlin.android" version "1.8.0" apply false/' android/settings.gradle
-          sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.8.0"/' android/build.gradle
+          python3 - << 'KPY'
+          import re
+          # settings.gradle: Kotlin plugin version → 1.8.0
+          p1 = 'android/settings.gradle'
+          with open(p1, 'r') as f: c1 = f.read()
+          c1 = re.sub(r'id "org\.jetbrains\.kotlin\.android" version "[^"]+" apply false',
+                      'id "org.jetbrains.kotlin.android" version "1.8.0" apply false', c1)
+          with open(p1, 'w') as f: f.write(c1)
+          # build.gradle: kotlin_version → 1.8.0
+          p2 = 'android/build.gradle'
+          with open(p2, 'r') as f: c2 = f.read()
+          c2 = re.sub(r"ext\.kotlin_version\s*=\s*['\"][^'\"]+['\"]",
+                      "ext.kotlin_version = '1.8.0'", c2)
+          with open(p2, 'w') as f: f.write(c2)
+          print("Kotlin version set to 1.8.0")
+          KPY
       - run: flutter pub get
       - name: Decode keystore
         run: |
