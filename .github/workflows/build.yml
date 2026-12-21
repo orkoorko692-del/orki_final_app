@@ -34,19 +34,19 @@ jobs:
           with open(p, 'r') as f:
               c = f.read()
 
-          # 1. signingConfigs যোগ করি android {} ব্লকের ভেতরে
-          if 'signingConfigs' not in c:
+          # 1. signingConfigs যোগ করি android {} ব্লকের ভেতরে (buildTypes এর ঠিক আগে)
+          if 'signingConfigs.release' not in c:
               c = c.replace(
-                  'android {',
-                  '''android {
-              signingConfigs {
+                  'buildTypes {',
+                  '''signingConfigs {
                   release {
                       keyAlias = keystoreProperties['keyAlias']
                       keyPassword = keystoreProperties['keyPassword']
                       storeFile = file(keystoreProperties['storeFile'])
                       storePassword = keystoreProperties['storePassword']
                   }
-              }'''
+              }
+              buildTypes {'''
               )
 
           # 2. keystoreProperties লোড করি ফাইলের শুরুতে
