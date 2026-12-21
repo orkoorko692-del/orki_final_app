@@ -1,10 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'main_screen.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({Key? key}) : super(key: key);
 
   // সব বাটনের জন্য একই লজিক — আগের মতোই
+  Future<void> _signInWithGoogle(BuildContext context) async {
+    try {
+      final googleSignIn = GoogleSignIn(
+        serverClientId: '689373936980-fgi20640t23kd37sg8scnv49cmt5din4.apps.googleusercontent.com',
+      );
+      final googleUser = await googleSignIn.signIn();
+      if (googleUser == null) {
+        return;
+      }
+      final googleAuth = await googleUser.authentication;
+      final idToken = googleAuth.idToken;
+      final accessToken = googleAuth.accessToken;
+      if (idToken == null) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Google idToken not found')),
+          );
+        }
+        return;
+      }
+      await Supabase.instance.client.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+        accessToken: accessToken,
+      );
+      if (context.mounted) {
+        _enterApp(context);
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Google Sign-In failed: $e')),
+        );
+      }
+    }
+  }
+
   void _enterApp(BuildContext context) {
     Navigator.pushReplacement(
       context,
@@ -34,7 +73,7 @@ class AuthScreen extends StatelessWidget {
               final w = constraints.maxWidth;
               final h = constraints.maxHeight;
 
-              Widget tapArea({required double top, required double height}) {
+              Widget tapArea({required double top, required double height, VoidCallback? onTap}) {
                 return Positioned(
                   left: w * 0.10,
                   right: w * 0.10,
@@ -42,7 +81,7 @@ class AuthScreen extends StatelessWidget {
                   height: h * height,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => _enterApp(context),
+                    onTap: onTap ?? () => _enterApp(context),
                   ),
                 );
               }
@@ -50,7 +89,7 @@ class AuthScreen extends StatelessWidget {
               return Stack(
                 children: [
                   // Google বাটন (ছবিতে প্রায় ৬৫% থেকে ৭২% উচ্চতায়)
-                  tapArea(top: 0.655, height: 0.075),
+                  tapArea(top: 0.655, height: 0.075, onTap: () => _signInWithGoogle(context)),
                   // Phone বাটন (প্রায় ৭৩% থেকে ৮০%)
                   tapArea(top: 0.735, height: 0.075),
                   // Facebook বাটন (প্রায় ৮১% থেকে ৮৮%)
