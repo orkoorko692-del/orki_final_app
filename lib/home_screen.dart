@@ -209,16 +209,21 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    room['cover_image'],
-                    width: 70,
-                    height: 70,
-                    fit: BoxFit.cover,
-                    errorBuilder: (c, e, s) => Container(
-                      width: 70, height: 70, color: Colors.grey[300],
-                      child: const Icon(Icons.image, color: Colors.black87),
-                    ),
-                  ),
+                      child: (room['cover_image'] ?? '').toString().startsWith('http')
+                          ? Image.network(
+                              room['cover_image'],
+                              width: 70,
+                              height: 70,
+                              fit: BoxFit.cover,
+                              errorBuilder: (c, e, s) => Container(
+                                width: 70, height: 70, color: Colors.grey[300],
+                                child: const Icon(Icons.image, color: Colors.black87),
+                              ),
+                            )
+                          : Container(
+                              width: 70, height: 70, color: Colors.grey[300],
+                              child: const Icon(Icons.image, color: Colors.black87),
+                            ),
                 ),
                 if (room['is_locked'])
                   const Positioned(
