@@ -1,7 +1,113 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'settings_screen.dart';
 
-class RoomDetailsPopup extends StatelessWidget {
-  const RoomDetailsPopup({Key? key}) : super(key: key);
+class RoomDetailsPopup extends StatefulWidget {
+  final String roomId;
+  final bool isHost;
+
+  const RoomDetailsPopup({
+    Key? key,
+    required this.roomId,
+    this.isHost = false,
+  }) : super(key: key);
+
+  @override
+  State<RoomDetailsPopup> createState() => _RoomDetailsPopupState();
+}
+
+class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
+  String _currentUserRole = 'member';
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCurrentUserRole();
+  }
+
+  Future<void> _loadCurrentUserRole() async {
+    try {
+      if (widget.isHost) {
+        if (mounted) {
+          setState(() {
+            _currentUserRole = 'owner';
+            _loading = false;
+          });
+        }
+        return;
+      }
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) {
+        if (mounted) setState(() => _loading = false);
+        return;
+      }
+      final response = await Supabase.instance.client
+          .from('room_members')
+          .select('role')
+          .eq('user_id', userId)
+          .eq('room_id', widget.roomId)
+          .maybeSingle();
+      if (mounted) {
+        setState(() {
+          _currentUserRole = (response != null && response['role'] != null)
+              ? response['role']
+              : 'member';
+          _loading = false;
+        });
+      }
+    } catch (e) {
+      print('Role load error: $e');
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _quitMyRole() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF2A2A2A),
+        title: const Text('Quit my role', style: TextStyle(color: Colors.white)),
+        content: const Text(
+          'Are you sure you want to quit this room?',
+          style: TextStyle(color: Colors.white70),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Quit', style: TextStyle(color: Colors.redAccent)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+      await Supabase.instance.client
+          .from('room_members')
+          .delete()
+          .eq('user_id', userId)
+          .eq('room_id', widget.roomId);
+      if (mounted) {
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('You have left the room')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to quit: $e')),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -161,18 +267,37 @@ class RoomDetailsPopup extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 15),
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.person_off, color: Colors.white),
-                      label: const Text('Quit my role', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.greenAccent.withOpacity(0.8),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      ),
+                    Expanded(
+                      child: _loading
+                          ? const Center(child: CircularProgressIndicator(color: Colors.white))
+                          : (_currentUserRole == 'owner' || _currentUserRole == 'manager')
+                              ? ElevatedButton.icon(
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                                    );
+                                  },
+                                  icon: const Icon(Icons.settings, color: Colors.white),
+                                  label: const Text('Settings', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.blueAccent.withOpacity(0.8),
+                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  ),
+                                )
+                              : ElevatedButton.icon(
+                                  onPressed: _quitMyRole,
+                                  icon: const Icon(Icons.person_off, color: Colors.white),
+                                  label: const Text('Quit my role', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.greenAccent.withOpacity(0.8),
+                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                  ),
+                                ),
                     ),
-                  ),
                 ],
               ),
             )

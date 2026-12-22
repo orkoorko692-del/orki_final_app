@@ -738,7 +738,7 @@ void _cleanRoomMessages(BuildContext context) {
                             onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const RoomDetailsPopup()),
+                      MaterialPageRoute(builder: (context) => RoomDetailsPopup(roomId: widget.roomId, isHost: widget.isHost)),
                     );
                             },
               child: const CircleAvatar(
