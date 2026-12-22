@@ -868,6 +868,7 @@ void _cleanRoomMessages(BuildContext context) {
                 // === মাইক সিট ও চ্যাট এরিয়া (স্ক্রলেবল) ===
                 Expanded(
                   child: SingleChildScrollView(
+                        physics: const NeverScrollableScrollPhysics(),
                     child: Column(
                       children: [
                         const SizedBox(height: 30), // মাইকগুলোকে একটু নিচে নামানোর জন্য
