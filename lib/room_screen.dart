@@ -140,7 +140,9 @@ void _cleanRoomMessages(BuildContext context) {
   }
 
 
-  bool _isOnMic = false;
+  int? _mySeatNumber;   // কোন মাইকে বসেছে (1-20 বা null)
+  String _myName = 'YOU';
+  String _myAvatarUrl = '';
   int _micCount = 5;
 
   // === Role লোড করা ===
@@ -170,23 +172,52 @@ void _cleanRoomMessages(BuildContext context) {
   }
 
   // === মাইক সিটে ট্যাপ করলে ===
-  void _onSeatTap(bool isSeatEmpty) {
-    // মাইক খালি না থাকলে popup দেখাবে না (আগের মতোই)
+  void _onSeatTap(int seatNumber, bool isSeatEmpty) {
     if (!isSeatEmpty) return;
+
+    // যদি এই seat এ নিজে بالفই বসে থাকি → নামব
+    if (_mySeatNumber == seatNumber) {
+      setState(() => _mySeatNumber = null);
+      return;
+    }
 
     // Owner / Admin / Manager হলে popup মেনু
     if (_currentUserRole == 'owner' ||
         _currentUserRole == 'admin' ||
         _currentUserRole == 'manager') {
-      _showSeatOptionsMenu();
+      _showSeatOptionsMenu(seatNumber);
     } else {
       // Member / নতুন ইউজার → সরাসরি মাইকে বসবে
-      setState(() => _isOnMic = true);
+      _takeSeat(seatNumber);
+    }
+  }
+
+  // === মাইকে বসা (আসল প্রোফাইল + নাম লোড) ===
+  Future<void> _takeSeat(int seatNumber) async {
+    setState(() => _mySeatNumber = seatNumber);
+
+    // নিজের নাম + avatar লোড
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+      final user = await Supabase.instance.client
+          .from('users')
+          .select('name, avatar_url')
+          .eq('id', userId)
+          .maybeSingle();
+      if (user != null && mounted) {
+        setState(() {
+          _myName = user['name'] ?? 'YOU';
+          _myAvatarUrl = user['avatar_url'] ?? '';
+        });
+      }
+    } catch (e) {
+      print('Load my profile error: $e');
     }
   }
 
   // === Popup Menu (আপনার ছবির মতো ৫টা অপশন) ===
-  void _showSeatOptionsMenu() {
+  void _showSeatOptionsMenu(int seatNumber) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.white,
@@ -199,7 +230,7 @@ void _cleanRoomMessages(BuildContext context) {
           children: [
             _seatOption('Take the mic', () {
               Navigator.pop(context);
-              setState(() => _isOnMic = true);
+              _takeSeat(seatNumber);
             }),
             _seatOption('Lock the mic', () {
               Navigator.pop(context);
@@ -817,22 +848,30 @@ void _cleanRoomMessages(BuildContext context) {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            _buildSeat(null, '1'), // পিকচার বাদ, শুধু নাম্বার
                             GestureDetector(
-                          onTap: () {
-                            if (_isOnMic) {
-                              setState(() { _isOnMic = false; });
-                            } else {
-                              _onSeatTap(true);
-                            }
-                          },
+                              onTap: () => _onSeatTap(1, true),
                               child: _buildSeat(
-                                _isOnMic ? 'assets/icon_fruity.png' : null,
-                                _isOnMic ? 'YOU' : '2',
-                                isActive: _isOnMic,
+                                _mySeatNumber == 1 ? _myAvatarUrl : null,
+                                _mySeatNumber == 1 ? _myName : '1',
+                                isActive: _mySeatNumber == 1,
                               ),
                             ),
-                            _buildSeat(null, '3'), // পিকচার বাদ, শুধু নাম্বার
+                            GestureDetector(
+                              onTap: () => _onSeatTap(2, true),
+                              child: _buildSeat(
+                                _mySeatNumber == 2 ? _myAvatarUrl : null,
+                                _mySeatNumber == 2 ? _myName : '2',
+                                isActive: _mySeatNumber == 2,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => _onSeatTap(3, true),
+                              child: _buildSeat(
+                                _mySeatNumber == 3 ? _myAvatarUrl : null,
+                                _mySeatNumber == 3 ? _myName : '3',
+                                isActive: _mySeatNumber == 3,
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 15),
@@ -840,8 +879,22 @@ void _cleanRoomMessages(BuildContext context) {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            _buildSeat(null, '4'), // পিকচার বাদ, শুধু নাম্বার
-                            _buildSeat(null, '5'),
+                            GestureDetector(
+                              onTap: () => _onSeatTap(4, true),
+                              child: _buildSeat(
+                                _mySeatNumber == 4 ? _myAvatarUrl : null,
+                                _mySeatNumber == 4 ? _myName : '4',
+                                isActive: _mySeatNumber == 4,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => _onSeatTap(5, true),
+                              child: _buildSeat(
+                                _mySeatNumber == 5 ? _myAvatarUrl : null,
+                                _mySeatNumber == 5 ? _myName : '5',
+                                isActive: _mySeatNumber == 5,
+                              ),
+                            ),
                           ],
                         ),
                         // ভবিষ্যতে এখানে আরও Row যোগ করলে মাইক বাড়বে এবং চ্যাট নিচে নামবে
@@ -889,7 +942,7 @@ void _cleanRoomMessages(BuildContext context) {
                       _buildGlassIcon('assets/room_bottom_volume.png', 26),
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
                       _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { setState(() { _roomMessages.insert(0, msg); }); })); }),
-                      if (_isOnMic)
+                      if (_mySeatNumber != null)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
                       _buildGlassIcon('assets/room_bottom_game.png', 26),
                       _buildGlassIcon('assets/room_bottom_gift.png', 45),
@@ -1018,9 +1071,14 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
-              image: imagePath != null
-                  ? DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover)
-                  : null,
+                    image: (imagePath != null && imagePath.isNotEmpty)
+                        ? DecorationImage(
+                            image: imagePath.startsWith('http')
+                                ? NetworkImage(imagePath) as ImageProvider
+                                : AssetImage(imagePath) as ImageProvider,
+                            fit: BoxFit.cover,
+                          )
+                        : null,
             ),
             child: imagePath == null
                 ? const Icon(Icons.mic_none, color: Colors.white, size: 32)
