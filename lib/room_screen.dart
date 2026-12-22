@@ -85,6 +85,7 @@ void _cleanRoomMessages(BuildContext context) {
     _joinRoomAsMember();
     _fetchRoomVisitorsAndMembers();
     _setupVisitorRealtime();
+    _loadCurrentUserRole();
   }
 
   @override
@@ -141,6 +142,132 @@ void _cleanRoomMessages(BuildContext context) {
 
   bool _isOnMic = false;
   int _micCount = 5;
+
+  // === Role লোড করা ===
+  Future<void> _loadCurrentUserRole() async {
+    try {
+      if (widget.isHost) {
+        if (mounted) setState(() => _currentUserRole = 'owner');
+        return;
+      }
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+      final response = await Supabase.instance.client
+          .from('room_members')
+          .select('role')
+          .eq('user_id', userId)
+          .eq('room_id', widget.roomId)
+          .maybeSingle();
+      if (response != null && response['role'] != null) {
+        if (mounted) setState(() => _currentUserRole = response['role']);
+      } else {
+        if (mounted) setState(() => _currentUserRole = 'member');
+      }
+    } catch (e) {
+      print('Role load error: $e');
+      if (mounted) setState(() => _currentUserRole = 'member');
+    }
+  }
+
+  // === মাইক সিটে ট্যাপ করলে ===
+  void _onSeatTap(bool isSeatEmpty) {
+    // মাইক খালি না থাকলে popup দেখাবে না (আগের মতোই)
+    if (!isSeatEmpty) return;
+
+    // Owner / Admin / Manager হলে popup মেনু
+    if (_currentUserRole == 'owner' ||
+        _currentUserRole == 'admin' ||
+        _currentUserRole == 'manager') {
+      _showSeatOptionsMenu();
+    } else {
+      // Member / নতুন ইউজার → সরাসরি মাইকে বসবে
+      setState(() => _isOnMic = true);
+    }
+  }
+
+  // === Popup Menu (আপনার ছবির মতো ৫টা অপশন) ===
+  void _showSeatOptionsMenu() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _seatOption('Take the mic', () {
+              Navigator.pop(context);
+              setState(() => _isOnMic = true);
+            }),
+            _seatOption('Lock the mic', () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Mic locked')),
+              );
+            }),
+            _seatOption('Close the mic of seat', () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Seat closed')),
+              );
+            }),
+            _seatOption('Invite to the mic', () {
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Invite feature coming soon')),
+              );
+            }),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: InkWell(
+                onTap: () => Navigator.pop(context),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  alignment: Alignment.center,
+                  child: const Text(
+                    'Cancel',
+                    style: TextStyle(
+                        color: Colors.black87,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _seatOption(String label, VoidCallback onTap) {
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE), width: 1)),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          child: Center(
+            child: Text(
+              label,
+              style: const TextStyle(
+                  color: Colors.black87,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   // === Visitor & Active Member state ===
   int _visitorCount = 0;
@@ -692,9 +819,13 @@ void _cleanRoomMessages(BuildContext context) {
                           children: [
                             _buildSeat(null, '1'), // পিকচার বাদ, শুধু নাম্বার
                             GestureDetector(
-                              onTap: () {
-                                setState(() { _isOnMic = !_isOnMic; });
-                              },
+                          onTap: () {
+                            if (_isOnMic) {
+                              setState(() { _isOnMic = false; });
+                            } else {
+                              _onSeatTap(true);
+                            }
+                          },
                               child: _buildSeat(
                                 _isOnMic ? 'assets/icon_fruity.png' : null,
                                 _isOnMic ? 'YOU' : '2',
