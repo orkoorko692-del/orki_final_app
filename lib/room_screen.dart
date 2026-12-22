@@ -603,15 +603,15 @@ void _cleanRoomMessages(BuildContext context) {
                           children: [
                             CircleAvatar(
                               backgroundColor: Colors.white.withOpacity(0.2),
-                              radius: 16,
+                              radius: 14,
                               child: IconButton(
                                 icon: const Icon(Icons.keyboard_arrow_up,
-                                    color: Colors.white, size: 18),
+                                    color: Colors.white, size: 15),
                                 onPressed: () => _showRoomMenu(context),
                                 padding: EdgeInsets.zero,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 4),
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -645,27 +645,27 @@ void _cleanRoomMessages(BuildContext context) {
                                       },
                                     ),
                                   ),
-                                const SizedBox(width: 6),
+                                const SizedBox(width: 4),
                                 GestureDetector(
                                   onTap: () => _showVisitorsSheet(context),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 4),
+                                        horizontal: 5, vertical: 2),
                                     decoration: BoxDecoration(
-                                      color: Colors.black.withOpacity(0.25),
+                                      color: Colors.black.withOpacity(0.15),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         const Icon(Icons.graphic_eq,
-                                            color: Colors.greenAccent, size: 16),
+                                            color: Colors.greenAccent, size: 13),
                                         const SizedBox(width: 4),
                                         Text(
                                           '$_visitorCount',
                                           style: const TextStyle(
                                               color: Colors.white,
-                                              fontSize: 15,
+                                              fontSize: 11,
                                               fontWeight: FontWeight.bold),
                                         ),
                                       ],
