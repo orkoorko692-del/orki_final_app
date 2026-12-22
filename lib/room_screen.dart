@@ -31,6 +31,8 @@ class _RoomScreenState extends State<RoomScreen> {
   final List<String> _roomMessages = [];
   // রোল সিস্টেম: owner / manager / admin / member
   String _currentUserRole = 'owner';
+  String _roomName = '';
+  String _roomCoverImage = '';
   bool _showMusicPlayer = false;
   List<SongModel> _mySongs = [];
   bool _isMusicMinimized = false;
@@ -86,6 +88,7 @@ void _cleanRoomMessages(BuildContext context) {
     _fetchRoomVisitorsAndMembers();
     _setupVisitorRealtime();
     _loadCurrentUserRole();
+    _fetchRoomData();
   }
 
   @override
@@ -168,6 +171,24 @@ void _cleanRoomMessages(BuildContext context) {
     } catch (e) {
       print('Role load error: $e');
       if (mounted) setState(() => _currentUserRole = 'member');
+    }
+  }
+
+  Future<void> _fetchRoomData() async {
+    try {
+      final data = await Supabase.instance.client
+          .from('rooms')
+          .select('name, cover_image')
+          .eq('id', widget.roomId)
+          .maybeSingle();
+      if (data != null && mounted) {
+        setState(() {
+          _roomName = (data['name'] ?? widget.roomName).toString();
+          _roomCoverImage = (data['cover_image'] ?? '').toString();
+        });
+      }
+    } catch (e) {
+      print('Room data error: $e');
     }
   }
 
@@ -741,17 +762,23 @@ void _cleanRoomMessages(BuildContext context) {
                       MaterialPageRoute(builder: (context) => RoomDetailsPopup(roomId: widget.roomId, isHost: widget.isHost)),
                     );
                             },
-              child: const CircleAvatar(
-                              radius: 22,
-                              backgroundImage: AssetImage('assets/icon_fruity.png'),
-                            ),
+                        child: CircleAvatar(
+                          radius: 22,
+                          backgroundColor: Colors.grey[700],
+                          backgroundImage: _roomCoverImage.startsWith('http')
+                              ? NetworkImage(_roomCoverImage) as ImageProvider
+                              : null,
+                          child: !_roomCoverImage.startsWith('http')
+                              ? const Icon(Icons.person, color: Colors.white, size: 22)
+                              : null,
+                        ),
                           ),
                           const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('~ZODIAC~', style: TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
-                              Text('ID: ${widget.roomName}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                              Text(_roomName.isEmpty ? '~ZODIAC~' : _roomName, style: const TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
+                              Text('ID: ${widget.roomId}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
                             ],
                           ),
                         ],

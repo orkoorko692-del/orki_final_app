@@ -19,11 +19,32 @@ class RoomDetailsPopup extends StatefulWidget {
 class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
   String _currentUserRole = 'member';
   bool _loading = true;
+  String _roomName = '';
+  String _roomCoverImage = '';
 
   @override
   void initState() {
     super.initState();
     _loadCurrentUserRole();
+    _fetchRoomData();
+  }
+
+  Future<void> _fetchRoomData() async {
+    try {
+      final data = await Supabase.instance.client
+          .from('rooms')
+          .select('name, cover_image')
+          .eq('id', widget.roomId)
+          .maybeSingle();
+      if (data != null && mounted) {
+        setState(() {
+          _roomName = (data['name'] ?? '').toString();
+          _roomCoverImage = (data['cover_image'] ?? '').toString();
+        });
+      }
+    } catch (e) {
+      print('Room data error: $e');
+    }
   }
 
   Future<void> _loadCurrentUserRole() async {
@@ -129,16 +150,22 @@ class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 30,
-                    backgroundImage: AssetImage('assets/icon_fruity.png'), // আপনার ছবি
+                    backgroundColor: Colors.grey[700],
+                    backgroundImage: _roomCoverImage.startsWith('http')
+                        ? NetworkImage(_roomCoverImage) as ImageProvider
+                        : null,
+                    child: !_roomCoverImage.startsWith('http')
+                        ? const Icon(Icons.person, color: Colors.white, size: 30)
+                        : null,
                   ),
                   const SizedBox(width: 15),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('~ZODIAC~', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                        Text(_roomName.isEmpty ? '~ZODIAC~' : _roomName, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                         const SizedBox(height: 5),
                         Row(
                           children: const [
@@ -148,7 +175,7 @@ class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
                           ],
                         ),
                         const SizedBox(height: 5),
-                        const Text('ID: 56005600', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                        Text('ID: ${widget.roomId}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
                       ],
                     ),
                   ),
