@@ -2,19 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_screen.dart';
+import 'main_screen.dart';
 import 'local_service.dart'; // আপনার লগইন বা শুরু করার স্ক্রিন
-
-Future<void> _seedDemoUser() async {
-  try {
-    if (await LocalService.getData('user_id') == null) {
-      await LocalService.saveData('user_id', '00000000-0000-0000-0000-000000000001');
-      await LocalService.saveData('user_name', 'Demo User');
-      await LocalService.saveData('user_email', 'demo@orki.app');
-    }
-  } catch (e) {
-    print('Seed error: $e');
-  }
-}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +23,6 @@ Future<void> main() async {
     url: 'https://prvldlldkemnzsucxfoj.supabase.co',
     anonKey: 'sb_publishable_eJzjYT9JvZwBpvyIt3VcWg_HOpAYbNW', // এখানে আপনার পাবলিশেবল কী বসানো আছে
   );
-  await _seedDemoUser();
   
   runApp(const MyApp());
 }
@@ -61,7 +49,26 @@ class MyApp extends StatelessWidget {
           ),
         ), // আপনার প্রিমিয়াম কালার
       ),
-      home: const AuthScreen(), // অ্যাপ ওপেন হলেই লগইন পেজ আসবে
+      home: FutureBuilder<String?>(
+        future: LocalService.getData('user_id'),
+        builder: (context, snapshot) {
+          // Loading
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              backgroundColor: Color(0xFF0A0A1A),
+              body: Center(
+                child: CircularProgressIndicator(color: Colors.purpleAccent),
+              ),
+            );
+          }
+          // user_id আছে → সরাসরি MainScreen
+          if (snapshot.hasData && snapshot.data != null && snapshot.data!.isNotEmpty) {
+            return const MainScreen();
+          }
+          // user_id নেই → AuthScreen (Login পেজ)
+          return const AuthScreen();
+        },
+      ),
     );
   }
 }
