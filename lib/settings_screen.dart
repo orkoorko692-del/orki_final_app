@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'mic_count_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final String? roomId;
@@ -13,6 +14,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   String _roomPassword = '';
   String _announcement = "";
+  int _micCount = 15;
   String _roomName = '';
 
   @override
@@ -301,7 +303,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: _buildSettingsItem('Theme', ''),
           ),
           _buildDivider(),
-          _buildSettingsItem('Number of Mic', '15'),
+          _buildSettingsItem('Number of Mic', '${_micCount}'),
           _buildDivider(),
           _buildSettingsItem('Dice Count', '3'),
           _buildDivider(),
