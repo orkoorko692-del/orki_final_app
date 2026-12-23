@@ -1049,10 +1049,10 @@ void _cleanRoomMessages(BuildContext context) {
                         // ভবিষ্যতে এখানে আরও Row যোগ করলে মাইক বাড়বে এবং চ্যাট নিচে নামবে
 
                         // মাইক এবং চ্যাটের মাঝে সুন্দর দূরত্ব 
-                        const SizedBox(height: 30),
+                        const SizedBox(height: 8),
 
                         // === চ্যাট এরিয়া ===
-                        const SizedBox(height: 20), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
+                        const SizedBox(height: 6), // লেখাটা নিচে নামানোর জন্য বড় ফাঁকা জায়গা
                   // === চ্যাট সিস্টেম (All/Chat হেডার সহ) ===
                                           const SizedBox(height: 10),
 
