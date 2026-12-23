@@ -17,6 +17,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _announcement = "";
   int _micCount = 15;
   int _membershipFee = 0;
+  bool _isLocked = false;
+  bool _allowGuestMic = false;
+  bool _allowEmojis = false;
+  String _guestTextLevel = 'not_allow';
   String _roomName = '';
 
   @override
@@ -150,6 +154,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               : int.tryParse((data['membership_fee'] ?? '0').toString()) ?? 0);
         }
       }
+        final data2 = await Supabase.instance.client
+            .from('rooms')
+            .select('is_locked, allow_guest_mic, allow_emojis, guest_text_level')
+            .eq('id', widget.roomId!)
+            .maybeSingle();
+        if (data2 != null && mounted) {
+          setState(() {
+            _isLocked = data2['is_locked'] == true;
+            _allowGuestMic = data2['allow_guest_mic'] == true;
+            _allowEmojis = data2['allow_emojis'] == true;
+            _guestTextLevel = (data2['guest_text_level'] ?? 'not_allow').toString();
+          });
+        }
+
     } catch (e) {
       print('Load membership fee error: $e');
     }
@@ -161,6 +179,62 @@ class _SettingsScreenState extends State<SettingsScreen> {
       MaterialPageRoute(builder: (_) => MembershipFeeScreen(roomId: widget.roomId, initialFee: _membershipFee)),
     );
     if (res != null && mounted) setState(() => _membershipFee = res);
+  }
+
+
+  Future<void> _updateIsLocked(bool v) async {
+    setState(() => _isLocked = v);
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        await Supabase.instance.client.from('rooms').update({'is_locked': v}).eq('id', widget.roomId!);
+      }
+    } catch (e) { print('Update is_locked error: $e'); }
+  }
+
+  Future<void> _updateAllowGuestMic(bool v) async {
+    setState(() => _allowGuestMic = v);
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        await Supabase.instance.client.from('rooms').update({'allow_guest_mic': v}).eq('id', widget.roomId!);
+      }
+    } catch (e) { print('Update allow_guest_mic error: $e'); }
+  }
+
+  Future<void> _updateAllowEmojis(bool v) async {
+    setState(() => _allowEmojis = v);
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        await Supabase.instance.client.from('rooms').update({'allow_emojis': v}).eq('id', widget.roomId!);
+      }
+    } catch (e) { print('Update allow_emojis error: $e'); }
+  }
+
+  Future<void> _showGuestTextLevelDialog() async {
+    final options = ['not_allow', 'text', 'text_pic'];
+    final labels = ['Not allow', 'Text', 'Text + Picture'];
+    final idx = options.indexOf(_guestTextLevel);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF2C2C3E),
+        title: const Text('Guest send text level', style: TextStyle(color: Colors.white)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(options.length, (i) => ListTile(
+            title: Text(labels[i], style: const TextStyle(color: Colors.white)),
+            trailing: idx == i ? const Icon(Icons.check, color: Color(0xFFE040FB)) : null,
+            onTap: () => Navigator.pop(ctx, options[i]),
+          )),
+        ),
+      ),
+    );
+    if (result == null) return;
+    setState(() => _guestTextLevel = result);
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        await Supabase.instance.client.from('rooms').update({'guest_text_level': result}).eq('id', widget.roomId!);
+      }
+    } catch (e) { print('Update guest_text_level error: $e'); }
   }
 
   void _showTextEditDialog(BuildContext context, String title, String initialValue) {
@@ -430,6 +504,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           Expanded(child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15))),
           Switch(value: value, onChanged: (v) {}, activeColor: Colors.greenAccent),
+          _buildDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(child: Text('Only room members can enter', style: TextStyle(color: Colors.white, fontSize: 15))),
+                Switch(value: _isLocked, onChanged: _updateIsLocked, activeColor: const Color(0xFFE040FB)),
+              ],
+            ),
+          ),
+          _buildDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(child: Text('Permission to take the mic of guest', style: TextStyle(color: Colors.white, fontSize: 15))),
+                Switch(value: _allowGuestMic, onChanged: _updateAllowGuestMic, activeColor: const Color(0xFFE040FB)),
+              ],
+            ),
+          ),
+          _buildDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(child: Text('Send emojis to the chatting area', style: TextStyle(color: Colors.white, fontSize: 15))),
+                Switch(value: _allowEmojis, onChanged: _updateAllowEmojis, activeColor: const Color(0xFFE040FB)),
+              ],
+            ),
+          ),
+          _buildDivider(),
+          GestureDetector(
+            onTap: _showGuestTextLevelDialog,
+            child: _buildSettingsItem('Guest send text level', _guestTextLevel == 'not_allow' ? 'Not allow' : (_guestTextLevel == 'text' ? 'Text' : 'Text + Picture')),
+          ),
+          _buildDivider(),
         ],
       ),
     );
