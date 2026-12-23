@@ -294,8 +294,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 5),
                   Row(
                     children: [
-                      const Text('BD ', style: TextStyle(fontSize: 14)),
-                      const Icon(Icons.military_tech, color: Colors.amber, size: 16),
+                      Text(_countryToFlag(room['country']), style: const TextStyle(fontSize: 18)),
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(
@@ -401,7 +400,7 @@ class _HomeScreenState extends State<HomeScreen> {
             .select()
             .inFilter('id', roomIds)
             .eq('is_active', true);
-          return List<Map<String, dynamic>>.from(rooms);
+          return await _attachCountry(List<Map<String, dynamic>>.from(rooms));
       } else if (type == 'joined') {
         // Joined: room_members from user (member/admin/manager)
         final members = await Supabase.instance.client
@@ -417,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen> {
             .select()
             .inFilter('id', roomIds)
             .eq('is_active', true);
-        return List<Map<String, dynamic>>.from(rooms);
+        return await _attachCountry(List<Map<String, dynamic>>.from(rooms));
       }
       return [];
     } catch (e) {
@@ -490,8 +489,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 5),
                   Row(
                     children: [
-                      const Text('BD ', style: TextStyle(fontSize: 14)),
-                      const Icon(Icons.military_tech, color: Colors.amber, size: 16),
+                      Text(_countryToFlag(room['country']), style: const TextStyle(fontSize: 18)),
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(
@@ -535,4 +533,44 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  // দেশের নাম → পতাকা emoji
+  String _countryToFlag(String? country) {
+    if (country == null || country.trim().isEmpty) return '🏳️';
+    final c = country.trim().toLowerCase();
+    const map = {
+      'bangladesh': 'BD', 'india': 'IN', 'pakistan': 'PK', 'nepal': 'NP',
+      'sri lanka': 'LK', 'usa': 'US', 'united states': 'US', 'uk': 'GB',
+      'united kingdom': 'GB', 'china': 'CN', 'japan': 'JP', 'saudi arabia': 'SA',
+      'uae': 'AE', 'malaysia': 'MY', 'indonesia': 'ID', 'turkey': 'TR',
+      'russia': 'RU', 'canada': 'CA', 'australia': 'AU', 'germany': 'DE',
+      'france': 'FR', 'italy': 'IT', 'spain': 'ES', 'brazil': 'BR',
+      'egypt': 'EG', 'qatar': 'QA', 'kuwait': 'KW', 'oman': 'OM',
+      'bahrain': 'BH', 'singapore': 'SG', 'thailand': 'TH', 'vietnam': 'VN',
+      'philippines': 'PH', 'south korea': 'KR', 'korea': 'KR',
+    };
+    final code = map[c] ?? (c.length == 2 ? c.toUpperCase() : '');
+    if (code.length != 2) return '🏳️';
+    return String.fromCharCodes(code.codeUnits.map((u) => u + 127397));
+  }
+
+  // রুমের host_id থেকে users.country এনে রুমে যোগ
+  Future<List<Map<String, dynamic>>> _attachCountry(List<Map<String, dynamic>> rooms) async {
+    try {
+      final hostIds = rooms.map((r) => r['host_id']).whereType<String>().toSet().toList();
+      if (hostIds.isEmpty) return rooms;
+      final users = await Supabase.instance.client
+          .from('users')
+          .select('id, country')
+          .inFilter('id', hostIds);
+      final countryMap = {for (var u in users) u['id']: u['country']};
+      for (var r in rooms) {
+        r['country'] = countryMap[r['host_id']];
+      }
+    } catch (e) {
+      debugPrint('_attachCountry error: $e');
+    }
+    return rooms;
+  }
+
 }
