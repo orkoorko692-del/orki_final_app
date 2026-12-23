@@ -73,16 +73,39 @@ class _MicCountScreenState extends State<MicCountScreen> {
 
   Widget _buildPreview() {
     final int count = _selected;
-    final int perRow = 5;
-    final int fullRows = count ~/ perRow;
-    final int lastRowCount = count % perRow;
+    final int maxPerRow = 5;
+    // Rows: top rows smaller, bottom rows full (5). Last row is always full if possible.
+    int fullRows = count ~/ maxPerRow;
+    int rem = count % maxPerRow;
 
-    List<Widget> rows = [];
-    for (int r = 0; r < fullRows; r++) {
-      rows.add(_buildRow(List.generate(perRow, (i) => r * perRow + i)));
+    // If rem == 0 and count > maxPerRow, we want last row full; distribute evenly
+    // We aim: bottom row(s) have 5 seats; top row(s) have fewer.
+    List<int> rowSizes = [];
+    if (count <= maxPerRow) {
+      rowSizes.add(count);
+    } else {
+      // number of full rows at bottom
+      int bottomFull = count ~/ maxPerRow;
+      // remaining to place at top
+      int topRem = count % maxPerRow;
+      if (topRem == 0) {
+        for (int i = 0; i < bottomFull; i++) rowSizes.add(maxPerRow);
+      } else {
+        rowSizes.add(topRem); // top row smaller
+        for (int i = 0; i < bottomFull; i++) rowSizes.add(maxPerRow);
+      }
     }
-    if (lastRowCount > 0) {
-      rows.add(_buildRow(List.generate(lastRowCount, (i) => fullRows * perRow + i)));
+
+    // Build seat list 1..count, distribute per rowSizes
+    int seatNum = 1;
+    List<Widget> rows = [];
+    for (final size in rowSizes) {
+      List<int> idxs = [];
+      for (int i = 0; i < size; i++) {
+        idxs.add(seatNum - 1);
+        seatNum++;
+      }
+      rows.add(_buildRow(idxs));
     }
 
     return Container(
