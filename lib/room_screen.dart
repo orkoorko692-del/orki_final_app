@@ -148,7 +148,6 @@ void _cleanRoomMessages(BuildContext context) {
           .select('id')
           .eq('user_id', userId)
           .eq('room_id', widget.roomId)
-        .gte('created_at', _roomEntryTime.toIso8601String())
           .maybeSingle();
 
       if (existing != null) {
@@ -241,6 +240,7 @@ void _cleanRoomMessages(BuildContext context) {
           .from('room_messages')
           .select('id, user_id, message, created_at, users(name, avatar_url)')
           .eq('room_id', widget.roomId)
+        .gte('created_at', _roomEntryTime.toIso8601String())
           .order('created_at', ascending: false)
           .limit(100);
       if (mounted) {
