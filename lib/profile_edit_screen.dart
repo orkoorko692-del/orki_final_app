@@ -33,7 +33,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       final data = await Supabase.instance.client
           .from('users')
           .select()
-          .eq('id', userId)
+          .eq('id', userId!)
           .maybeSingle();
       if (data != null) {
         setState(() {
@@ -62,6 +62,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     setState(() => _isLoading = true);
     try {
       final userId = await LocalService.getData('user_id');
+      if (userId == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('আগে লগইন করুন')),
+          );
+          setState(() => _isLoading = false);
+        }
+        return;
+      }
       String? avatarUrl;
       if (_image != null) {
         final fileName = '${userId}_${DateTime.now().millisecondsSinceEpoch}.jpg';
@@ -79,7 +88,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       };
       if (avatarUrl != null) updateData['avatar_url'] = avatarUrl;
 
-      await Supabase.instance.client.from('users').update(updateData).eq('id', userId);
+      await Supabase.instance.client.from('users').update(updateData).eq('id', userId!);
       await LocalService.saveData('user_name', _nameController.text.trim());
       await LocalService.saveData('user_avatar', avatarUrl ?? (await LocalService.getData('user_avatar') ?? ''));
 
