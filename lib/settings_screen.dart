@@ -428,6 +428,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: _buildSettingsItem('Membership Fee', '$_membershipFee'),
             ),
           _buildDivider(),
+          _buildDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(child: Text('Only room members can enter', style: TextStyle(color: Colors.white, fontSize: 15))),
+                Switch(value: _isLocked, onChanged: _updateIsLocked, activeColor: const Color(0xFFE040FB)),
+              ],
+            ),
+          ),
+          _buildDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(child: Text('Permission to take the mic of guest', style: TextStyle(color: Colors.white, fontSize: 15))),
+                Switch(value: _allowGuestMic, onChanged: _updateAllowGuestMic, activeColor: const Color(0xFFE040FB)),
+              ],
+            ),
+          ),
+          _buildDivider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(child: Text('Send emojis to the chatting area', style: TextStyle(color: Colors.white, fontSize: 15))),
+                Switch(value: _allowEmojis, onChanged: _updateAllowEmojis, activeColor: const Color(0xFFE040FB)),
+              ],
+            ),
+          ),
+          _buildDivider(),
+          GestureDetector(
+            onTap: _showGuestTextLevelDialog,
+            child: _buildSettingsItem('Guest send text level', _guestTextLevel == 'not_allow' ? 'Not allow' : (_guestTextLevel == 'text' ? 'Text' : 'Text + Picture')),
+          ),
+          _buildDivider(),
         ],
       ),
     );
@@ -504,45 +543,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           Expanded(child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15))),
           Switch(value: value, onChanged: (v) {}, activeColor: Colors.greenAccent),
-          _buildDivider(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Expanded(child: Text('Only room members can enter', style: TextStyle(color: Colors.white, fontSize: 15))),
-                Switch(value: _isLocked, onChanged: _updateIsLocked, activeColor: const Color(0xFFE040FB)),
-              ],
-            ),
-          ),
-          _buildDivider(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Expanded(child: Text('Permission to take the mic of guest', style: TextStyle(color: Colors.white, fontSize: 15))),
-                Switch(value: _allowGuestMic, onChanged: _updateAllowGuestMic, activeColor: const Color(0xFFE040FB)),
-              ],
-            ),
-          ),
-          _buildDivider(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Expanded(child: Text('Send emojis to the chatting area', style: TextStyle(color: Colors.white, fontSize: 15))),
-                Switch(value: _allowEmojis, onChanged: _updateAllowEmojis, activeColor: const Color(0xFFE040FB)),
-              ],
-            ),
-          ),
-          _buildDivider(),
-          GestureDetector(
-            onTap: _showGuestTextLevelDialog,
-            child: _buildSettingsItem('Guest send text level', _guestTextLevel == 'not_allow' ? 'Not allow' : (_guestTextLevel == 'text' ? 'Text' : 'Text + Picture')),
-          ),
-          _buildDivider(),
         ],
       ),
     );
