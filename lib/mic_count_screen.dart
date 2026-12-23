@@ -73,7 +73,7 @@ class _MicCountScreenState extends State<MicCountScreen> {
 
   Widget _buildPreview() {
     return Container(
-      height: 320,
+      height: 340,
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 24),
       decoration: BoxDecoration(
@@ -91,7 +91,6 @@ class _MicCountScreenState extends State<MicCountScreen> {
         borderRadius: BorderRadius.circular(24),
         child: Stack(
           children: [
-            // subtle shine
             Positioned(
               top: -60, right: -40,
               child: Container(
@@ -116,58 +115,65 @@ class _MicCountScreenState extends State<MicCountScreen> {
                 ),
               ),
             ),
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 14,
-                  runSpacing: 14,
-                  children: List.generate(_selected, (i) {
-                    final int idx = (i % 20) + 1;
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 46, height: 46,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white24, width: 2),
-                            boxShadow: [
-                              BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 6),
-                            ],
-                          ),
-                          child: ClipOval(
-                            child: Image.asset(
-                              'assets/images/demo_user$idx.png',
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => Container(
-                                color: const Color(0xFF7B1FA2),
-                                child: const Icon(Icons.person, color: Colors.white, size: 22),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 16, 12, 56),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: List.generate(_selected, (i) {
+                          final int idx = (i % 20) + 1;
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 42, height: 42,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: Colors.white38, width: 1.5),
+                                  boxShadow: [
+                                    BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 5),
+                                  ],
+                                ),
+                                child: ClipOval(
+                                  child: Image.asset(
+                                    'assets/images/demo_user$idx.png',
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => Container(
+                                      color: const Color(0xFF7B1FA2),
+                                      child: const Icon(Icons.person, color: Colors.white, size: 20),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text('${i + 1}', style: const TextStyle(color: Colors.white60, fontSize: 10)),
-                      ],
-                    );
-                  }),
-                ),
+                              const SizedBox(height: 3),
+                              Text('${i + 1}', style: const TextStyle(color: Colors.white70, fontSize: 9)),
+                            ],
+                          );
+                        }),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             Positioned(
-              bottom: 12, left: 0, right: 0,
+              bottom: 14, left: 0, right: 0,
               child: Center(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.35),
-                    borderRadius: BorderRadius.circular(8),
+                    color: Colors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.5)),
                   ),
                   child: Text(
                     '$_selected',
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                 ),
               ),
