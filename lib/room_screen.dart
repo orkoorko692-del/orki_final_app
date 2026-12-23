@@ -273,7 +273,22 @@ void _cleanRoomMessages(BuildContext context) {
             value: widget.roomId,
           ),
           callback: (payload) {
-            _loadMessages();
+                final m = payload["new"] ?? payload["record"] ?? payload;
+                if (m != null) {
+                  final newMsg = RoomMessage(
+                    id: (m["id"] ?? "").toString(),
+                    userId: (m["user_id"] ?? "").toString(),
+                    userName: (m["user_name"] ?? "User").toString(),
+                    userAvatar: (m["user_avatar"] ?? "").toString(),
+                    text: (m["message"] ?? "").toString(),
+                    createdAt: DateTime.tryParse((m["created_at"] ?? "").toString()) ?? DateTime.now(),
+                  );
+                  if (mounted) {
+                    setState(() {
+                      _roomMessages.add(newMsg);
+                    });
+                  }
+                }
           },
         )
         .subscribe();
