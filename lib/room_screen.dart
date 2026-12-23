@@ -16,6 +16,26 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
 
+
+
+class RoomMessage {
+  final String id;
+  final String userId;
+  final String userName;
+  final String userAvatar;
+  final String text;
+  final DateTime createdAt;
+
+  RoomMessage({
+    required this.id,
+    required this.userId,
+    required this.userName,
+    required this.userAvatar,
+    required this.text,
+    required this.createdAt,
+  });
+}
+
 class RoomScreen extends StatefulWidget {
   final String roomId;
   final String roomName;
@@ -28,7 +48,7 @@ class RoomScreen extends StatefulWidget {
 }
 
 class _RoomScreenState extends State<RoomScreen> {
-  final List<String> _roomMessages = [];
+  List<RoomMessage> _roomMessages = [];
   // রোল সিস্টেম: owner / manager / admin / member
   String _currentUserRole = 'owner';
   String _roomName = '';
@@ -90,11 +110,14 @@ void _cleanRoomMessages(BuildContext context) {
     _setupVisitorRealtime();
     _loadCurrentUserRole();
     _fetchRoomData();
+    _loadMessages();
+    _setupMessageRealtime();
   }
 
   @override
   void dispose() {
     _visitorChannel?.unsubscribe();
+    _messageChannel?.unsubscribe();
     super.dispose();
   }
 
@@ -192,6 +215,66 @@ void _cleanRoomMessages(BuildContext context) {
     } catch (e) {
       print('Room data error: $e');
     }
+  }
+
+  RealtimeChannel? _messageChannel;
+
+  Future<void> _sendMessage(String text) async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return;
+    try {
+      await Supabase.instance.client.from('room_messages').insert({
+        'room_id': widget.roomId,
+        'user_id': userId,
+        'message': text,
+      });
+    } catch (e) {
+      print('Send message error: $e');
+    }
+  }
+
+  Future<void> _loadMessages() async {
+    try {
+      final data = await Supabase.instance.client
+          .from('room_messages')
+          .select('id, user_id, message, created_at, users(name, avatar_url)')
+          .eq('room_id', widget.roomId)
+          .order('created_at', ascending: false)
+          .limit(100);
+      if (mounted) {
+        setState(() {
+          _roomMessages = (data as List).map((m) => RoomMessage(
+            id: m['id'].toString(),
+            userId: m['user_id'].toString(),
+            userName: (m['users']?['name'] ?? 'User').toString(),
+            userAvatar: (m['users']?['avatar_url'] ?? '').toString(),
+            text: m['message'].toString(),
+            createdAt: DateTime.parse(m['created_at'].toString()),
+          )).toList();
+        });
+      }
+    } catch (e) {
+      print('Load messages error: $e');
+    }
+  }
+
+  void _setupMessageRealtime() {
+    _messageChannel = Supabase.instance.client
+        .channel('room_messages_${widget.roomId}')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'room_messages',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'room_id',
+            value: widget.roomId,
+          ),
+          callback: (payload) {
+            _loadMessages();
+          },
+        )
+        .subscribe();
   }
 
   // === মাইক সিটে ট্যাপ করলে ===
@@ -737,7 +820,7 @@ void _cleanRoomMessages(BuildContext context) {
           bottom: 60, // নিচের বাটনগুলোর ঠিক উপরে
           left: 0,
           right: 0,
-          child: ChatSystem(autoFocus: false, onSendMessage: (msg) { setState(() { _roomMessages.insert(0, msg); }); }),
+                            child: ChatSystem(autoFocus: false, onSendMessage: (msg) { _sendMessage(msg); }),
         ),
         // === চ্যাট সিস্টেম শেষ ===
           Container(
@@ -971,7 +1054,7 @@ void _cleanRoomMessages(BuildContext context) {
                       _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
                       _buildGlassIcon('assets/room_bottom_volume.png', 26),
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
-                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { setState(() { _roomMessages.insert(0, msg); }); })); }),
+                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
                       _buildGlassIcon('assets/room_bottom_game.png', 26),
@@ -1212,7 +1295,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
   }
 
   Widget _buildPremiumMessage(int index) {
-    final String text = _roomMessages[index];
+    final RoomMessage message = _roomMessages[index];
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -1221,10 +1304,10 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                       CircleAvatar(
                         radius: 20,
                         backgroundColor: Colors.grey[700],
-                        backgroundImage: _myAvatarUrl.startsWith('http')
-                            ? NetworkImage(_myAvatarUrl) as ImageProvider
+                        backgroundImage: message.userAvatar.startsWith('http')
+                            ? NetworkImage(message.userAvatar) as ImageProvider
                             : null,
-                        child: !_myAvatarUrl.startsWith('http')
+                        child: !message.userAvatar.startsWith('http')
                             ? const Icon(Icons.person, color: Colors.white, size: 20)
                             : null,
                       ),
@@ -1301,7 +1384,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    text,
+                    message.text,
                     style: const TextStyle(color: Colors.white, fontSize: 13),
                   ),
                 ),
