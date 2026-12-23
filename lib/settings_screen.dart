@@ -264,9 +264,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF1E1E1E),
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: const Color(0xFF1E1E1E),
         leading: const Icon(Icons.arrow_back_ios, color: Colors.white),
         title: const Text(
           'Setting',
@@ -373,5 +373,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (e) {
       print('Save announcement error: $e');
     }
+  }
+
+  Widget _buildSwitchItem(String title, bool value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15))),
+          Switch(value: value, onChanged: (v) {}, activeColor: Colors.greenAccent),
+        ],
+      ),
+    );
   }
 }
