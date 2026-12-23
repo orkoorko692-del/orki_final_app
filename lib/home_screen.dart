@@ -1,4 +1,5 @@
 import 'popular_screen.dart';
+import 'purple_loader.dart';
 import 'package:flutter/material.dart';
 import 'orki_sm_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -162,12 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
         body: Column(
           children: [
             // === MY ROOM SECTION ===
-            if (_loadingMyRoom)
-              const Padding(
-                padding: EdgeInsets.all(20),
-                child: Center(child: CircularProgressIndicator(color: Colors.purpleAccent)),
-              )
-            else if (_myRoom != null)
+            if (_myRoom != null)
               // Own room card (always visible)
               Padding(
                 padding: const EdgeInsets.all(15),
@@ -337,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
       future: _fetchRooms(type),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator(color: Colors.amber));
+          return const Center(child: PurpleLoader(size: 44));
         }
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return const Center(child: Text('No rooms found', style: TextStyle(color: Colors.grey)));
