@@ -54,6 +54,7 @@ class _RoomScreenState extends State<RoomScreen> {
   String _roomName = '';
   String _roomCoverImage = '';
   String _roomNumber = '';
+  final DateTime _roomEntryTime = DateTime.now();
   bool _showMusicPlayer = false;
   List<SongModel> _mySongs = [];
   bool _isMusicMinimized = false;
@@ -147,6 +148,7 @@ void _cleanRoomMessages(BuildContext context) {
           .select('id')
           .eq('user_id', userId)
           .eq('room_id', widget.roomId)
+        .gte('created_at', _roomEntryTime.toIso8601String())
           .maybeSingle();
 
       if (existing != null) {
@@ -1319,7 +1321,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                 Row(
                   children: [
                     Text(
-                      _myName.isEmpty ? 'User' : _myName,
+                            message.userName.isEmpty ? 'User' : message.userName,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
