@@ -273,7 +273,7 @@ void _cleanRoomMessages(BuildContext context) {
             value: widget.roomId,
           ),
           callback: (payload) {
-                final m = payload["new"] ?? payload["record"] ?? payload;
+                final m = payload.newRecord;
                 if (m != null) {
                   final newMsg = RoomMessage(
                     id: (m["id"] ?? "").toString(),
