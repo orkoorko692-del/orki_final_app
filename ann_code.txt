@@ -1,0 +1,63 @@
+
+  Future<void> _loadAnnouncement() async {
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        final data = await Supabase.instance.client
+            .from('rooms')
+            .select('description')
+            .eq('id', widget.roomId!)
+            .maybeSingle();
+        if (data != null && mounted) {
+          setState(() => _announcement = (data['description'] ?? '').toString());
+        }
+      }
+    } catch (e) {
+      print('Load announcement error: $e');
+    }
+  }
+
+  Future<void> _showAnnouncementDialog(BuildContext context) async {
+    final controller = TextEditingController(text: _announcement.isEmpty ? 'Welcome' : _announcement);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF2C2C3E),
+        title: const Text('Change Announcement', style: TextStyle(color: Colors.white)),
+        content: TextField(
+          controller: controller,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(
+            hintText: 'Enter announcement',
+            hintStyle: TextStyle(color: Colors.grey),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+            child: const Text('Save', style: TextStyle(color: Colors.greenAccent)),
+          ),
+        ],
+      ),
+    );
+    if (result == null) return;
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        await Supabase.instance.client
+            .from('rooms')
+            .update({'description': result})
+            .eq('id', widget.roomId!);
+      }
+      if (mounted) {
+        setState(() => _announcement = result);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Announcement updated')),
+        );
+      }
+    } catch (e) {
+      print('Save announcement error: $e');
+    }
+  }
