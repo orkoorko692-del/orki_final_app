@@ -109,6 +109,7 @@ class _CreateRoomScreenState extends State<CreateRoomScreen> {
       );
     } catch (e) {
       if (mounted) {
+        setState(() => _isCreating = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Failed to create room: $e')),
         );
