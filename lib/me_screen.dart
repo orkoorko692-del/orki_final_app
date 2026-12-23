@@ -47,8 +47,8 @@ class _MeScreenState extends State<MeScreen> {
   @override
   Widget build(BuildContext context) {
     final name = userData?['name'] ?? 'Loading...';
-    final id = userData?['id']?.toString() ?? '...';
-    final shortId = id.length >= 6 ? id.substring(0, 6) : id;
+    final idNumber = userData?['user_id_number']?.toString() ?? '...';
+    final shortId = idNumber;
     final avatarUrl = userData?['avatar_url'];
 
     return Scaffold(

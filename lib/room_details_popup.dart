@@ -21,6 +21,7 @@ class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
   bool _loading = true;
   String _roomName = '';
   String _roomCoverImage = '';
+  String _roomNumber = '';
 
   @override
   void initState() {
@@ -33,13 +34,14 @@ class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
     try {
       final data = await Supabase.instance.client
           .from('rooms')
-          .select('name, cover_image')
+          .select('name, cover_image, room_number')
           .eq('id', widget.roomId)
           .maybeSingle();
       if (data != null && mounted) {
         setState(() {
           _roomName = (data['name'] ?? '').toString();
           _roomCoverImage = (data['cover_image'] ?? '').toString();
+          _roomNumber = (data['room_number'] ?? '').toString();
         });
       }
     } catch (e) {
@@ -175,7 +177,7 @@ class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
                           ],
                         ),
                         const SizedBox(height: 5),
-                        Text('ID: ${widget.roomId}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                        Text('ID: ${_roomNumber.isEmpty ? widget.roomId : _roomNumber}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
                       ],
                     ),
                   ),

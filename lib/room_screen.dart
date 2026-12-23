@@ -33,6 +33,7 @@ class _RoomScreenState extends State<RoomScreen> {
   String _currentUserRole = 'owner';
   String _roomName = '';
   String _roomCoverImage = '';
+  String _roomNumber = '';
   bool _showMusicPlayer = false;
   List<SongModel> _mySongs = [];
   bool _isMusicMinimized = false;
@@ -178,13 +179,14 @@ void _cleanRoomMessages(BuildContext context) {
     try {
       final data = await Supabase.instance.client
           .from('rooms')
-          .select('name, cover_image')
+          .select('name, cover_image, room_number')
           .eq('id', widget.roomId)
           .maybeSingle();
       if (data != null && mounted) {
         setState(() {
           _roomName = (data['name'] ?? widget.roomName).toString();
           _roomCoverImage = (data['cover_image'] ?? '').toString();
+          _roomNumber = (data['room_number'] ?? '').toString();
         });
       }
     } catch (e) {
@@ -778,7 +780,7 @@ void _cleanRoomMessages(BuildContext context) {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(_roomName.isEmpty ? '~ZODIAC~' : _roomName, style: const TextStyle(color: Colors.amber, fontSize: 16, fontWeight: FontWeight.bold)),
-                              Text('ID: ${widget.roomId}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                              Text('ID: ${_roomNumber.isEmpty ? widget.roomId : _roomNumber}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
                             ],
                           ),
                         ],
