@@ -456,7 +456,7 @@ void _cleanRoomMessages(BuildContext context) {
       if (visitorIds.isNotEmpty) {
         final users = await Supabase.instance.client
             .from('users')
-            .select('id, name, avatar_url')
+            .select('id, name, avatar_url, user_id_number')
             .inFilter('id', visitorIds);
         visitorUsers = List<Map<String, dynamic>>.from(users);
       }
@@ -477,7 +477,7 @@ void _cleanRoomMessages(BuildContext context) {
       if (memberIds.isNotEmpty) {
         final users = await Supabase.instance.client
             .from('users')
-            .select('id, name, avatar_url')
+            .select('id, name, avatar_url, user_id_number')
             .inFilter('id', memberIds);
         activeUsers = List<Map<String, dynamic>>.from(users);
       }
@@ -582,7 +582,7 @@ void _cleanRoomMessages(BuildContext context) {
                           ),
                           title: Text(v['name'] ?? 'User',
                               style: const TextStyle(color: Colors.white)),
-                          subtitle: Text('ID: ${v['id'].toString()}',
+                          subtitle: Text('ID: ${v['user_id_number'] ?? v['id']}',
                               style: const TextStyle(
                                   color: Colors.grey, fontSize: 11),
                               maxLines: 1,
