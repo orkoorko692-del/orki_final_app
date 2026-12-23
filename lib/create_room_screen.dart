@@ -47,7 +47,16 @@ class _CreateRoomScreenState extends State<CreateRoomScreen> {
     setState(() => _isUploadingImage = true);
     try {
       final userId = Supabase.instance.client.auth.currentUser?.id;
-      if (userId == null) return;
+      debugPrint('DEBUG create_room userId: $userId');
+      if (userId == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('রুম তৈরি করতে আগে লগইন করুন')),
+          );
+          setState(() => _isCreating = false);
+        }
+        return;
+      }
       final ext = _selectedImage!.path.split('.').last.toLowerCase();
       final fileName = 'room_covers/${userId}_${DateTime.now().millisecondsSinceEpoch}.$ext';
       await Supabase.instance.client.storage.from('avatars').upload(fileName, _selectedImage!);
