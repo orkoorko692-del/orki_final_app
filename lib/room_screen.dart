@@ -111,7 +111,7 @@ void _cleanRoomMessages(BuildContext context) {
     _setupVisitorRealtime();
     _loadCurrentUserRole();
     _fetchRoomData();
-    _loadMessages();
+// _loadMessages();
     _setupMessageRealtime();
   }
 
