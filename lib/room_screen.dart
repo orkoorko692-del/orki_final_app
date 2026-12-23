@@ -880,8 +880,8 @@ void _cleanRoomMessages(BuildContext context) {
                             onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => RoomDetailsPopup(roomId: widget.roomId, isHost: widget.isHost)).then((_) => _fetchRoomData()),
-                    );
+                      MaterialPageRoute(builder: (context) => RoomDetailsPopup(roomId: widget.roomId, isHost: widget.isHost)),
+                      ).then((_) => _fetchRoomData());
                             },
                         child: CircleAvatar(
                           radius: 22,

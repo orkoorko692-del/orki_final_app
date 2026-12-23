@@ -305,8 +305,8 @@ class _RoomDetailsPopupState extends State<RoomDetailsPopup> {
                                     Navigator.pop(context);
                                     Navigator.push(
                                       context,
-                                  MaterialPageRoute(builder: (_) => SettingsScreen(roomId: widget.roomId, initialRoomName: _roomName)).then((_) => _fetchRoomData()),
-                                    );
+                                  MaterialPageRoute(builder: (_) => SettingsScreen(roomId: widget.roomId, initialRoomName: _roomName)),
+                                ).then((_) => _fetchRoomData());
                                   },
                                   icon: const Icon(Icons.settings, color: Colors.white),
                                   label: const Text('Settings', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
