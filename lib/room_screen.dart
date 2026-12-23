@@ -1057,6 +1057,35 @@ void _cleanRoomMessages(BuildContext context) {
                                           const SizedBox(height: 10),
 
                   // === মেসেজ লিস্ট (রুমের স্ক্রিনে) ===
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, bottom: 4),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () {},
+                        child: const Text(
+                          "All",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      GestureDetector(
+                        onTap: () {},
+                        child: const Text(
+                          "Chat",
+                          style: TextStyle(
+                            color: Colors.white54,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                   if (_roomMessages.isNotEmpty)
                     Container(
                       height: 320, // উচ্চতা বাড়ানো হলো
