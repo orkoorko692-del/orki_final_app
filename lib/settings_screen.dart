@@ -1,7 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({Key? key}) : super(key: key);
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  String _roomPassword = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRoomPassword();
+  }
+
+  Future<void> _loadRoomPassword() async {
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+      final data = await Supabase.instance.client
+          .from('rooms')
+          .select('password')
+          .eq('host_id', userId)
+          .eq('is_active', true)
+          .maybeSingle();
+      if (data != null && mounted) {
+        setState(() => _roomPassword = (data['password'] ?? '').toString());
+      }
+    } catch (e) {
+      print('Load password error: $e');
+    }
+  }
 
 
   void _showTextEditDialog(BuildContext context, String title, String initialValue) {
@@ -36,6 +68,53 @@ class SettingsScreen extends StatelessWidget {
         );
       },
     );
+  }
+
+  Future<void> _showRoomPasswordDialog(BuildContext context) async {
+    final controller = TextEditingController(text: _roomPassword);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF2C2C3E),
+        title: const Text('Room Password', style: TextStyle(color: Colors.white)),
+        content: TextField(
+          controller: controller,
+          style: const TextStyle(color: Colors.white),
+          decoration: const InputDecoration(
+            hintText: 'Enter password (empty to remove)',
+            hintStyle: TextStyle(color: Colors.grey),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+            child: const Text('Save', style: TextStyle(color: Colors.greenAccent)),
+          ),
+        ],
+      ),
+    );
+    if (result == null) return;
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+      await Supabase.instance.client
+          .from('rooms')
+          .update({'password': result.isEmpty ? null : result})
+          .eq('host_id', userId)
+          .eq('is_active', true);
+      if (mounted) {
+        setState(() => _roomPassword = result);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(result.isEmpty ? 'Password removed' : 'Password saved')),
+        );
+      }
+    } catch (e) {
+      print('Save password error: $e');
+    }
   }
 
   void _showThemeSelectionDialog(BuildContext context) {
@@ -148,7 +227,13 @@ class SettingsScreen extends StatelessWidget {
                 child: _buildSettingsItem('Announcement', 'Welcome'),
               ),
           _buildDivider(),
-          _buildSettingsItem('Automatic Welcome', 'Welcome to my room wish you hav...'),
+                    GestureDetector(
+                      onTap: () => _showRoomPasswordDialog(context),
+                      child: _buildSettingsItem(
+                        'Room Password',
+                        _roomPassword.isEmpty ? 'Not set' : '••••••',
+                      ),
+                    ),
           _buildDivider(),
           GestureDetector(
                 onTap: () => _showThemeSelectionDialog(context),

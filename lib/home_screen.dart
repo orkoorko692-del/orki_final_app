@@ -26,6 +26,51 @@ class _HomeScreenState extends State<HomeScreen> {
     _fetchMyRoom();
   }
 
+  Future<bool> _checkRoomPassword(Map<String, dynamic> room) async {
+    try {
+      final roomPassword = (room['password'] ?? '').toString();
+      if (roomPassword.isEmpty) return true;
+      final controller = TextEditingController();
+      final entered = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: const Color(0xFF2C2C3E),
+          title: const Text('Room Password Required', style: TextStyle(color: Colors.white)),
+          content: TextField(
+            controller: controller,
+            obscureText: true,
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(
+              hintText: 'Enter password',
+              hintStyle: TextStyle(color: Colors.grey),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, ''),
+              child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+              child: const Text('Enter', style: TextStyle(color: Colors.greenAccent)),
+            ),
+          ],
+        ),
+      );
+      if (entered == null || entered.isEmpty) return false;
+      if (entered == roomPassword) return true;
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Wrong password'), backgroundColor: Colors.redAccent),
+        );
+      }
+      return false;
+    } catch (e) {
+      print('Password check error: $e');
+      return true;
+    }
+  }
+
   Future<void> _fetchMyRoom() async {
     final userId = Supabase.instance.client.auth.currentUser?.id;
     if (userId == null) {
@@ -389,6 +434,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildRoomCard(Map<String, dynamic> room) {
     return GestureDetector(
       onTap: () async {
+        final canEnter = await _checkRoomPassword(room);
+        if (!canEnter) return;
         await Navigator.push(
           context,
           MaterialPageRoute(
