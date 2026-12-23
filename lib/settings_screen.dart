@@ -334,7 +334,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: _buildSettingsItem('Theme', ''),
           ),
           _buildDivider(),
-          _buildSettingsItem('Number of Mic', '${_micCount}'),
+          GestureDetector(
+              onTap: () async {
+                final res = await Navigator.push<int>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => MicCountScreen(roomId: widget.roomId, initialCount: _micCount),
+                  ),
+                );
+                if (res != null && mounted) setState(() => _micCount = res);
+              },
+              child: _buildSettingsItem('Number of Mic', '${_micCount}'),
+            ),
           _buildDivider(),
           _buildSettingsItem('Dice Count', '3'),
           _buildDivider(),
