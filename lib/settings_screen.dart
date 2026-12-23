@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'membership_fee_screen.dart';
 import 'mic_count_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -15,6 +16,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _roomPassword = '';
   String _announcement = "";
   int _micCount = 15;
+  int _membershipFee = 0;
   String _roomName = '';
 
   @override
@@ -28,6 +30,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _loadRoomName() async {
     try {
     _loadAnnouncement();
+    _loadMembershipFee();
       if (widget.roomId != null && widget.roomId!.isNotEmpty) {
         final data = await Supabase.instance.client
             .from('rooms')
@@ -130,6 +133,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
         );
       }
     }
+  }
+
+
+  Future<void> _loadMembershipFee() async {
+    try {
+      if (widget.roomId != null && widget.roomId!.isNotEmpty) {
+        final data = await Supabase.instance.client
+            .from('rooms')
+            .select('membership_fee')
+            .eq('id', widget.roomId!)
+            .maybeSingle();
+        if (data != null && mounted) {
+          setState(() => _membershipFee = (data['membership_fee'] ?? 0) is int
+              ? (data['membership_fee'] ?? 0)
+              : int.tryParse((data['membership_fee'] ?? '0').toString()) ?? 0);
+        }
+      }
+    } catch (e) {
+      print('Load membership fee error: $e');
+    }
+  }
+
+  Future<void> _openMembershipFee() async {
+    final res = await Navigator.push<int>(
+      context,
+      MaterialPageRoute(builder: (_) => MembershipFeeScreen(roomId: widget.roomId, initialFee: _membershipFee)),
+    );
+    if (res != null && mounted) setState(() => _membershipFee = res);
   }
 
   void _showTextEditDialog(BuildContext context, String title, String initialValue) {
@@ -307,7 +338,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildDivider(),
           _buildSettingsItem('Dice Count', '3'),
           _buildDivider(),
-          _buildSettingsItem('Membership Fee', '0'),
+          GestureDetector(
+              onTap: _openMembershipFee,
+              child: _buildSettingsItem('Membership Fee', '$_membershipFee'),
+            ),
           _buildDivider(),
         ],
       ),

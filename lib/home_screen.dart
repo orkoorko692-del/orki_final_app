@@ -72,6 +72,54 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+
+  Future<bool> _checkMembershipFee(Map<String, dynamic> room) async {
+    try {
+      final fee = (room['membership_fee'] is int)
+          ? room['membership_fee'] as int
+          : int.tryParse((room['membership_fee'] ?? '0').toString()) ?? 0;
+      if (fee <= 0) return true;
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return true;
+      final roomId = room['id'].toString();
+      // Already a member/admin/manager/owner? -> no fee needed
+      final existing = await Supabase.instance.client
+          .from('room_members')
+          .select('role')
+          .eq('user_id', userId)
+          .eq('room_id', roomId)
+          .maybeSingle();
+      if (existing != null) return true;
+      // Not a member -> show fee dialog
+      if (!mounted) return false;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: const Color(0xFF2C2C3E),
+          title: const Text('Membership Fee Required', style: TextStyle(color: Colors.white)),
+          content: Text(
+            'You need $fee coins to join this room. The room owner will receive 50% of the golds.',
+            style: const TextStyle(color: Colors.white70),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('OK', style: TextStyle(color: Colors.greenAccent)),
+            ),
+          ],
+        ),
+      );
+      return ok == true;
+    } catch (e) {
+      print('Membership fee check error: $e');
+      return true;
+    }
+  }
+
   Future<void> _fetchMyRoom() async {
     final userId = Supabase.instance.client.auth.currentUser?.id;
     if (userId == null) {
@@ -430,6 +478,10 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () async {
         final canEnter = await _checkRoomPassword(room);
+            if (canEnter) {
+              final feeOk = await _checkMembershipFee(room);
+              if (!feeOk) return;
+            }
         if (!canEnter) return;
         await Navigator.push(
           context,
