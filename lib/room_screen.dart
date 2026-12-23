@@ -272,16 +272,35 @@ void _cleanRoomMessages(BuildContext context) {
             column: 'room_id',
             value: widget.roomId,
           ),
-          callback: (payload) {
+          callback: (payload) async {
                 final m = payload.newRecord;
                 if (m != null) {
+                  final uid = (m["user_id"] ?? "").toString();
+                  final txt = (m["message"] ?? "").toString();
+                  final mid = (m["id"] ?? "").toString();
+                  final cAt = DateTime.tryParse((m["created_at"] ?? "").toString()) ?? DateTime.now();
+                  String uname = "User";
+                  String uavatar = "";
+                  if (uid.isNotEmpty) {
+                    try {
+                      final u = await Supabase.instance.client
+                          .from("users")
+                          .select("name, avatar_url")
+                          .eq("id", uid)
+                          .maybeSingle();
+                      if (u != null) {
+                        uname = (u["name"] ?? "User").toString();
+                        uavatar = (u["avatar_url"] ?? "").toString();
+                      }
+                    } catch (_) {}
+                  }
                   final newMsg = RoomMessage(
-                    id: (m["id"] ?? "").toString(),
-                    userId: (m["user_id"] ?? "").toString(),
-                    userName: (m["user_name"] ?? "User").toString(),
-                    userAvatar: (m["user_avatar"] ?? "").toString(),
-                    text: (m["message"] ?? "").toString(),
-                    createdAt: DateTime.tryParse((m["created_at"] ?? "").toString()) ?? DateTime.now(),
+                    id: mid,
+                    userId: uid,
+                    userName: uname,
+                    userAvatar: uavatar,
+                    text: txt,
+                    createdAt: cAt,
                   );
                   if (mounted) {
                     setState(() {
