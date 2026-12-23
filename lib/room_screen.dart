@@ -1218,10 +1218,16 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CircleAvatar(
-            radius: 20,
-            backgroundImage: AssetImage('assets/icon_fruity.png'),
-          ),
+                      CircleAvatar(
+                        radius: 20,
+                        backgroundColor: Colors.grey[700],
+                        backgroundImage: _myAvatarUrl.startsWith('http')
+                            ? NetworkImage(_myAvatarUrl) as ImageProvider
+                            : null,
+                        child: !_myAvatarUrl.startsWith('http')
+                            ? const Icon(Icons.person, color: Colors.white, size: 20)
+                            : null,
+                      ),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -1229,9 +1235,9 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
               children: [
                 Row(
                   children: [
-                    const Text(
-                      'ZODIAC',
-                      style: TextStyle(
+                    Text(
+                      _myName.isEmpty ? 'User' : _myName,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
