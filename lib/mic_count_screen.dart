@@ -72,6 +72,19 @@ class _MicCountScreenState extends State<MicCountScreen> {
   }
 
   Widget _buildPreview() {
+    final int count = _selected;
+    final int perRow = 5;
+    final int fullRows = count ~/ perRow;
+    final int lastRowCount = count % perRow;
+
+    List<Widget> rows = [];
+    for (int r = 0; r < fullRows; r++) {
+      rows.add(_buildRow(List.generate(perRow, (i) => r * perRow + i)));
+    }
+    if (lastRowCount > 0) {
+      rows.add(_buildRow(List.generate(lastRowCount, (i) => fullRows * perRow + i)));
+    }
+
     return Container(
       height: 340,
       width: double.infinity,
@@ -116,49 +129,12 @@ class _MicCountScreenState extends State<MicCountScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 16, 12, 56),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: List.generate(_selected, (i) {
-                          final int idx = (i % 20) + 1;
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 42, height: 42,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(color: Colors.white38, width: 1.5),
-                                  boxShadow: [
-                                    BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 5),
-                                  ],
-                                ),
-                                child: ClipOval(
-                                  child: Image.asset(
-                                    'assets/images/demo_user$idx.png',
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (_, __, ___) => Container(
-                                      color: const Color(0xFF7B1FA2),
-                                      child: const Icon(Icons.person, color: Colors.white, size: 20),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 3),
-                              Text('${i + 1}', style: const TextStyle(color: Colors.white70, fontSize: 9)),
-                            ],
-                          );
-                        }),
-                      ),
-                    ),
-                  ),
-                ],
+              padding: const EdgeInsets.fromLTRB(10, 14, 10, 56),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: rows,
+                ),
               ),
             ),
             Positioned(
@@ -172,7 +148,7 @@ class _MicCountScreenState extends State<MicCountScreen> {
                     border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.5)),
                   ),
                   child: Text(
-                    '$_selected',
+                    '$count',
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                 ),
@@ -180,6 +156,48 @@ class _MicCountScreenState extends State<MicCountScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildRow(List<int> indices) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: indices.map((i) {
+          final int idx = (i % 20) + 1;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 42, height: 42,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white38, width: 1.5),
+                    boxShadow: [
+                      BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 5),
+                    ],
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/demo_user$idx.png',
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: const Color(0xFF7B1FA2),
+                        child: const Icon(Icons.person, color: Colors.white, size: 20),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text('${i + 1}', style: const TextStyle(color: Colors.white70, fontSize: 9)),
+              ],
+            ),
+          );
+        }).toList(),
       ),
     );
   }
