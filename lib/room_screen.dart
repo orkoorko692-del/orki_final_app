@@ -175,6 +175,7 @@ void _cleanRoomMessages(BuildContext context) {
   String _myName = 'YOU';
   String _myAvatarUrl = '';
   int _micCount = 5;
+  bool _isRoomMuted = false;
 
   // === Role লোড করা ===
   Future<void> _loadCurrentUserRole() async {
@@ -1099,7 +1100,23 @@ void _cleanRoomMessages(BuildContext context) {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
-                      _buildGlassIcon('assets/room_bottom_volume.png', 26),
+                      GestureDetector(
+                        onTap: () => setState(() => _isRoomMuted = !_isRoomMuted),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Opacity(
+                              opacity: _isRoomMuted ? 0.45 : 1.0,
+                              child: _buildGlassIcon('assets/room_bottom_volume.png', 26),
+                            ),
+                            if (_isRoomMuted)
+                              const Positioned(
+                                right: 2,
+                                child: Icon(Icons.close, color: Colors.white, size: 14),
+                              ),
+                          ],
+                        ),
+                      ),
                       _buildGlassIcon('assets/room_bottom_wand.png', 26),
                       _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
