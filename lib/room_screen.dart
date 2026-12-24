@@ -740,17 +740,17 @@ void _cleanRoomMessages(BuildContext context) {
       ),
       builder: (context) {
         final List<Map<String, dynamic>> tools = [
-          {'name': 'Broadcast', 'icon': 'assets/icons/broadcast.png', 'isAsset': true, 'color': Colors.blueAccent},
-          {'name': 'Gathering', 'icon': 'assets/icons/gathering.png', 'isAsset': true, 'color': Colors.green},
-          {'name': 'Wheel', 'icon': 'assets/icons/wheel.png', 'isAsset': true, 'color': Colors.purpleAccent},
-          {'name': 'Mora', 'icon': 'assets/icons/mora.png', 'isAsset': true, 'color': Colors.orange},
-          {'name': 'Treasure', 'icon': 'assets/icons/treasure.png', 'isAsset': true, 'color': Colors.pinkAccent},
-          {'name': 'Music', 'icon': 'assets/icons/music.png', 'isAsset': true, 'color': Colors.amber},
-          {'name': 'Room PK', 'icon': 'assets/icons/room_pk.png', 'isAsset': true, 'color': Colors.redAccent},
-          {'name': 'PK', 'icon': 'assets/icons/pk.png', 'isAsset': true, 'color': Colors.blue},
-          {'name': 'Calculator', 'icon': 'assets/icons/calculator.png', 'isAsset': true, 'color': Colors.amberAccent},
-          {'name': 'Video', 'icon': 'assets/icons/video.png', 'isAsset': true, 'color': Colors.lightBlue},
-          {'name': 'Clean', 'icon': 'assets/icons/clean.png', 'isAsset': true, 'color': Colors.orangeAccent},
+          {'name': 'Broadcast', 'icon': 'assets/icons/new_broadcast.png', 'isAsset': true, 'color': Colors.blueAccent},
+          {'name': 'Gathering', 'icon': 'assets/icons/new_gathering.png', 'isAsset': true, 'color': Colors.green},
+          {'name': 'Wheel', 'icon': 'assets/icons/new_wheel.png', 'isAsset': true, 'color': Colors.purpleAccent},
+          {'name': 'Mora', 'icon': 'assets/icons/new_mora.png', 'isAsset': true, 'color': Colors.orange},
+          {'name': 'Treasure', 'icon': 'assets/icons/new_treasure.png', 'isAsset': true, 'color': Colors.pinkAccent},
+          {'name': 'Music', 'icon': 'assets/icons/new_music.png', 'isAsset': true, 'color': Colors.amber},
+          {'name': 'Room PK', 'icon': 'assets/icons/new_room_pk.png', 'isAsset': true, 'color': Colors.redAccent},
+          {'name': 'PK', 'icon': 'assets/icons/new_pk.png', 'isAsset': true, 'color': Colors.blue},
+          {'name': 'Calculator', 'icon': 'assets/icons/new_calculator.png', 'isAsset': true, 'color': Colors.amberAccent},
+          {'name': 'Video', 'icon': 'assets/icons/new_video.png', 'isAsset': true, 'color': Colors.lightBlue},
+          {'name': 'Clean', 'icon': 'assets/icons/new_clean.png', 'isAsset': true, 'color': Colors.orangeAccent},
         ];
 
         return Padding(
