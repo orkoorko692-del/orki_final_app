@@ -176,6 +176,12 @@ void _cleanRoomMessages(BuildContext context) {
   String _myAvatarUrl = '';
   int _micCount = 5;
   bool _isRoomMuted = false;
+  bool _micMuted = false;
+  bool _noiseReduction = true;
+  bool _mountEffect = true;
+  bool _giftEffect = true;
+  bool _rocketEffect = true;
+  bool _textOn = true;
 
   // === Role লোড করা ===
   Future<void> _loadCurrentUserRole() async {
@@ -736,6 +742,121 @@ void _cleanRoomMessages(BuildContext context) {
     );
   }
 
+
+  void _showSoundEffectSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF1E1E1E),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) => Container(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Sound & Effect',
+                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  _soundIconToggle(
+                    icon: _micMuted ? Icons.mic_off : Icons.mic,
+                    label: 'Mic',
+                    active: !_micMuted,
+                    onTap: () {
+                      setState(() => _micMuted = !_micMuted);
+                      setSheetState(() {});
+                    },
+                  ),
+                  const SizedBox(width: 36),
+                  _soundIconToggle(
+                    icon: _noiseReduction ? Icons.graphic_eq : Icons.volume_off,
+                    label: 'Noise Reduction',
+                    active: _noiseReduction,
+                    onTap: () {
+                      setState(() => _noiseReduction = !_noiseReduction);
+                      setSheetState(() {});
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const Divider(color: Colors.white12, height: 1),
+              const SizedBox(height: 8),
+              _soundToggle('Mount Effect', _mountEffect, (v) {
+                setState(() => _mountEffect = v);
+                setSheetState(() {});
+              }),
+              _soundToggle('Gift Effect', _giftEffect, (v) {
+                setState(() => _giftEffect = v);
+                setSheetState(() {});
+              }),
+              _soundToggle('Rocket effect', _rocketEffect, (v) {
+                setState(() => _rocketEffect = v);
+                setSheetState(() {});
+              }),
+              _soundToggle('Text on', _textOn, (v) {
+                setState(() => _textOn = v);
+                setSheetState(() {});
+              }, subtitle: 'Allow users to send messages.'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _soundIconToggle({required IconData icon, required String label, required bool active, required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            width: 48, height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: active ? Colors.white.withOpacity(0.08) : Colors.transparent,
+            ),
+            child: Icon(icon, color: active ? Colors.white : const Color(0xFFE040FB), size: 26),
+          ),
+          const SizedBox(height: 6),
+          Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+        ],
+      ),
+    );
+  }
+
+  Widget _soundToggle(String title, bool value, ValueChanged<bool> onChanged, {String? subtitle}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                ],
+              ],
+            ),
+          ),
+          Switch(
+            value: value,
+            onChanged: onChanged,
+            activeColor: const Color(0xFFE040FB),
+            activeTrackColor: const Color(0xFF7B1FA2),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -1117,7 +1238,7 @@ void _cleanRoomMessages(BuildContext context) {
                           ],
                         ),
                       ),
-                      _buildGlassIcon('assets/room_bottom_wand.png', 26),
+                      _buildGlassIcon('assets/room_bottom_wand.png', 26, onTap: () => _showSoundEffectSheet(context)),
                       _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
                         _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
