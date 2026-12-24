@@ -1335,49 +1335,52 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
   }
 
   Widget _buildSeat(String? imagePath, String label, {bool isHost = false, bool isActive = false}) {
-  return Column(
-    children: [
-      Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isActive ? Colors.purpleAccent : Colors.white.withOpacity(0.15),
-                    image: (imagePath != null && imagePath.isNotEmpty)
-                        ? DecorationImage(
-                            image: imagePath.startsWith('http')
-                                ? NetworkImage(imagePath) as ImageProvider
-                                : AssetImage(imagePath) as ImageProvider,
-                            fit: BoxFit.cover,
-                          )
-                        : null,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isActive
+                    ? Colors.purpleAccent
+                    : Colors.white.withOpacity(0.10),
+                image: (imagePath != null && imagePath.isNotEmpty)
+                    ? DecorationImage(
+                        image: imagePath.startsWith('http')
+                            ? NetworkImage(imagePath) as ImageProvider
+                            : AssetImage(imagePath) as ImageProvider,
+                        fit: BoxFit.cover,
+                      )
+                    : null,
+              ),
+              child: imagePath == null
+                  ? const Icon(Icons.mic_none, color: Colors.white70, size: 26)
+                  : null,
             ),
-            child: imagePath == null
-                ? const Icon(Icons.mic_none, color: Colors.white, size: 32)
-                : null,
-          ),
-          if (isHost)
-            const Positioned(
-              top: -8,
-              child: Icon(Icons.military_tech, color: Colors.amber, size: 24),
-            ),
-        ],
-      ),
-      const SizedBox(height: 6),
-      Text(
-        label,
-        style: TextStyle(
-          color: isActive ? Colors.purpleAccent : Colors.white,
-          fontWeight: FontWeight.bold,
-          fontSize: 14,
+            if (isHost)
+              const Positioned(
+                top: -8,
+                child: Icon(Icons.military_tech, color: Colors.amber, size: 20),
+              ),
+          ],
         ),
-      ),
-    ],
-  );
-}
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(
+            color: isActive ? Colors.purpleAccent : Colors.white38,
+            fontWeight: FontWeight.w300,
+            fontSize: 11,
+          ),
+        ),
+      ],
+    );
+  }
 
   void _showChatBox(BuildContext context) {
     showModalBottomSheet(
