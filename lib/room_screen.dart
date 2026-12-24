@@ -1148,8 +1148,8 @@ void _cleanRoomMessages(BuildContext context) {
                   });
                 },
                 child: Container(
-                  width: 48,
-                  height: 48,
+                  width: 56,
+                  height: 56,
                   decoration: BoxDecoration(
                     color: const Color(0xFF1E1E2C),
                     shape: BoxShape.circle,
@@ -1307,8 +1307,8 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
           alignment: Alignment.center,
           children: [
             Container(
-              width: 48,
-              height: 48,
+              width: 56,
+              height: 56,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isActive
@@ -1324,7 +1324,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                     : null,
               ),
               child: imagePath == null
-                  ? const Icon(Icons.mic_none, color: Colors.white70, size: 24)
+                  ? const Icon(Icons.mic_none, color: Colors.white70, size: 28)
                   : null,
             ),
             if (isHost)
