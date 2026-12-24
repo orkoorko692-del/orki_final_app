@@ -776,11 +776,11 @@ void _cleanRoomMessages(BuildContext context) {
         }); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can play video"), backgroundColor: Colors.redAccent)); } } else if (tool["name"] == "Wheel") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.push(context, MaterialPageRoute(builder: (context) => GenericWheelGame(roundId: 1, gameId: 'demo_wheel', title: 'Lucky Wheel', items: [{'label': 'Prize 1', 'color': Colors.red}, {'label': 'Prize 2', 'color': Colors.green}, {'label': 'Prize 3', 'color': Colors.blue}, {'label': 'Prize 4', 'color': Colors.orange}], themeColor: Colors.purpleAccent))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } else { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${tool["name"]} coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } }, child: Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(6),
                         decoration: const BoxDecoration(),
                         child: tool['isAsset'] == true 
-                        ? Image.asset(tool['icon'], width: 40, height: 40)
-                        : Icon(tool['icon'], color: tool['color'], size: 40),
+                        ? Image.asset(tool['icon'], width: 56, height: 56)
+                        : Icon(tool['icon'], color: tool['color'], size: 56),
                       ),
                       const SizedBox(height: 2),
                       Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
