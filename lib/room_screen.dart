@@ -1234,12 +1234,8 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
 
     // Row with evenly spaced seats + horizontal padding so gaps look like reference
     Widget spacedRow(List<int> nums) {
-      return Padding(
-        padding: EdgeInsets.zero,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: nums.map((n) => seat(n)).toList(),
-        ),
+      return Row(
+        children: nums.map((n) => Expanded(child: Center(child: seat(n)))).toList(),
       );
     }
 
