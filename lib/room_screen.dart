@@ -204,7 +204,7 @@ void _cleanRoomMessages(BuildContext context) {
     try {
       final data = await Supabase.instance.client
           .from('rooms')
-          .select('name, cover_image, room_number')
+          .select('name, cover_image, room_number, mic_count')
           .eq('id', widget.roomId)
           .maybeSingle();
       if (data != null && mounted) {
@@ -212,6 +212,9 @@ void _cleanRoomMessages(BuildContext context) {
           _roomName = (data['name'] ?? widget.roomName).toString();
           _roomCoverImage = (data['cover_image'] ?? '').toString();
           _roomNumber = (data['room_number'] ?? '').toString();
+          final mc = data['mic_count'];
+          if (mc is int) _micCount = mc;
+          else if (mc != null) _micCount = int.tryParse(mc.toString()) ?? 5;
         });
       }
     } catch (e) {
@@ -562,6 +565,31 @@ void _cleanRoomMessages(BuildContext context) {
             },
           )
           .subscribe();
+
+    Supabase.instance.client
+        .channel('rooms_${widget.roomId}')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.update,
+          schema: 'public',
+          table: 'rooms',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'id',
+            value: widget.roomId,
+          ),
+          callback: (payload) {
+            final newRow = payload.newRecord;
+            final mc = newRow['mic_count'];
+            if (mc != null && mounted) {
+              final newCount = mc is int ? mc : int.tryParse(mc.toString()) ?? _micCount;
+              if (newCount != _micCount) {
+                setState(() => _micCount = newCount);
+              }
+            }
+          },
+        )
+        .subscribe();
+
     } catch (e) {
       print('Realtime setup error: $e');
     }
@@ -993,59 +1021,9 @@ void _cleanRoomMessages(BuildContext context) {
                     child: Column(
                       children: [
                         const SizedBox(height: 30), // মাইকগুলোকে একটু নিচে নামানোর জন্য
-                        // মাইক সিট রো ১
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            GestureDetector(
-                              onTap: () => _onSeatTap(1, true),
-                              child: _buildSeat(
-                                _mySeatNumber == 1 ? _myAvatarUrl : null,
-                                _mySeatNumber == 1 ? _myName : '1',
-                                isActive: _mySeatNumber == 1,
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => _onSeatTap(2, true),
-                              child: _buildSeat(
-                                _mySeatNumber == 2 ? _myAvatarUrl : null,
-                                _mySeatNumber == 2 ? _myName : '2',
-                                isActive: _mySeatNumber == 2,
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => _onSeatTap(3, true),
-                              child: _buildSeat(
-                                _mySeatNumber == 3 ? _myAvatarUrl : null,
-                                _mySeatNumber == 3 ? _myName : '3',
-                                isActive: _mySeatNumber == 3,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 15),
-                        // মাইক সিট রো ২
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            GestureDetector(
-                              onTap: () => _onSeatTap(4, true),
-                              child: _buildSeat(
-                                _mySeatNumber == 4 ? _myAvatarUrl : null,
-                                _mySeatNumber == 4 ? _myName : '4',
-                                isActive: _mySeatNumber == 4,
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () => _onSeatTap(5, true),
-                              child: _buildSeat(
-                                _mySeatNumber == 5 ? _myAvatarUrl : null,
-                                _mySeatNumber == 5 ? _myName : '5',
-                                isActive: _mySeatNumber == 5,
-                              ),
-                            ),
-                          ],
-                        ),
+                        // === ডাইনামিক মাইক সিট লেআউট (রেফারেন্স প্যাটার্ন) ===
+                        ..._buildMicLayout(),
+
                         // ভবিষ্যতে এখানে আরও Row যোগ করলে মাইক বাড়বে এবং চ্যাট নিচে নামবে
 
                         // মাইক এবং চ্যাটের মাঝে সুন্দর দূরত্ব 
@@ -1235,6 +1213,112 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
         ),
       ),
     );
+  }
+
+
+  List<Widget> _buildMicLayout() {
+    final int count = _micCount;
+    final List<Widget> rows = [];
+
+    Widget seat(int seatNum) {
+      final isMe = _mySeatNumber == seatNum;
+      return GestureDetector(
+        onTap: () => _onSeatTap(seatNum, true),
+        child: _buildSeat(
+          isMe ? _myAvatarUrl : null,
+          isMe ? _myName : '$seatNum',
+          isActive: isMe,
+        ),
+      );
+    }
+
+    if (count == 1) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
+    } else if (count == 2) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(1), const SizedBox(width: 50), seat(2),
+      ]));
+    } else if (count == 3) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(2), const SizedBox(width: 60), seat(3),
+      ]));
+    } else if (count == 4) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(2), const SizedBox(width: 60), seat(3),
+      ]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(4)]));
+    } else if (count == 5) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(1), const SizedBox(width: 10), seat(2), const SizedBox(width: 10), seat(3),
+      ]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(4), const SizedBox(width: 50), seat(5),
+      ]));
+    } else if (count == 6) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(2), seat(3), seat(4), seat(5), seat(6),
+      ]));
+    } else if (count == 7) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(1), const SizedBox(width: 80), seat(5),
+      ]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(4)]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(2), seat(3), const SizedBox(width: 30), seat(6), seat(7),
+      ]));
+    } else if (count == 8) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(1), seat(2), const SizedBox(width: 20), seat(5), seat(6),
+      ]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(3), seat(4), const SizedBox(width: 20), seat(7), seat(8),
+      ]));
+    } else if (count == 9) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(1), seat(2), const SizedBox(width: 20), seat(6), seat(7),
+      ]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(5)]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        seat(3), seat(4), const SizedBox(width: 20), seat(8), seat(9),
+      ]));
+    } else if (count == 10) {
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (int i = 1; i <= 5; i++) seat(i),
+      ]));
+      rows.add(const SizedBox(height: 15));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (int i = 6; i <= 10; i++) seat(i),
+      ]));
+    } else {
+      // 11-20: top small rows, bottom rows of 5
+      int topCount = count % 5;
+      if (topCount == 0) topCount = 5;
+      int fullRows = (count - topCount) ~/ 5;
+      int seatNum = 1;
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (int i = 0; i < topCount; i++) seat(seatNum++),
+      ]));
+      for (int r = 0; r < fullRows; r++) {
+        rows.add(const SizedBox(height: 15));
+        rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (int i = 0; i < 5; i++) seat(seatNum++),
+        ]));
+      }
+    }
+    return rows;
   }
 
   Widget _buildSeat(String? imagePath, String label, {bool isHost = false, bool isActive = false}) {
