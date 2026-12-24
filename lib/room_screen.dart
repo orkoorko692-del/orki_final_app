@@ -1335,24 +1335,14 @@ void _cleanRoomMessages(BuildContext context) {
 Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width: size + 10,
-        height: size + 10,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.white.withOpacity(0.15),
-          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
-        ),
-        padding: const EdgeInsets.all(5),
-        child: Image.asset(
-          imagePath,
-          width: size,
-          height: size,
-          fit: BoxFit.contain,
-          errorBuilder: (context, error, stackTrace) {
-            return Icon(Icons.image_not_supported, color: Colors.white, size: size);
-          },
-        ),
+      child: Image.asset(
+        imagePath,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(Icons.image_not_supported, color: Colors.white, size: size);
+        },
       ),
     );
   }
