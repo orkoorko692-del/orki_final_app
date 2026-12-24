@@ -112,253 +112,216 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final w = constraints.maxWidth;
-          final h = constraints.maxHeight;
-
-          Widget tapArea({required double top, required double height, required Widget child, VoidCallback? onTap}) {
-            return Positioned(
-              left: 0, right: 0,
-              top: h * top,
-              height: h * height,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onTap,
-                child: child,
-              ),
-            );
-          }
-
-          return Stack(
+      backgroundColor: const Color(0xFF1A0033),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF1A0033), Color(0xFF2A0845), Color(0xFF1A0033)],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
             children: [
-              // ব্যাকগ্রাউন্ড ছবি
-              Positioned.fill(
-                child: Image.asset('assets/edit_profile_bg.jpg', fit: BoxFit.cover),
+              // AppBar
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    const Expanded(
+                      child: Text('Edit Profile',
+                          style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel', style: TextStyle(color: Colors.white54, fontSize: 13)),
+                    ),
+                  ],
+                ),
               ),
-
-              // Top Bar — ← (back) ও Cancel
-              Positioned(
-                top: 0, left: 0, right: 0,
-                height: h * 0.06,
-                child: SafeArea(
-                  child: Row(
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.black),
-                        onPressed: () => Navigator.pop(context),
+                      // Avatar
+                      Center(
+                        child: GestureDetector(
+                          onTap: _pickImage,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Container(
+                                width: 110, height: 110,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: const Color(0xFFE040FB), width: 2.5),
+                                  boxShadow: [
+                                    BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.4), blurRadius: 14, spreadRadius: 2),
+                                  ],
+                                  image: _image != null
+                                      ? DecorationImage(image: FileImage(_image!), fit: BoxFit.cover)
+                                      : null,
+                                ),
+                                child: _image == null
+                                    ? const Icon(Icons.person, size: 54, color: Colors.white24)
+                                    : null,
+                              ),
+                              Positioned(
+                                bottom: 0, right: 0,
+                                child: Container(
+                                  width: 34, height: 34,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
+                                    border: Border.all(color: const Color(0xFF1A0033), width: 2),
+                                  ),
+                                  child: const Icon(Icons.camera_alt, color: Colors.white, size: 16),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                      const Expanded(
-                        child: Text('Edit Profile',
-                            style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 10),
+                      const Center(
+                        child: Text('Tap to change photo',
+                            style: TextStyle(color: Colors.white38, fontSize: 12)),
                       ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('✓ Cancel', style: TextStyle(color: Colors.grey, fontSize: 14)),
+                      const SizedBox(height: 22),
+
+                      // Username
+                      _label('Username'),
+                      _field(_nameController, 'Your name'),
+                      const SizedBox(height: 16),
+
+                      // DOB
+                      _label('Date of Birth (YYYY-MM-DD)'),
+                      _field(_dobController, 'YYYY-MM-DD'),
+                      const SizedBox(height: 16),
+
+                      // Gender
+                      _label('Gender'),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(child: _genderChip('Male')),
+                          const SizedBox(width: 10),
+                          Expanded(child: _genderChip('Female')),
+                          const SizedBox(width: 10),
+                          Expanded(child: _genderChip('Other')),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Country
+                      _label('Country'),
+                      _field(_countryController, 'Country'),
+                      const SizedBox(height: 16),
+
+                      // Province
+                      _label('Province'),
+                      _field(_provinceController, 'Enter your province / state'),
+                      const SizedBox(height: 16),
+
+                      // Bio
+                      _label("Bio (What's up)"),
+                      _field(_bioController, "Hey there! What's on your mind?", maxLines: 3),
+                      const SizedBox(height: 26),
+
+                      // Save Changes
+                      GestureDetector(
+                        onTap: _isLoading ? null : _saveProfile,
+                        child: Container(
+                          height: 52,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(26),
+                            gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
+                            boxShadow: [
+                              BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.4), blurRadius: 14, spreadRadius: 1),
+                            ],
+                          ),
+                          alignment: Alignment.center,
+                          child: _isLoading
+                              ? const SizedBox(width: 22, height: 22,
+                                  child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                              : const Text('Save Changes',
+                                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
-
-              // Avatar (গোল) — ট্যাপে _pickImage
-              Positioned(
-                top: h * 0.07,
-                left: 0, right: 0,
-                height: h * 0.19,
-                child: Center(
-                  child: GestureDetector(
-                    onTap: _pickImage,
-                    child: Container(
-                      width: w * 0.42, height: w * 0.42,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: const Color(0xFF7B1FA2), width: 3),
-                        image: _image != null
-                            ? DecorationImage(image: FileImage(_image!), fit: BoxFit.cover)
-                            : null,
-                      ),
-                      child: _image == null
-                          ? const Icon(Icons.person, size: 60, color: Colors.grey)
-                          : null,
-                    ),
-                  ),
-                ),
-              ),
-
-              // "Change Avatar" ট্যাপ
-              tapArea(
-                top: 0.26, height: 0.05,
-                onTap: _pickImage,
-                child: const SizedBox(),
-              ),
-
-              // Username ফিল্ড
-              tapArea(
-                top: 0.33, height: 0.07,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.08),
-                  child: TextField(
-                    controller: _nameController,
-                    style: const TextStyle(color: Colors.black, fontSize: 15),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'Username',
-                      hintStyle: TextStyle(color: Colors.grey),
-                      contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    ),
-                  ),
-                ),
-              ),
-
-              // DOB ফিল্ড
-              tapArea(
-                top: 0.42, height: 0.07,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.08),
-                  child: TextField(
-                    controller: _dobController,
-                    style: const TextStyle(color: Colors.black, fontSize: 15),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'YYYY-MM-DD',
-                      hintStyle: TextStyle(color: Colors.grey),
-                      contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Gender — ৩টি ট্যাপ এরিয়া (Male/Female/Other)
-              Positioned(
-                top: h * 0.51, height: h * 0.07,
-                left: w * 0.06, right: w * 0.06,
-                child: Row(
-                  children: [
-                    Expanded(child: GestureDetector(
-                      onTap: () => setState(() => _gender = 'Male'),
-                      child: Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: _gender == 'Male' ? const Color(0xFF7B1FA2) : Colors.transparent,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text('Male', style: TextStyle(
-                          color: _gender == 'Male' ? Colors.white : Colors.black,
-                          fontSize: 14, fontWeight: FontWeight.w600)),
-                      ),
-                    )),
-                    Expanded(child: GestureDetector(
-                      onTap: () => setState(() => _gender = 'Female'),
-                      child: Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: _gender == 'Female' ? const Color(0xFF7B1FA2) : Colors.transparent,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text('Female', style: TextStyle(
-                          color: _gender == 'Female' ? Colors.white : Colors.black,
-                          fontSize: 14, fontWeight: FontWeight.w600)),
-                      ),
-                    )),
-                    Expanded(child: GestureDetector(
-                      onTap: () => setState(() => _gender = 'Other'),
-                      child: Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: _gender == 'Other' ? const Color(0xFF7B1FA2) : Colors.transparent,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text('Other', style: TextStyle(
-                          color: _gender == 'Other' ? Colors.white : Colors.black,
-                          fontSize: 14, fontWeight: FontWeight.w600)),
-                      ),
-                    )),
-                  ],
-                ),
-              ),
-
-              // Country ফিল্ড
-              tapArea(
-                top: 0.60, height: 0.07,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.08),
-                  child: TextField(
-                    controller: _countryController,
-                    style: const TextStyle(color: Colors.black, fontSize: 15),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'Country',
-                      hintStyle: TextStyle(color: Colors.grey),
-                      contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Province ফিল্ড
-              tapArea(
-                top: 0.69, height: 0.07,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.08),
-                  child: TextField(
-                    controller: _provinceController,
-                    style: const TextStyle(color: Colors.black, fontSize: 15),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'Province',
-                      hintStyle: TextStyle(color: Colors.grey),
-                      contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Bio ফিল্ড
-              tapArea(
-                top: 0.78, height: 0.09,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: w * 0.08),
-                  child: TextField(
-                    controller: _bioController,
-                    style: const TextStyle(color: Colors.black, fontSize: 15),
-                    maxLines: 2,
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: "What's up (Bio)",
-                      hintStyle: TextStyle(color: Colors.grey),
-                      contentPadding: EdgeInsets.symmetric(vertical: 10),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Save Changes বাটন
-              Positioned(
-                top: h * 0.92, height: h * 0.07,
-                left: w * 0.06, right: w * 0.06,
-                child: GestureDetector(
-                  onTap: _isLoading ? null : _saveProfile,
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF4A148C), Color(0xFFE040FB)],
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: _isLoading
-                        ? const SizedBox(width: 22, height: 22,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                        : const Text('Save Changes',
-                            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-                  ),
-                ),
-              ),
             ],
-          );
-        },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _label(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6, left: 4),
+      child: Text(text,
+          style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w600)),
+    );
+  }
+
+  Widget _field(TextEditingController controller, String hint, {int maxLines = 1}) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.06),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.25), width: 1),
+      ),
+      child: TextField(
+        controller: controller,
+        maxLines: maxLines,
+        style: const TextStyle(color: Colors.white, fontSize: 15),
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(color: Colors.white38),
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        ),
+      ),
+    );
+  }
+
+  Widget _genderChip(String value) {
+    final selected = _gender == value;
+    return GestureDetector(
+      onTap: () => setState(() => _gender = value),
+      child: Container(
+        height: 42,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(21),
+          gradient: selected
+              ? const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)])
+              : null,
+          color: selected ? null : Colors.white.withOpacity(0.06),
+          border: Border.all(
+            color: selected ? Colors.transparent : const Color(0xFFE040FB).withOpacity(0.25),
+            width: 1,
+          ),
+        ),
+        child: Text(
+          value,
+          style: TextStyle(
+            color: selected ? Colors.white : Colors.white70,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       ),
     );
   }
