@@ -1,331 +1,260 @@
 import 'package:flutter/material.dart';
+import 'settings_screen.dart';
 
-class RoomInfoScreen extends StatelessWidget {
+class RoomInfoScreen extends StatefulWidget {
+  final String? roomId;
   final String? roomName;
   final String? coverImage;
   final String? announcement;
   final String? country;
-  const RoomInfoScreen({Key? key, this.roomName, this.coverImage, this.announcement, this.country}) : super(key: key);
+  const RoomInfoScreen({Key? key, this.roomId, this.roomName, this.coverImage, this.announcement, this.country}) : super(key: key);
+
+  @override
+  State<RoomInfoScreen> createState() => _RoomInfoScreenState();
+}
+
+class _RoomInfoScreenState extends State<RoomInfoScreen> {
+  int _tab = 0;
+
+  void _openSettings() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SettingsScreen(
+          roomId: widget.roomId,
+          initialRoomName: widget.roomName,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A0033),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF1A0033), Color(0xFF2A0845), Color(0xFF1A0033)],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              // === AppBar ===
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                child: Row(
+      backgroundColor: const Color(0xFF1E1E1E),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
+                    // Top header
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 56, height: 56,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              color: const Color(0xFF2A2438),
+                              image: (widget.coverImage != null && widget.coverImage!.startsWith('http'))
+                                  ? DecorationImage(image: NetworkImage(widget.coverImage!), fit: BoxFit.cover)
+                                  : null,
+                            ),
+                            child: !(widget.coverImage != null && widget.coverImage!.startsWith('http'))
+                                ? const Icon(Icons.image, color: Colors.white24, size: 24)
+                                : null,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(widget.roomName ?? '—',
+                                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                                    overflow: TextOverflow.ellipsis),
+                                const SizedBox(height: 4),
+                                const Row(
+                                  children: [
+                                    Text('Member: —', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                                    SizedBox(width: 8),
+                                    Text('|', style: TextStyle(color: Colors.white24, fontSize: 12)),
+                                    SizedBox(width: 8),
+                                    Text('Follower: —', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.refresh, color: Colors.white54, size: 20),
+                        ],
+                      ),
                     ),
-                    const Spacer(),
-                    const Text('Room Info',
-                        style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold)),
-                    const Spacer(),
-                    const SizedBox(width: 20),
+
+                    // Tabs
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                      child: Row(
+                        children: [
+                          _tabItem('Profile', 0),
+                          const SizedBox(width: 22),
+                          _tabItem('Member', 1),
+                          const SizedBox(width: 22),
+                          _tabItem('Activity', 2),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+
+                    // Announcement
+                    _sectionHeader('Announcement'),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(27, 4, 16, 0),
+                      child: Text(
+                        (widget.announcement != null && widget.announcement!.isNotEmpty) ? widget.announcement! : '—',
+                        style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+
+                    // Country
+                    _sectionHeader('Country'),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(27, 4, 16, 0),
+                      child: Text(
+                        (widget.country != null && widget.country!.isNotEmpty) ? widget.country! : '—',
+                        style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+
+                    // Level
+                    _sectionHeader('Level'),
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Row(
+                        children: [
+                          Text('LV —', style: TextStyle(color: Color(0xFFE040FB), fontSize: 17, fontWeight: FontWeight.bold)),
+                          Spacer(),
+                          Text('Rules >', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: Stack(
+                          children: [
+                            Container(height: 6, color: Colors.white.withOpacity(0.08)),
+                            FractionallySizedBox(
+                              widthFactor: 0.0,
+                              child: Container(height: 6, decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]))),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(16, 6, 16, 0),
+                      child: Text('To upgrade : — / —', style: TextStyle(color: Colors.white38, fontSize: 11)),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // 5 option lines
+                    _option('Room Rewards', '0'),
+                    _option('Room Support', ''),
+                    _option('Room Certification', ''),
+                    _option('Room Activity', ''),
+                    _option('Apply for Banner', ''),
+                    const SizedBox(height: 24),
                   ],
                 ),
               ),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // === Profile Header Card ===
-                      _glassCard(
-                        child: Row(
+            ),
+
+            // Bottom buttons
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        height: 44,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
+                        ),
+                        alignment: Alignment.center,
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Container(
-                              width: 70, height: 70,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(color: const Color(0xFFE040FB), width: 2),
-                                boxShadow: [
-                                  BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.4), blurRadius: 12, spreadRadius: 1),
-                                ],
-                                image: const DecorationImage(
-                                  image: AssetImage('assets/room_icon.png'),
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text('Room Owner',
-                                      style: TextStyle(color: Color(0xFFE040FB), fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.5)),
-                                  const SizedBox(height: 6),
-                                  Row(
-                                    children: [
-                                      _statChip('Member', '—'),
-                                      const SizedBox(width: 8),
-                                      _statChip('Follower', '—'),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 8),
-                                  const Text('ID: —',
-                                      style: TextStyle(color: Colors.white38, fontSize: 12)),
-                                ],
-                              ),
-                            ),
-                            const Icon(Icons.refresh, color: Colors.white38, size: 20),
+                            Icon(Icons.rocket_launch, color: Colors.white, size: 18),
+                            SizedBox(width: 6),
+                            Text('Top', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 16),
-
-                      // === Announcement Card ===
-                      _sectionCard(
-                        icon: Icons.campaign,
-                        title: 'Announcement',
-                        child: const Text('—',
-                            style: TextStyle(color: Colors.white70, fontSize: 14)),
-                      ),
-                      const SizedBox(height: 14),
-
-                      // === Country Card ===
-                      _sectionCard(
-                        icon: Icons.location_on,
-                        title: 'Country',
-                        child: const Text('—',
-                            style: TextStyle(color: Colors.white70, fontSize: 14)),
-                      ),
-                      const SizedBox(height: 14),
-
-                      // === Level Card ===
-                      _glassCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: _openSettings,
+                      child: Container(
+                        height: 44,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: const Color(0xFF4A148C),
+                        ),
+                        alignment: Alignment.center,
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Row(
-                              children: [
-                                Container(
-                                  width: 3, height: 16,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFE040FB),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                const Text('Level',
-                                    style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
-                                const Spacer(),
-                                const Text('Rules >',
-                                    style: TextStyle(color: Colors.white38, fontSize: 12)),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            const Text('LV —',
-                                style: TextStyle(color: Color(0xFFE040FB), fontSize: 22, fontWeight: FontWeight.bold)),
-                            const SizedBox(height: 10),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.1),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                  ),
-                                  FractionallySizedBox(
-                                    widthFactor: 0.0,
-                                    child: Container(
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text('To upgrade : — / —',
-                                style: TextStyle(color: Colors.white38, fontSize: 12)),
+                            Icon(Icons.settings, color: Colors.white, size: 18),
+                            SizedBox(width: 6),
+                            Text('Setting', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 14),
-
-                      // === Room Medal Card ===
-                      _glassCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  width: 3, height: 16,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFE040FB),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                const Text('Room Medal',
-                                    style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
-                              ],
-                            ),
-                            const SizedBox(height: 20),
-                            // Empty state — medals earned through events will appear here
-                            Center(
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: 70, height: 70,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Colors.white.withOpacity(0.05),
-                                      border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.3), width: 1.5),
-                                    ),
-                                    child: const Icon(Icons.emoji_events, color: Colors.white24, size: 34),
-                                  ),
-                                  const SizedBox(height: 14),
-                                  const Text('No medals yet',
-                                      style: TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.w600)),
-                                  const SizedBox(height: 4),
-                                  const Text('Win medals by joining events',
-                                      style: TextStyle(color: Colors.white38, fontSize: 12)),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      // === Bottom Buttons ===
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Row(
-            children: [
-              Expanded(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: Container(
-                    height: 48,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
-                      boxShadow: [
-                        BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.35), blurRadius: 12, spreadRadius: 1),
-                      ],
-                    ),
-                    alignment: Alignment.center,
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.rocket_launch, color: Colors.white, size: 18),
-                        SizedBox(width: 6),
-                        Text('Top', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
-                      ],
                     ),
                   ),
-                ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: Container(
-                    height: 48,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      color: Colors.white.withOpacity(0.08),
-                      border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.5), width: 1.2),
-                    ),
-                    alignment: Alignment.center,
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.settings, color: Colors.white, size: 18),
-                        SizedBox(width: 6),
-                        Text('Settings', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _glassCard({required Widget child}) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.2), width: 1),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.35), blurRadius: 10, offset: const Offset(0, 4)),
-        ],
-      ),
-      child: child,
+  Widget _tabItem(String title, int idx) {
+    final selected = _tab == idx;
+    return GestureDetector(
+      onTap: () => setState(() => _tab = idx),
+      child: Text(title, style: TextStyle(color: selected ? Colors.white : Colors.white38, fontSize: 15, fontWeight: selected ? FontWeight.bold : FontWeight.w500)),
     );
   }
 
-  Widget _sectionCard({required IconData icon, required String title, required Widget child}) {
-    return _glassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _sectionHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Icon(icon, color: const Color(0xFFE040FB), size: 16),
-              const SizedBox(width: 8),
-              Text(title,
-                  style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
-            ],
-          ),
-          const SizedBox(height: 10),
-          child,
+          Container(width: 3, height: 14, color: const Color(0xFFE040FB)),
+          const SizedBox(width: 8),
+          Text(title, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
         ],
       ),
     );
   }
 
-  Widget _statChip(String label, String value) {
+  Widget _option(String label, String value) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: const Color(0xFF4A148C).withOpacity(0.4),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.3), width: 0.8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: const TextStyle(color: Colors.white, fontSize: 14))),
+          if (value.isNotEmpty) Text(value, style: const TextStyle(color: Colors.white70, fontSize: 14)),
+          const SizedBox(width: 4),
+          const Icon(Icons.chevron_right, color: Colors.white38, size: 20),
+        ],
       ),
-      child: Text('$label: $value',
-          style: const TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w600)),
     );
   }
 }
