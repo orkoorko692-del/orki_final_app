@@ -779,11 +779,7 @@ void _cleanRoomMessages(BuildContext context) {
                         padding: const EdgeInsets.all(6),
                         decoration: const BoxDecoration(),
                         child: tool['isAsset'] == true
-                            ? Image.asset(
-                                tool['icon'],
-                                width: (tool['icon'].toString().contains('mora') || tool['icon'].toString().contains('gathering') || tool['icon'].toString().contains('room_pk')) ? 66 : 56,
-                                height: (tool['icon'].toString().contains('mora') || tool['icon'].toString().contains('gathering') || tool['icon'].toString().contains('room_pk')) ? 66 : 56,
-                              )
+                            ? Image.asset(tool['icon'], width: 56, height: 56)
                             : Icon(tool['icon'], color: tool['color'], size: 56),
                       ),
                       const SizedBox(height: 2),
