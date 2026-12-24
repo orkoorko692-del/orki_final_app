@@ -182,6 +182,11 @@ void _cleanRoomMessages(BuildContext context) {
   bool _giftEffect = true;
   bool _rocketEffect = true;
   bool _textOn = true;
+  String _giftTarget = 'All guest on seat';
+  int _giftCount = 1;
+  String _giftTab = 'Gift';
+  int _selectedGiftIndex = 0;
+  int _giftCoinsBalance = 0;
 
   // === Role লোড করা ===
   Future<void> _loadCurrentUserRole() async {
@@ -857,6 +862,348 @@ void _cleanRoomMessages(BuildContext context) {
     );
   }
 
+
+  static const List<String> _giftTabs = ['Gift', 'Activity', 'Couple', 'Rebate', 'Honor', 'SVIP', 'Country', 'Celebrity'];
+  static const List<Map<String, dynamic>> _demoGifts = [
+    {'name': 'Enigma Ring', 'price': 666666, 'tag': '3D'},
+    {'name': 'Peacock', 'price': 20000, 'tag': ''},
+    {'name': 'Star', 'price': 400, 'tag': ''},
+    {'name': 'Dollar Rain', 'price': 9999, 'tag': '3D'},
+    {'name': 'Happy clown', 'price': 200000, 'tag': '3D'},
+    {'name': 'Eid Lamp', 'price': 1000, 'tag': ''},
+    {'name': 'airplane', 'price': 10000, 'tag': ''},
+    {'name': 'Bouquet', 'price': 600, 'tag': ''},
+  ];
+  static const List<int> _giftCounts = [1, 7, 17, 77, 111, 555, 777, 999, 7777];
+
+  Future<void> _loadGiftBalance() async {
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+      final data = await Supabase.instance.client
+          .from('users')
+          .select('coins')
+          .eq('id', userId)
+          .maybeSingle();
+      if (data != null && mounted) {
+        final c = data['coins'];
+        setState(() => _giftCoinsBalance = c is int ? c : int.tryParse((c ?? '0').toString()) ?? 0);
+      }
+    } catch (e) {
+      print('Gift balance load error: $e');
+    }
+  }
+
+  Future<void> _sendGift() async {
+    final g = _demoGifts[_selectedGiftIndex];
+    final price = g['price'] as int;
+    final total = price * _giftCount;
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return;
+
+    if (_giftCoinsBalance < total) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Insufficient coins'), backgroundColor: Colors.redAccent),
+      );
+      return;
+    }
+
+    try {
+      // 1. Deduct coins from sender
+      final newSenderCoins = _giftCoinsBalance - total;
+      await Supabase.instance.client
+          .from('users')
+          .update({'coins': newSenderCoins})
+          .eq('id', userId);
+
+      // 2. Find recipients
+      List<String> recipientIds = [];
+      if (_giftTarget == 'All guest on seat') {
+        // Get room members (they're on seat members) — or use current room members
+        final members = await Supabase.instance.client
+            .from('room_members')
+            .select('user_id')
+            .eq('room_id', widget.roomId);
+        if (members is List) {
+          recipientIds = members
+              .map((m) => m['user_id']?.toString() ?? '')
+              .where((id) => id.isNotEmpty && id != userId)
+              .toList();
+        }
+      } else {
+        // All guest online — use room_members as well (all users in room)
+        final members = await Supabase.instance.client
+            .from('room_members')
+            .select('user_id')
+            .eq('room_id', widget.roomId);
+        if (members is List) {
+          recipientIds = members
+              .map((m) => m['user_id']?.toString() ?? '')
+              .where((id) => id.isNotEmpty && id != userId)
+              .toList();
+        }
+      }
+
+      // 3. Add 50% diamonds to each recipient
+      final halfDiamonds = (total ~/ 2);
+      for (final rid in recipientIds) {
+        try {
+          final r = await Supabase.instance.client
+              .from('users')
+              .select('diamonds')
+              .eq('id', rid)
+              .maybeSingle();
+          if (r != null) {
+            final cur = r['diamonds'] is int
+                ? r['diamonds'] as int
+                : int.tryParse((r['diamonds'] ?? '0').toString()) ?? 0;
+            await Supabase.instance.client
+                .from('users')
+                .update({'diamonds': cur + halfDiamonds})
+                .eq('id', rid);
+          }
+        } catch (e) {
+          print('Recipient update error ($rid): $e');
+        }
+      }
+
+      if (mounted) {
+        setState(() => _giftCoinsBalance = newSenderCoins);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Sent $_giftCount x ${g['name']} — coins deducted')),
+        );
+      }
+    } catch (e) {
+      print('Gift send error: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed: $e'), backgroundColor: Colors.redAccent),
+        );
+      }
+    }
+  }
+
+  void _showGiftSheet(BuildContext context) {
+    _loadGiftBalance();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          return Container(
+            height: MediaQuery.of(ctx).size.height * 0.72,
+            decoration: const BoxDecoration(
+              color: Color(0xFF1E1E1E),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.monetization_on, color: Color(0xFFE040FB), size: 20),
+                      const SizedBox(width: 6),
+                      Text('$_giftCoinsBalance', style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
+                      const SizedBox(width: 16),
+                      GestureDetector(
+                        onTap: () {},
+                        child: const Text('Recharge>', style: TextStyle(color: Color(0xFFE040FB), fontSize: 13, fontWeight: FontWeight.w600)),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 36,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    itemCount: _giftTabs.length,
+                    itemBuilder: (_, i) {
+                      final t = _giftTabs[i];
+                      final sel = _giftTab == t;
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() => _giftTab = t);
+                          setSheetState(() {});
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(t, style: TextStyle(color: sel ? Colors.white : Colors.white38, fontSize: 14, fontWeight: sel ? FontWeight.bold : FontWeight.w500)),
+                              const SizedBox(height: 4),
+                              Container(width: sel ? 24 : 0, height: 2, color: const Color(0xFFE040FB)),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const Divider(color: Colors.white12, height: 1),
+                Expanded(
+                  child: GridView.builder(
+                    padding: const EdgeInsets.all(12),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 4, mainAxisSpacing: 12, crossAxisSpacing: 10, childAspectRatio: 0.78,
+                    ),
+                    itemCount: _demoGifts.length,
+                    itemBuilder: (_, i) {
+                      final g = _demoGifts[i];
+                      final sel = _selectedGiftIndex == i;
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() => _selectedGiftIndex = i);
+                          setSheetState(() {});
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            color: Colors.white.withOpacity(0.04),
+                            border: Border.all(color: sel ? const Color(0xFFE040FB) : Colors.transparent, width: 1.5),
+                          ),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Center(
+                                  child: Container(
+                                    width: 50, height: 50,
+                                    decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF4A148C).withOpacity(0.5)),
+                                    child: const Icon(Icons.card_giftcard, color: Color(0xFFE040FB), size: 26),
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 4),
+                                child: Text(g['name'], style: const TextStyle(color: Colors.white, fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis),
+                              ),
+                              const SizedBox(height: 2),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.monetization_on, color: Color(0xFFE040FB), size: 10),
+                                  const SizedBox(width: 2),
+                                  Text('${g['price']}', style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                  decoration: BoxDecoration(color: Colors.black.withOpacity(0.3), borderRadius: const BorderRadius.vertical(top: Radius.circular(14))),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: GestureDetector(
+                          onTap: () async {
+                            final sel = await showModalBottomSheet<String>(
+                              context: ctx,
+                              backgroundColor: const Color(0xFF2A2438),
+                              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14))),
+                              builder: (c) => Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ListTile(
+                                    leading: const Icon(Icons.person, color: Color(0xFFE040FB)),
+                                    title: const Text('All guest on seat', style: TextStyle(color: Colors.white)),
+                                    onTap: () => Navigator.pop(c, 'All guest on seat'),
+                                  ),
+                                  ListTile(
+                                    leading: const Icon(Icons.home, color: Color(0xFFE040FB)),
+                                    title: const Text('All guest online', style: TextStyle(color: Colors.white)),
+                                    onTap: () => Navigator.pop(c, 'All guest online'),
+                                  ),
+                                ],
+                              ),
+                            );
+                            if (sel != null) {
+                              setState(() => _giftTarget = sel);
+                              setSheetState(() {});
+                            }
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.white24)),
+                            child: Row(
+                              children: [
+                                const Text('To ', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                                Expanded(child: Text(_giftTarget, style: const TextStyle(color: Color(0xFFE040FB), fontSize: 12, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis)),
+                                const Icon(Icons.keyboard_arrow_up, color: Colors.white54, size: 18),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: () async {
+                          final sel = await showModalBottomSheet<int>(
+                            context: ctx,
+                            backgroundColor: const Color(0xFF2A2438),
+                            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14))),
+                            builder: (c) => Container(
+                              height: 320,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              child: ListView.builder(
+                                itemCount: _giftCounts.length,
+                                itemBuilder: (_, i) => ListTile(
+                                  dense: true,
+                                  title: Center(child: Text('${_giftCounts[i]}', style: TextStyle(color: _giftCount == _giftCounts[i] ? const Color(0xFFE040FB) : Colors.white70, fontSize: 14))),
+                                  onTap: () => Navigator.pop(c, _giftCounts[i]),
+                                ),
+                              ),
+                            ),
+                          );
+                          if (sel != null) {
+                            setState(() => _giftCount = sel);
+                            setSheetState(() {});
+                          }
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.white24)),
+                          child: Row(
+                            children: [
+                              Text('$_giftCount', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.keyboard_arrow_up, color: Colors.white54, size: 16),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: () async {
+                          await _sendGift();
+                          if (ctx.mounted) Navigator.pop(ctx);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)])),
+                          child: const Text('Send', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -1243,7 +1590,7 @@ void _cleanRoomMessages(BuildContext context) {
                       if (_mySeatNumber != null)
                         _buildGlassIcon('assets/icons/new_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
                       _buildGlassIcon('assets/icons/new_game.png', 26),
-                      _buildGlassIcon('assets/icons/new_gift.png', 36),
+                      _buildGlassIcon('assets/icons/new_gift.png', 36, onTap: () => _showGiftSheet(context)),
                     ],
                   ),
                 ),
