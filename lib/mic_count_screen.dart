@@ -73,40 +73,7 @@ class _MicCountScreenState extends State<MicCountScreen> {
 
   Widget _buildPreview() {
     final int count = _selected;
-    final int maxPerRow = 5;
-    // Rows: top rows smaller, bottom rows full (5). Last row is always full if possible.
-    int fullRows = count ~/ maxPerRow;
-    int rem = count % maxPerRow;
-
-    // If rem == 0 and count > maxPerRow, we want last row full; distribute evenly
-    // We aim: bottom row(s) have 5 seats; top row(s) have fewer.
-    List<int> rowSizes = [];
-    if (count <= maxPerRow) {
-      rowSizes.add(count);
-    } else {
-      // number of full rows at bottom
-      int bottomFull = count ~/ maxPerRow;
-      // remaining to place at top
-      int topRem = count % maxPerRow;
-      if (topRem == 0) {
-        for (int i = 0; i < bottomFull; i++) rowSizes.add(maxPerRow);
-      } else {
-        rowSizes.add(topRem); // top row smaller
-        for (int i = 0; i < bottomFull; i++) rowSizes.add(maxPerRow);
-      }
-    }
-
-    // Build seat list 1..count, distribute per rowSizes
-    int seatNum = 1;
-    List<Widget> rows = [];
-    for (final size in rowSizes) {
-      List<int> idxs = [];
-      for (int i = 0; i < size; i++) {
-        idxs.add(seatNum - 1);
-        seatNum++;
-      }
-      rows.add(_buildRow(idxs));
-    }
+    final List<Widget> content = _buildLayoutFor(count);
 
     return Container(
       height: 340,
@@ -153,10 +120,12 @@ class _MicCountScreenState extends State<MicCountScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 14, 10, 56),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: rows,
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: content,
+                  ),
                 ),
               ),
             ),
@@ -183,44 +152,148 @@ class _MicCountScreenState extends State<MicCountScreen> {
     );
   }
 
-  Widget _buildRow(List<int> indices) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+  List<Widget> _buildLayoutFor(int count) {
+    if (count == 1) {
+      return [Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(0)])];
+    }
+    if (count == 2) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(0), const SizedBox(width: 50), _buildSeat(1),
+        ])
+      ];
+    }
+    if (count == 3) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(0)]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(1), const SizedBox(width: 60), _buildSeat(2),
+        ]),
+      ];
+    }
+    if (count == 4) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(0)]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(1), const SizedBox(width: 60), _buildSeat(2),
+        ]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(3)]),
+      ];
+    }
+    if (count == 5) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(0), const SizedBox(width: 10), _buildSeat(1), const SizedBox(width: 10), _buildSeat(2),
+        ]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(3), const SizedBox(width: 50), _buildSeat(4),
+        ]),
+      ];
+    }
+    if (count == 6) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(0)]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(1), _buildSeat(2), _buildSeat(3), _buildSeat(4), _buildSeat(5),
+        ]),
+      ];
+    }
+    if (count == 7) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(0), const SizedBox(width: 80), _buildSeat(4),
+        ]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(3)]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(1), _buildSeat(2), const SizedBox(width: 30), _buildSeat(5), _buildSeat(6),
+        ]),
+      ];
+    }
+    if (count == 8) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(0), _buildSeat(1), const SizedBox(width: 20), _buildSeat(4), _buildSeat(5),
+        ]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(2), _buildSeat(3), const SizedBox(width: 20), _buildSeat(6), _buildSeat(7),
+        ]),
+      ];
+    }
+    if (count == 9) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(0), _buildSeat(1), const SizedBox(width: 20), _buildSeat(5), _buildSeat(6),
+        ]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [_buildSeat(4)]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _buildSeat(2), _buildSeat(3), const SizedBox(width: 20), _buildSeat(7), _buildSeat(8),
+        ]),
+      ];
+    }
+    // 10 and above: top small rows, bottom rows of 5
+    int remaining = count - 1; // seats already used
+    List<Widget> rows = [];
+    // 10 = 5+5
+    if (count == 10) {
+      return [
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (int i = 0; i < 5; i++) _buildSeat(i),
+        ]),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          for (int i = 5; i < 10; i++) _buildSeat(i),
+        ]),
+      ];
+    }
+    int total = count;
+    int topCount = total % 5;
+    if (topCount == 0) topCount = 5;
+    int fullRows = (total - topCount) ~/ 5;
+    int seatIdx = 0;
+    // Top row
+    rows.add(Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [for (int i = 0; i < topCount; i++) _buildSeat(seatIdx++)],
+    ));
+    // Full rows of 5
+    for (int r = 0; r < fullRows; r++) {
+      rows.add(Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: indices.map((i) {
-          final int idx = (i % 20) + 1;
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 42, height: 42,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white38, width: 1.5),
-                    boxShadow: [
-                      BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 5),
-                    ],
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/images/demo_user$idx.png',
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: const Color(0xFF7B1FA2),
-                        child: const Icon(Icons.person, color: Colors.white, size: 20),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text('${i + 1}', style: const TextStyle(color: Colors.white70, fontSize: 9)),
+        children: [for (int i = 0; i < 5; i++) _buildSeat(seatIdx++)],
+      ));
+    }
+    return rows;
+  }
+
+  Widget _buildSeat(int i) {
+    final int idx = (i % 20) + 1;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 42, height: 42,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white38, width: 1.5),
+              boxShadow: [
+                BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 5),
               ],
             ),
-          );
-        }).toList(),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/demo_user$idx.png',
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  color: const Color(0xFF7B1FA2),
+                  child: const Icon(Icons.person, color: Colors.white, size: 20),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text('${i + 1}', style: const TextStyle(color: Colors.white70, fontSize: 9)),
+        ],
       ),
     );
   }
