@@ -1232,103 +1232,72 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
       );
     }
 
-    Widget gap() => const SizedBox(width: 14);
+    // Row with evenly spaced seats + horizontal padding so gaps look like reference
+    Widget spacedRow(List<int> nums) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: nums.map((n) => seat(n)).toList(),
+        ),
+      );
+    }
 
     if (count == 1) {
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
     } else if (count == 2) {
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(1), const SizedBox(width: 60), seat(2),
-      ]));
+      rows.add(spacedRow([1, 2]));
     } else if (count == 3) {
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(2), const SizedBox(width: 70), seat(3),
-      ]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([2, 3]));
     } else if (count == 4) {
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(2), const SizedBox(width: 70), seat(3),
-      ]));
-      rows.add(const SizedBox(height: 18));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([2, 3]));
+      rows.add(const SizedBox(height: 16));
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(4)]));
     } else if (count == 5) {
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(1), const SizedBox(width: 12), seat(2), const SizedBox(width: 12), seat(3),
-      ]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(4), const SizedBox(width: 60), seat(5),
-      ]));
+      rows.add(spacedRow([1, 2, 3]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([4, 5]));
     } else if (count == 6) {
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(2), gap(), seat(3), gap(), seat(4), gap(), seat(5), gap(), seat(6),
-      ]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([2, 3, 4, 5, 6]));
     } else if (count == 7) {
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(1), const SizedBox(width: 90), seat(5),
-      ]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(4)]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(2), gap(), seat(3), const SizedBox(width: 30), seat(6), gap(), seat(7),
-      ]));
+      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(1)]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([2, 3, 4, 5]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([6, 7]));
     } else if (count == 8) {
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(1), gap(), seat(2), const SizedBox(width: 25), seat(5), gap(), seat(6),
-      ]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(3), gap(), seat(4), const SizedBox(width: 25), seat(7), gap(), seat(8),
-      ]));
+      rows.add(spacedRow([1, 2, 3, 4]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([5, 6, 7, 8]));
     } else if (count == 9) {
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(1), gap(), seat(2), const SizedBox(width: 25), seat(6), gap(), seat(7),
-      ]));
-      rows.add(const SizedBox(height: 18));
+      rows.add(spacedRow([1, 2, 3, 4]));
+      rows.add(const SizedBox(height: 16));
       rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [seat(5)]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(3), gap(), seat(4), const SizedBox(width: 25), seat(8), gap(), seat(9),
-      ]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([6, 7, 8, 9]));
     } else if (count == 10) {
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(1), gap(), seat(2), gap(), seat(3), gap(), seat(4), gap(), seat(5),
-      ]));
-      rows.add(const SizedBox(height: 18));
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        seat(6), gap(), seat(7), gap(), seat(8), gap(), seat(9), gap(), seat(10),
-      ]));
+      rows.add(spacedRow([1, 2, 3, 4, 5]));
+      rows.add(const SizedBox(height: 16));
+      rows.add(spacedRow([6, 7, 8, 9, 10]));
     } else {
-      // 11-20: top row = remainder (if not 0, else 5); then 5 per row
       int topCount = count % 5;
-      if (topCount == 0) {
-        // e.g. 15 or 20 -> use 5 as top (same as bottom) but add extra spacing
-        topCount = 5;
-      }
+      if (topCount == 0) topCount = 5;
       int fullRows = (count - topCount) ~/ 5;
       int seatNum = 1;
-      // top row
-      List<Widget> topRow = [];
-      for (int i = 0; i < topCount; i++) {
-        if (i > 0) topRow.add(gap());
-        topRow.add(seat(seatNum++));
-      }
-      rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: topRow));
-      // full rows of 5
+      List<int> topNums = [];
+      for (int i = 0; i < topCount; i++) topNums.add(seatNum++);
+      rows.add(spacedRow(topNums));
       for (int r = 0; r < fullRows; r++) {
-        rows.add(const SizedBox(height: 18));
-        List<Widget> row = [];
-        for (int i = 0; i < 5; i++) {
-          if (i > 0) row.add(gap());
-          row.add(seat(seatNum++));
-        }
-        rows.add(Row(mainAxisAlignment: MainAxisAlignment.center, children: row));
+        rows.add(const SizedBox(height: 16));
+        List<int> rowNums = [];
+        for (int i = 0; i < 5; i++) rowNums.add(seatNum++);
+        rows.add(spacedRow(rowNums));
       }
     }
     return rows;
