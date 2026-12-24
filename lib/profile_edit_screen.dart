@@ -112,217 +112,212 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1A0033),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF1A0033), Color(0xFF2A0845), Color(0xFF1A0033)],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              // AppBar
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                    const Expanded(
-                      child: Text('Edit Profile',
-                          style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-                    ),
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Cancel', style: TextStyle(color: Colors.white54, fontSize: 13)),
-                    ),
-                  ],
-                ),
+      backgroundColor: const Color(0xFFF7F5FA),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // ===== Purple AppBar =====
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFF9C27B0)]),
               ),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Avatar
-                      Center(
-                        child: GestureDetector(
-                          onTap: _pickImage,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Container(
-                                width: 110, height: 110,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(color: const Color(0xFFE040FB), width: 2.5),
-                                  boxShadow: [
-                                    BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.4), blurRadius: 14, spreadRadius: 2),
-                                  ],
-                                  image: _image != null
-                                      ? DecorationImage(image: FileImage(_image!), fit: BoxFit.cover)
-                                      : null,
-                                ),
-                                child: _image == null
-                                    ? const Icon(Icons.person, size: 54, color: Colors.white24)
-                                    : null,
-                              ),
-                              Positioned(
-                                bottom: 0, right: 0,
-                                child: Container(
-                                  width: 34, height: 34,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
-                                    border: Border.all(color: const Color(0xFF1A0033), width: 2),
-                                  ),
-                                  child: const Icon(Icons.camera_alt, color: Colors.white, size: 16),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Center(
-                        child: Text('Tap to change photo',
-                            style: TextStyle(color: Colors.white38, fontSize: 12)),
-                      ),
-                      const SizedBox(height: 22),
-
-                      // Username
-                      _label('Username'),
-                      _field(_nameController, 'Your name'),
-                      const SizedBox(height: 16),
-
-                      // DOB
-                      _label('Date of Birth (YYYY-MM-DD)'),
-                      _field(_dobController, 'YYYY-MM-DD'),
-                      const SizedBox(height: 16),
-
-                      // Gender
-                      _label('Gender'),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(child: _genderChip('Male')),
-                          const SizedBox(width: 10),
-                          Expanded(child: _genderChip('Female')),
-                          const SizedBox(width: 10),
-                          Expanded(child: _genderChip('Other')),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Country
-                      _label('Country'),
-                      _field(_countryController, 'Country'),
-                      const SizedBox(height: 16),
-
-                      // Province
-                      _label('Province'),
-                      _field(_provinceController, 'Enter your province / state'),
-                      const SizedBox(height: 16),
-
-                      // Bio
-                      _label("Bio (What's up)"),
-                      _field(_bioController, "Hey there! What's on your mind?", maxLines: 3),
-                      const SizedBox(height: 26),
-
-                      // Save Changes
-                      GestureDetector(
-                        onTap: _isLoading ? null : _saveProfile,
-                        child: Container(
-                          height: 52,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(26),
-                            gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
-                            boxShadow: [
-                              BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.4), blurRadius: 14, spreadRadius: 1),
-                            ],
-                          ),
-                          alignment: Alignment.center,
-                          child: _isLoading
-                              ? const SizedBox(width: 22, height: 22,
-                                  child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                              : const Text('Save Changes',
-                                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-                        ),
-                      ),
-                    ],
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
+                    onPressed: () => Navigator.pop(context),
                   ),
-                ),
+                  const Expanded(
+                    child: Text('Profile',
+                        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                  ),
+                  const SizedBox(width: 40),
+                ],
               ),
-            ],
-          ),
+            ),
+
+            // ===== Content =====
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  // Avatar header
+                  Container(
+                    color: Colors.white,
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Text('Profile',
+                                  style: TextStyle(color: Colors.black87, fontSize: 16, fontWeight: FontWeight.w600)),
+                              SizedBox(height: 4),
+                              Text('Tap the photo to change your avatar',
+                                  style: TextStyle(color: Colors.black38, fontSize: 12)),
+                            ],
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: _pickImage,
+                          child: Container(
+                            width: 72, height: 72,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: const Color(0xFF7B1FA2), width: 2),
+                              image: _image != null
+                                  ? DecorationImage(image: FileImage(_image!), fit: BoxFit.cover)
+                                  : null,
+                            ),
+                            child: _image == null
+                                ? const Icon(Icons.person, size: 34, color: Colors.black26)
+                                : null,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // ===== Info rows =====
+                  _row('Username', _nameController.text.isEmpty ? '—' : _nameController.text, onTap: () => _editDialog(context, 'Username', _nameController)),
+                  _divider(),
+                  _row('Gender', _gender, onTap: () => _genderDialog(context)),
+                  _divider(),
+                  _row('Date of Birth', _dobController.text.isEmpty ? '—' : _dobController.text, onTap: () => _editDialog(context, 'Date of Birth (YYYY-MM-DD)', _dobController)),
+                  const SizedBox(height: 8),
+
+                  _row('Country', _countryController.text.isEmpty ? '—' : _countryController.text, onTap: () => _editDialog(context, 'Country', _countryController)),
+                  _divider(),
+                  _row('Province', _provinceController.text.isEmpty ? '—' : _provinceController.text, onTap: () => _editDialog(context, 'Province', _provinceController)),
+                  _divider(),
+                  _row("What's up", _bioController.text.isEmpty ? '—' : _bioController.text, onTap: () => _editDialog(context, "What's up (Bio)", _bioController)),
+                  const SizedBox(height: 24),
+
+                  // Save button
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: GestureDetector(
+                      onTap: _isLoading ? null : _saveProfile,
+                      child: Container(
+                        height: 50,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(25),
+                          gradient: const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)]),
+                          boxShadow: [
+                            BoxShadow(color: const Color(0xFFE040FB).withOpacity(0.30), blurRadius: 12, spreadRadius: 1),
+                          ],
+                        ),
+                        alignment: Alignment.center,
+                        child: _isLoading
+                            ? const SizedBox(width: 22, height: 22,
+                                child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                            : const Text('Save Changes',
+                                style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _label(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6, left: 4),
-      child: Text(text,
-          style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w600)),
-    );
-  }
-
-  Widget _field(TextEditingController controller, String hint, {int maxLines = 1}) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE040FB).withOpacity(0.25), width: 1),
-      ),
-      child: TextField(
-        controller: controller,
-        maxLines: maxLines,
-        style: const TextStyle(color: Colors.white, fontSize: 15),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: Colors.white38),
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        ),
-      ),
-    );
-  }
-
-  Widget _genderChip(String value) {
-    final selected = _gender == value;
+  Widget _row(String label, String value, {VoidCallback? onTap}) {
     return GestureDetector(
-      onTap: () => setState(() => _gender = value),
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
       child: Container(
-        height: 42,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(21),
-          gradient: selected
-              ? const LinearGradient(colors: [Color(0xFF7B1FA2), Color(0xFFE040FB)])
-              : null,
-          color: selected ? null : Colors.white.withOpacity(0.06),
-          border: Border.all(
-            color: selected ? Colors.transparent : const Color(0xFFE040FB).withOpacity(0.25),
-            width: 1,
-          ),
-        ),
-        child: Text(
-          value,
-          style: TextStyle(
-            color: selected ? Colors.white : Colors.white70,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
+        color: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(label,
+                  style: const TextStyle(color: Colors.black87, fontSize: 15)),
+            ),
+            Text(value,
+                style: const TextStyle(color: Colors.black45, fontSize: 14),
+                overflow: TextOverflow.ellipsis),
+            const SizedBox(width: 4),
+            const Icon(Icons.chevron_right, color: Colors.black26, size: 20),
+          ],
         ),
       ),
     );
+  }
+
+  Widget _divider() {
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.only(left: 16),
+      child: const Divider(height: 1, thickness: 0.5, color: Color(0xFFEEEEEE)),
+    );
+  }
+
+  Future<void> _editDialog(BuildContext context, String title, TextEditingController controller) async {
+    final c = TextEditingController(text: controller.text);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: Colors.white,
+        title: Text(title, style: const TextStyle(color: Colors.black87, fontSize: 16)),
+        content: TextField(
+          controller: c,
+          style: const TextStyle(color: Colors.black87),
+          decoration: InputDecoration(
+            hintText: 'Enter $title',
+            hintStyle: const TextStyle(color: Colors.black26),
+            filled: true,
+            fillColor: const Color(0xFFF7F5FA),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel', style: TextStyle(color: Colors.black38)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, c.text.trim()),
+            child: const Text('Save', style: TextStyle(color: Color(0xFF7B1FA2), fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+    if (result != null) {
+      setState(() => controller.text = result);
+    }
+  }
+
+  Future<void> _genderDialog(BuildContext context) async {
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: Colors.white,
+        title: const Text('Gender', style: TextStyle(color: Colors.black87, fontSize: 16)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: ['Male', 'Female', 'Other'].map((g) => ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(g, style: const TextStyle(color: Colors.black87)),
+            trailing: _gender == g ? const Icon(Icons.check, color: Color(0xFF7B1FA2)) : null,
+            onTap: () => Navigator.pop(ctx, g),
+          )).toList(),
+        ),
+      ),
+    );
+    if (result != null) {
+      setState(() => _gender = result);
+    }
   }
 }
