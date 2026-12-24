@@ -778,13 +778,13 @@ void _cleanRoomMessages(BuildContext context) {
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: const BoxDecoration(),
-                        child: tool['isAsset'] == true 
-                        ? ? Image.asset(
-                              tool['icon'],
-                              width: (tool['icon'].toString().contains('mora') || tool['icon'].toString().contains('gathering') || tool['icon'].toString().contains('room_pk')) ? 66 : 56,
-                              height: (tool['icon'].toString().contains('mora') || tool['icon'].toString().contains('gathering') || tool['icon'].toString().contains('room_pk')) ? 66 : 56,
-                            )
-                        : Icon(tool['icon'], color: tool['color'], size: 56),
+                        child: tool['isAsset'] == true
+                            ? Image.asset(
+                                tool['icon'],
+                                width: (tool['icon'].toString().contains('mora') || tool['icon'].toString().contains('gathering') || tool['icon'].toString().contains('room_pk')) ? 66 : 56,
+                                height: (tool['icon'].toString().contains('mora') || tool['icon'].toString().contains('gathering') || tool['icon'].toString().contains('room_pk')) ? 66 : 56,
+                              )
+                            : Icon(tool['icon'], color: tool['color'], size: 56),
                       ),
                       const SizedBox(height: 2),
                       Text(tool['name'], style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
