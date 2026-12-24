@@ -54,6 +54,8 @@ class _RoomScreenState extends State<RoomScreen> {
   String _roomName = '';
   String _roomCoverImage = '';
   String _roomNumber = '';
+  String _announcement = '';
+  String _roomCountry = '';
   final DateTime _roomEntryTime = DateTime.now();
   bool _showMusicPlayer = false;
   List<SongModel> _mySongs = [];
@@ -204,7 +206,7 @@ void _cleanRoomMessages(BuildContext context) {
     try {
       final data = await Supabase.instance.client
           .from('rooms')
-          .select('name, cover_image, room_number, mic_count')
+          .select('name, cover_image, room_number, mic_count, description, country')
           .eq('id', widget.roomId)
           .maybeSingle();
       if (data != null && mounted) {
@@ -212,6 +214,8 @@ void _cleanRoomMessages(BuildContext context) {
           _roomName = (data['name'] ?? widget.roomName).toString();
           _roomCoverImage = (data['cover_image'] ?? '').toString();
           _roomNumber = (data['room_number'] ?? '').toString();
+          _announcement = (data['description'] ?? '').toString();
+          _roomCountry = (data['country'] ?? '').toString();
           final mc = data['mic_count'];
           if (mc is int) _micCount = mc;
           else if (mc != null) _micCount = int.tryParse(mc.toString()) ?? 5;
@@ -908,7 +912,7 @@ void _cleanRoomMessages(BuildContext context) {
                             onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => RoomDetailsPopup(roomId: widget.roomId, isHost: widget.isHost)),
+                      MaterialPageRoute(builder: (context) => RoomInfoScreen(roomName: _roomName, coverImage: _roomCoverImage, announcement: _announcement, country: _roomCountry)),
                       ).then((_) => _fetchRoomData());
                             },
                         child: CircleAvatar(
