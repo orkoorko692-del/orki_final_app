@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'local_service.dart';
 
 class WalletPage extends StatefulWidget {
   const WalletPage({super.key});
@@ -12,6 +14,8 @@ class _WalletPageState extends State<WalletPage> with SingleTickerProviderStateM
   int _tab = 0; // 0 = Golds, 1 = Diamonds
   int _goldBalance = 0;
   int _diamondBalance = 0;
+  String? _userId;
+  RealtimeChannel? _walletChannel;
 
   // $1 = 3,000,000 কয়েন
   final List<Map<String, dynamic>> _packs = [
@@ -30,12 +34,55 @@ class _WalletPageState extends State<WalletPage> with SingleTickerProviderStateM
   }
 
   Future<void> _load() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!mounted) return;
-    setState(() {
-      _goldBalance = prefs.getInt('gold_balance') ?? 0;
-      _diamondBalance = prefs.getInt('diamond_balance') ?? 0;
-    });
+    try {
+      _userId ??= await LocalService.getData('user_id');
+      if (_userId == null || _userId!.isEmpty) {
+        if (mounted) setState(() { _goldBalance = 0; _diamondBalance = 0; });
+        return;
+      }
+      final data = await Supabase.instance.client
+          .from('users')
+          .select('coins, diamonds')
+          .eq('id', _userId!)
+          .maybeSingle();
+      if (!mounted) return;
+      setState(() {
+        _goldBalance = (data?['coins'] ?? 0) is int ? (data!['coins'] ?? 0) : int.tryParse((data?['coins'] ?? '0').toString()) ?? 0;
+        _diamondBalance = (data?['diamonds'] ?? 0) is int ? (data!['diamonds'] ?? 0) : int.tryParse((data?['diamonds'] ?? '0').toString()) ?? 0;
+      });
+      _setupRealtime();
+    } catch (e) {
+      print('Wallet load error: $e');
+    }
+  }
+
+  void _setupRealtime() {
+    _walletChannel?.unsubscribe();
+    if (_userId == null) return;
+    _walletChannel = Supabase.instance.client
+        .channel('wallet_$_userId')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.update,
+          schema: 'public',
+          table: 'users',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'id',
+            value: _userId!,
+          ),
+          callback: (payload) {
+            final n = payload.newRecord;
+            if (n != null && mounted) {
+              final c = n['coins'];
+              final d = n['diamonds'];
+              setState(() {
+                _goldBalance = c is int ? c : int.tryParse((c ?? '0').toString()) ?? _goldBalance;
+                _diamondBalance = d is int ? d : int.tryParse((d ?? '0').toString()) ?? _diamondBalance;
+              });
+            }
+          },
+        )
+        .subscribe();
   }
 
   Future<void> _refresh() async {
@@ -48,17 +95,118 @@ class _WalletPageState extends State<WalletPage> with SingleTickerProviderStateM
   }
 
   Future<void> _buyPack(Map<String, dynamic> pack) async {
-    final prefs = await SharedPreferences.getInstance();
-    final newBalance = _goldBalance + (pack['coins'] as int);
-    await prefs.setInt('gold_balance', newBalance);
-    if (!mounted) return;
-    setState(() => _goldBalance = newBalance);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Recharged \$${pack['usd']} — added ${pack['coins']} coins'),
-        backgroundColor: Colors.green,
+    _userId ??= await LocalService.getData('user_id');
+    if (_userId == null || _userId!.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please login first'), backgroundColor: Colors.redAccent),
+      );
+      return;
+    }
+    try {
+      final newBalance = _goldBalance + (pack['coins'] as int);
+      await Supabase.instance.client
+          .from('users')
+          .update({'coins': newBalance})
+          .eq('id', _userId!);
+      if (!mounted) return;
+      setState(() => _goldBalance = newBalance);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Recharged \$${pack['usd']} — added ${pack['coins']} coins'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Recharge failed: $e'), backgroundColor: Colors.redAccent),
+        );
+      }
+    }
+  }
+
+
+  Future<void> _showExchangeDialog() async {
+    final c = TextEditingController();
+    final res = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF2C2C3E),
+        title: const Text('Exchange golds', style: TextStyle(color: Colors.white)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Diamonds: $_diamondBalance', style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            Text('Golds: $_goldBalance', style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            const SizedBox(height: 8),
+            const Text('The number of diamonds must be a multiple of 10', style: TextStyle(color: Color(0xFFE040FB), fontSize: 11)),
+            const SizedBox(height: 8),
+            TextField(
+              controller: c,
+              keyboardType: TextInputType.number,
+              style: const TextStyle(color: Colors.white),
+              decoration: const InputDecoration(
+                hintText: 'Enter diamonds to convert',
+                hintStyle: TextStyle(color: Colors.white38),
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+          ),
+          TextButton(
+            onPressed: () {
+              final v = int.tryParse(c.text.trim()) ?? 0;
+              Navigator.pop(ctx, v);
+            },
+            child: const Text('Exchange', style: TextStyle(color: Color(0xFFE040FB))),
+          ),
+        ],
       ),
     );
+    if (res == null || res <= 0) return;
+    if (res % 10 != 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Must be multiple of 10'), backgroundColor: Colors.redAccent),
+      );
+      return;
+    }
+    if (res > _diamondBalance) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Insufficient diamonds'), backgroundColor: Colors.redAccent),
+      );
+      return;
+    }
+    _userId ??= await LocalService.getData('user_id');
+    if (_userId == null || _userId!.isEmpty) return;
+    try {
+      final newDiamonds = _diamondBalance - res;
+      final newGolds = _goldBalance + res;
+      await Supabase.instance.client
+          .from('users')
+          .update({'diamonds': newDiamonds, 'coins': newGolds})
+          .eq('id', _userId!);
+      if (mounted) {
+        setState(() {
+          _diamondBalance = newDiamonds;
+          _goldBalance = newGolds;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Converted $res diamonds to $res golds')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Exchange failed: $e'), backgroundColor: Colors.redAccent),
+        );
+      }
+    }
   }
 
   @override
@@ -306,11 +454,7 @@ class _WalletPageState extends State<WalletPage> with SingleTickerProviderStateM
         ),
         const SizedBox(height: 20),
         GestureDetector(
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Exchange golds'), backgroundColor: Colors.blue),
-            );
-          },
+          onTap: _showExchangeDialog,
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16),
             height: 52,
