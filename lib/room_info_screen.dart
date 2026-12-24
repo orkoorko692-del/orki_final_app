@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class RoomInfoScreen extends StatelessWidget {
-  const RoomInfoScreen({Key? key}) : super(key: key);
+  final String? roomName;
+  final String? coverImage;
+  final String? announcement;
+  final String? country;
+  const RoomInfoScreen({Key? key, this.roomName, this.coverImage, this.announcement, this.country}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
