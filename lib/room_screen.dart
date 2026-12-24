@@ -1220,7 +1220,7 @@ void _cleanRoomMessages(BuildContext context) {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _buildGlassIcon('assets/room_bottom_grid.png', 26, onTap: () => _showPartyTools(context)),
+                      _buildGlassIcon('assets/icons/new_grid.png', 26, onTap: () => _showPartyTools(context)),
                       GestureDetector(
                         onTap: () => setState(() => _isRoomMuted = !_isRoomMuted),
                         child: Stack(
@@ -1228,7 +1228,7 @@ void _cleanRoomMessages(BuildContext context) {
                           children: [
                             Opacity(
                               opacity: _isRoomMuted ? 0.45 : 1.0,
-                              child: _buildGlassIcon('assets/room_bottom_volume.png', 26),
+                              child: _buildGlassIcon('assets/icons/new_volume.png', 26),
                             ),
                             if (_isRoomMuted)
                               const Positioned(
@@ -1238,12 +1238,12 @@ void _cleanRoomMessages(BuildContext context) {
                           ],
                         ),
                       ),
-                      _buildGlassIcon('assets/room_bottom_wand.png', 26, onTap: () => _showSoundEffectSheet(context)),
-                      _buildGlassIcon('assets/room_bottom_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
+                      _buildGlassIcon('assets/icons/new_wand.png', 26, onTap: () => _showSoundEffectSheet(context)),
+                      _buildGlassIcon('assets/icons/new_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
-                        _buildGlassIcon('assets/room_bottom_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
-                      _buildGlassIcon('assets/room_bottom_game.png', 26),
-                      _buildGlassIcon('assets/room_bottom_gift.png', 45),
+                        _buildGlassIcon('assets/icons/new_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
+                      _buildGlassIcon('assets/icons/new_game.png', 26),
+                      _buildGlassIcon('assets/icons/new_gift.png', 36),
                     ],
                   ),
                 ),
