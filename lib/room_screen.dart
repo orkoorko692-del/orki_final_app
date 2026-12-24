@@ -1328,7 +1328,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                     : null,
               ),
               child: imagePath == null
-                  ? const Icon(Icons.mic_none, color: Colors.white70, size: 28)
+                  ? const Icon(Icons.mic_none, color: Colors.white38, size: 24)
                   : null,
             ),
             if (isHost)
