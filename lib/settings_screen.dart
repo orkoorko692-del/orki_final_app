@@ -351,16 +351,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildSettingsItem(String title, String value) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: const TextStyle(color: Colors.white, fontSize: 16)),
+          Text(title, style: const TextStyle(color: Colors.white, fontSize: 14)),
           Row(
             children: [
-              Text(value, style: const TextStyle(color: Colors.grey, fontSize: 14)),
+              Text(value, style: const TextStyle(color: Colors.grey, fontSize: 12)),
               const SizedBox(width: 4),
-              const Icon(Icons.chevron_right, color: Colors.grey, size: 20),
+              const Icon(Icons.chevron_right, color: Colors.grey, size: 18),
             ],
           ),
         ],
@@ -377,7 +377,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         leading: const Icon(Icons.arrow_back_ios, color: Colors.white),
         title: const Text(
           'Setting',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
         ),
         centerTitle: true,
       ),
@@ -430,34 +430,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildDivider(),
           _buildDivider(),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Expanded(child: Text('Only room members can enter', style: TextStyle(color: Colors.white, fontSize: 15))),
-                Switch(value: _isLocked, onChanged: _updateIsLocked, activeColor: const Color(0xFFE040FB)),
+                const Expanded(child: Text('Only room members can enter', style: TextStyle(color: Colors.white, fontSize: 13))),
+                Switch(value: _isLocked, onChanged: _updateIsLocked, activeColor: const Color(0xFFE040FB), materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
               ],
             ),
           ),
           _buildDivider(),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Expanded(child: Text('Permission to take the mic of guest', style: TextStyle(color: Colors.white, fontSize: 15))),
-                Switch(value: _allowGuestMic, onChanged: _updateAllowGuestMic, activeColor: const Color(0xFFE040FB)),
+                const Expanded(child: Text('Permission to take the mic of guest', style: TextStyle(color: Colors.white, fontSize: 13))),
+                Switch(value: _allowGuestMic, onChanged: _updateAllowGuestMic, activeColor: const Color(0xFFE040FB), materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
               ],
             ),
           ),
           _buildDivider(),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Expanded(child: Text('Send emojis to the chatting area', style: TextStyle(color: Colors.white, fontSize: 15))),
-                Switch(value: _allowEmojis, onChanged: _updateAllowEmojis, activeColor: const Color(0xFFE040FB)),
+                const Expanded(child: Text('Send emojis to the chatting area', style: TextStyle(color: Colors.white, fontSize: 13))),
+                Switch(value: _allowEmojis, onChanged: _updateAllowEmojis, activeColor: const Color(0xFFE040FB), materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
               ],
             ),
           ),
