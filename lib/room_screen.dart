@@ -777,33 +777,7 @@ void _cleanRoomMessages(BuildContext context) {
                     children: [
                       Container(
                         padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Colors.black.withOpacity(0.55),
-                              const Color(0xFF4A148C).withOpacity(0.30),
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: const Color(0xFFE040FB).withOpacity(0.35),
-                            width: 1.2,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFFE040FB).withOpacity(0.18),
-                              blurRadius: 10,
-                              spreadRadius: 1,
-                            ),
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.4),
-                              blurRadius: 6,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
+                        decoration: const BoxDecoration(),
                         child: tool['isAsset'] == true 
                         ? Image.asset(tool['icon'], width: 40, height: 40)
                         : Icon(tool['icon'], color: tool['color'], size: 40),
