@@ -1235,7 +1235,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     // Row with evenly spaced seats + horizontal padding so gaps look like reference
     Widget spacedRow(List<int> nums) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        padding: EdgeInsets.zero,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: nums.map((n) => seat(n)).toList(),
@@ -1311,8 +1311,8 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
           alignment: Alignment.center,
           children: [
             Container(
-              width: 52,
-              height: 52,
+              width: 48,
+              height: 48,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isActive
@@ -1328,7 +1328,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
                     : null,
               ),
               child: imagePath == null
-                  ? const Icon(Icons.mic_none, color: Colors.white70, size: 26)
+                  ? const Icon(Icons.mic_none, color: Colors.white70, size: 24)
                   : null,
             ),
             if (isHost)
