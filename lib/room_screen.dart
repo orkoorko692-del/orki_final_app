@@ -792,14 +792,14 @@ void _cleanRoomMessages(BuildContext context) {
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) => Container(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Sound & Effect',
-                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 18),
+                  style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   _soundIconToggle(
@@ -811,7 +811,7 @@ void _cleanRoomMessages(BuildContext context) {
                       setSheetState(() {});
                     },
                   ),
-                  const SizedBox(width: 36),
+                  const SizedBox(width: 24),
                   _soundIconToggle(
                     icon: _noiseReduction ? Icons.graphic_eq : Icons.volume_off,
                     label: 'Noise Reduction',
@@ -823,9 +823,9 @@ void _cleanRoomMessages(BuildContext context) {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               const Divider(color: Colors.white12, height: 1),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               _soundToggle('Mount Effect', _mountEffect, (v) {
                 setState(() => _mountEffect = v);
                 setSheetState(() {});
@@ -871,26 +871,29 @@ void _cleanRoomMessages(BuildContext context) {
 
   Widget _soundToggle(String title, bool value, ValueChanged<bool> onChanged, {String? subtitle}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                Text(title, style: const TextStyle(color: Colors.white, fontSize: 12)),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
-                  Text(subtitle, style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                  Text(subtitle, style: const TextStyle(color: Colors.white38, fontSize: 10)),
                 ],
               ],
             ),
           ),
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeColor: const Color(0xFFE040FB),
-            activeTrackColor: const Color(0xFF7B1FA2),
+          Transform.scale(
+            scale: 0.8,
+            child: Switch(
+              value: value,
+              onChanged: onChanged,
+              activeColor: const Color(0xFFE040FB),
+              activeTrackColor: const Color(0xFF7B1FA2),
+            ),
           ),
         ],
       ),
