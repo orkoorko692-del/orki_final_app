@@ -111,7 +111,7 @@ class _Lucky777GameState extends State<Lucky777Game> {
           }
         }
       });
-      await Future.delayed(const Duration(milliseconds: 70 + step * 6));
+      await Future.delayed(Duration(milliseconds: 70 + step * 6));
     }
 
     final finalGrid = List.generate(3, (_) => List.generate(3, (_) => _pickSymbol()));
