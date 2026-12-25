@@ -80,7 +80,11 @@ class _MeScreenState extends State<MeScreen> {
                                 onTap: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (_) => const UserProfilePage()),
+                                    MaterialPageRoute(
+                      builder: (_) => UserProfilePage(
+                        userId: Supabase.instance.client.auth.currentUser?.id,
+                      ),
+                    ),
                                   );
                                 },
                                 child: CircleAvatar(
