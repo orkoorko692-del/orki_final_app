@@ -434,7 +434,7 @@ void _cleanRoomMessages(BuildContext context) {
           ],
         ),
       ),
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
   Widget _seatOption(String label, VoidCallback onTap) {
@@ -674,7 +674,7 @@ void _cleanRoomMessages(BuildContext context) {
           ],
         ),
       ),
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
   void _showEmojiMenu(BuildContext context) {
@@ -744,7 +744,7 @@ void _cleanRoomMessages(BuildContext context) {
           ),
         );
       },
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
 
@@ -811,7 +811,7 @@ void _cleanRoomMessages(BuildContext context) {
           ),
         ),
       ),
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
   Widget _soundIconToggle({required IconData icon, required String label, required bool active, required VoidCallback onTap}) {
@@ -1216,7 +1216,7 @@ if (sel != null) {
           );
         },
       ),
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
   void _showPartyTools(BuildContext context) {
@@ -1281,7 +1281,7 @@ if (sel != null) {
           ),
         );
       },
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
   void _showRoomMenu(BuildContext context) {
@@ -1915,7 +1915,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
           ),
         );
       },
-    );
+    ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
   Widget _buildPremiumMessage(int index) {
