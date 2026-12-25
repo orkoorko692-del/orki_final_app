@@ -1,4 +1,5 @@
 import 'chat_system.dart';
+import 'voice_call_service.dart';
 import 'music_player_widget.dart';
 import 'music_player_page.dart';
 import 'my_music_page.dart';
@@ -122,6 +123,7 @@ void _cleanRoomMessages(BuildContext context) {
   void dispose() {
     _visitorChannel?.unsubscribe();
     _messageChannel?.unsubscribe();
+    _voiceService.disconnect();
     super.dispose();
   }
 
@@ -172,7 +174,9 @@ void _cleanRoomMessages(BuildContext context) {
   }
 
 
-  int? _mySeatNumber;   // কোন মাইকে বসেছে (1-20 বা null)
+  int? _mySeatNumber;
+  final VoiceCallService _voiceService = VoiceCallService();
+  bool _isVoiceConnected = false;   // কোন মাইকে বসেছে (1-20 বা null)
   String _myName = 'YOU';
   String _myAvatarUrl = '';
   int _micCount = 5;
@@ -405,6 +409,30 @@ void _cleanRoomMessages(BuildContext context) {
       }
     } catch (e) {
       print('Load my profile error: $e');
+    }
+    try {
+      final uid = Supabase.instance.client.auth.currentUser?.id;
+      if (uid != null) {
+        final joined = await _voiceService.connect(
+          roomName: widget.roomId,
+          userId: uid.toString(),
+          userName: _myName,
+        );
+        if (mounted) {
+          setState(() => _isVoiceConnected = joined);
+          if (!joined) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Voice failed: ${VoiceCallService.lastError}'),
+                duration: const Duration(seconds: 6),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
+        }
+      }
+    } catch (e) {
+      print('Voice join error: $e');
     }
   }
 
