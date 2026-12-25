@@ -56,6 +56,7 @@ class _RoomScreenState extends State<RoomScreen> {
   String _roomNumber = '';
   String _announcement = '';
   String _roomCountry = '';
+  String _roomTheme = '';
   final DateTime _roomEntryTime = DateTime.now();
   bool _showMusicPlayer = false;
   List<SongModel> _mySongs = [];
@@ -214,11 +215,40 @@ void _cleanRoomMessages(BuildContext context) {
     }
   }
 
+
+  ImageProvider? _roomThemeBackground() {
+    if (_roomTheme.trim().isEmpty) return null;
+    final t = _roomTheme.trim();
+    if (t.startsWith('http')) return NetworkImage(t);
+    if (t.startsWith('assets/')) return AssetImage(t);
+    if (t.startsWith('them')) return AssetImage('assets/room_themes/$t.jpg');
+    return AssetImage('assets/room_themes/$t.jpg');
+  }
+
+  DecorationImage? _roomBackgroundDecoration() {
+    final themeBg = _roomThemeBackground();
+    if (themeBg != null) {
+      return DecorationImage(
+        image: themeBg,
+        fit: BoxFit.cover,
+        colorFilter: const ColorFilter.mode(Colors.black26, BlendMode.darken),
+      );
+    }
+    if (_roomCoverImage.startsWith('http')) {
+      return DecorationImage(
+        image: NetworkImage(_roomCoverImage),
+        fit: BoxFit.cover,
+        colorFilter: const ColorFilter.mode(Colors.black26, BlendMode.darken),
+      );
+    }
+    return null;
+  }
+
   Future<void> _fetchRoomData() async {
     try {
       final data = await Supabase.instance.client
           .from('rooms')
-          .select('name, cover_image, room_number, mic_count, description, country')
+          .select('name, cover_image, room_number, mic_count, description, country, theme')
           .eq('id', widget.roomId)
           .maybeSingle();
       if (data != null && mounted) {
@@ -228,6 +258,7 @@ void _cleanRoomMessages(BuildContext context) {
           _roomNumber = (data['room_number'] ?? '').toString();
           _announcement = (data['description'] ?? '').toString();
           _roomCountry = (data['country'] ?? '').toString();
+      _roomTheme = (data['theme'] ?? '').toString();
           final mc = data['mic_count'];
           if (mc is int) _micCount = mc;
           else if (mc != null) _micCount = int.tryParse(mc.toString()) ?? 5;
@@ -595,6 +626,10 @@ void _cleanRoomMessages(BuildContext context) {
           ),
           callback: (payload) {
             final newRow = payload.newRecord;
+              final themeVal = newRow['theme'];
+              if (themeVal != null && mounted) {
+                setState(() => _roomTheme = themeVal.toString());
+              }
             final mc = newRow['mic_count'];
             if (mc != null && mounted) {
               final newCount = mc is int ? mc : int.tryParse(mc.toString()) ?? _micCount;
@@ -1376,8 +1411,12 @@ if (sel != null) {
         ),
         // === চ্যাট সিস্টেম শেষ ===
           Container(
-            decoration: const BoxDecoration(
-              image: DecorationImage(image: AssetImage('assets/room_default_bg.png'), fit: BoxFit.cover),
+            decoration: BoxDecoration(
+              image: _roomBackgroundDecoration() ??
+                  const DecorationImage(
+                    image: AssetImage('assets/room_default_bg.png'),
+                    fit: BoxFit.cover,
+                  ),
             ),
           ),
           Container(color: Colors.black.withOpacity(0.6)),
