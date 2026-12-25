@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'membership_fee_screen.dart';
 import 'mic_count_screen.dart';
+import 'room_theme_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final String? roomId;
@@ -404,7 +405,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           _buildDivider(),
           GestureDetector(
-            onTap: () => _showThemeSelectionDialog(context),
+            onTap: () async { await Navigator.push(context, MaterialPageRoute(builder: (_) => RoomThemeScreen(roomId: widget.roomId))); },
             child: _buildSettingsItem('Theme', ''),
           ),
           _buildDivider(),
