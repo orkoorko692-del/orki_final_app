@@ -1009,7 +1009,7 @@ void _cleanRoomMessages(BuildContext context) {
                       const SizedBox(width: 16),
                       GestureDetector(
                         onTap: () {},
-                        child: const Text('Recharge>', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w500)),
+                        child: const Text('Recharge>', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500)),
                       ),
                     ],
                   ),
@@ -1159,20 +1159,20 @@ final sel = await showMenu<int>(
   ),
   position: RelativeRect.fromLTRB(
     pos.dx + sz.width / 2 - 35,
-    pos.dy - 300,
+    pos.dy - 230,
     pos.dx + sz.width / 2 + 35,
     pos.dy,
   ),
   items: _giftCounts.map((c) => PopupMenuItem<int>(
     value: c,
-    height: 34,
+    height: 28,
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Center(
       child: Text(
         '$c',
         style: TextStyle(
           color: _giftCount == c ? const Color(0xFFD4AF37) : Colors.white70,
-          fontSize: 13,
+          fontSize: 12,
           fontWeight: _giftCount == c ? FontWeight.w600 : FontWeight.w400,
         ),
       ),
@@ -1189,7 +1189,7 @@ if (sel != null) {
                           decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.white24)),
                           child: Row(
                             children: [
-                              Text('$_giftCount', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                              Text('$_giftCount', style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
                               const SizedBox(width: 4),
                               const Icon(Icons.keyboard_arrow_up, color: Colors.white54, size: 16),
                             ],
