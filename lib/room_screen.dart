@@ -1147,24 +1147,39 @@ void _cleanRoomMessages(BuildContext context) {
                       const SizedBox(width: 8),
                       GestureDetector(
                         onTap: () async {
-                          final sel = await showModalBottomSheet<int>(
-                            context: ctx,
-                            backgroundColor: const Color(0xFF2A2438),
-                            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14))),
-                            builder: (c) => Container(
-                              height: 320,
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              child: ListView.builder(
-                                itemCount: _giftCounts.length,
-                                itemBuilder: (_, i) => ListTile(
-                                  dense: true,
-                                  title: Center(child: Text('${_giftCounts[i]}', style: TextStyle(color: _giftCount == _giftCounts[i] ? const Color(0xFFD4AF37) : Colors.white70, fontSize: 14))),
-                                  onTap: () => Navigator.pop(c, _giftCounts[i]),
-                                ),
-                              ),
-                            ),
-                          );
-                          if (sel != null) {
+                          final RenderBox? box = ctx.findRenderObject() as RenderBox?;
+final Offset pos = box != null ? box.localToGlobal(Offset.zero) : Offset.zero;
+final Size sz = box?.size ?? Size.zero;
+final sel = await showMenu<int>(
+  context: ctx,
+  color: const Color(0xFF1E1E1E),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(8),
+    side: const BorderSide(color: Colors.white24, width: 0.8),
+  ),
+  position: RelativeRect.fromLTRB(
+    pos.dx + sz.width / 2 - 35,
+    pos.dy - 300,
+    pos.dx + sz.width / 2 + 35,
+    pos.dy,
+  ),
+  items: _giftCounts.map((c) => PopupMenuItem<int>(
+    value: c,
+    height: 34,
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Center(
+      child: Text(
+        '$c',
+        style: TextStyle(
+          color: _giftCount == c ? const Color(0xFFD4AF37) : Colors.white70,
+          fontSize: 13,
+          fontWeight: _giftCount == c ? FontWeight.w600 : FontWeight.w400,
+        ),
+      ),
+    ),
+  )).toList(),
+);
+if (sel != null) {
                             setState(() => _giftCount = sel);
                             setSheetState(() {});
                           }
