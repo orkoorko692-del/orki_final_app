@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'headwear_page.dart';
 import 'user_profile_page.dart';
 import 'wallet_page.dart';
 import 'level_page.dart';
@@ -197,7 +198,7 @@ class _MeScreenState extends State<MeScreen> {
             }),
                               _buildDivider(),
                               _buildMenuItem(Image.asset('assets/me_icons/me_backpack.png'), 'Backpack', onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const BackpackPage()));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const HeadwearPage()));
             }),
                               _buildDivider(),
                               _buildMenuItem(Image.asset('assets/me_icons/me_settings.png'), 'Settings', onTap: () {
