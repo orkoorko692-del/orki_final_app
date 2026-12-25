@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'account_page.dart';
 import 'blocked_list_page.dart';
 import 'invitation_page.dart';
@@ -148,7 +150,33 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _exitLogout() {
+  Future<void> _exitLogout() async {
+    try {
+      // 1. Sign out from Supabase
+      await Supabase.instance.client.auth.signOut();
+    } catch (e) {
+      print('Supabase signOut error: $e');
+    }
+    try {
+      // 2. Sign out from Google
+      final googleSignIn = GoogleSignIn();
+      if (await googleSignIn.isSignedIn()) {
+        await googleSignIn.signOut();
+      }
+    } catch (e) {
+      print('Google signOut error: $e');
+    }
+    try {
+      // 3. Clear local session data
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('user_id');
+      await prefs.remove('user_name');
+      await prefs.remove('user_avatar');
+    } catch (e) {
+      print('Prefs clear error: $e');
+    }
+    if (!mounted) return;
+    // 4. Go to Auth screen, clear all back stack
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => const AuthScreen()),
@@ -276,7 +304,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _divider(),
           _centerTile('Switch account', onTap: _switchAccount),
           _divider(),
-          _centerTile('Exit', color: Colors.redAccent, onTap: _exitLogout),
+          _centerTile('Log out', color: Colors.redAccent, onTap: _exitLogout),
           _divider(),
         ],
       ),
