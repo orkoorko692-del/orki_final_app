@@ -5,6 +5,7 @@ import 'orki_sm_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'local_service.dart';
 import 'room_screen.dart';
+import 'search_screen.dart';
 import 'create_room_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -259,7 +260,15 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           actions: [
-            IconButton(icon: const Icon(Icons.search, color: Colors.black87), onPressed: () {}),
+            IconButton(
+                  icon: const Icon(Icons.search, color: Colors.black87),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SearchScreen()),
+                    );
+                  },
+                ),
           ],
         ),
         body: Column(

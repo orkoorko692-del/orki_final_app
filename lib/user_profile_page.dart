@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class UserProfilePage extends StatefulWidget {
-  const UserProfilePage({super.key});
+  final String? userId;
+  const UserProfilePage({super.key, this.userId});
 
   @override
   State<UserProfilePage> createState() => _UserProfilePageState();
@@ -9,6 +11,35 @@ class UserProfilePage extends StatefulWidget {
 
 class _UserProfilePageState extends State<UserProfilePage> {
   int _tabIndex = 0;
+
+  Future<void> _loadUserData() async {
+    if (widget.userId == null || widget.userId!.isEmpty) return;
+    try {
+      final data = await Supabase.instance.client
+          .from('users')
+          .select('id, name, avatar_url, country, user_id_number, coins, svip_level')
+          .eq('id', widget.userId!)
+          .maybeSingle();
+      if (data != null && mounted) {
+        setState(() {
+          _loadedUserName = (data['name'] ?? '').toString();
+          _loadedAvatarUrl = (data['avatar_url'] ?? '').toString();
+          _loadedCountry = (data['country'] ?? '').toString();
+          _loadedUserIdNumber = (data['user_id_number'] ?? '').toString();
+          _loadedSvip = (data['svip_level'] ?? '').toString();
+        });
+      }
+    } catch (e) {
+      debugPrint('load user error: $e');
+    }
+  }
+
+  String _loadedUserName = '';
+  String _loadedAvatarUrl = '';
+  String _loadedCountry = '';
+  String _loadedUserIdNumber = '';
+  String _loadedSvip = '';
+
 
   @override
   Widget build(BuildContext context) {
