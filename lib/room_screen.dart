@@ -1249,7 +1249,7 @@ void _cleanRoomMessages(BuildContext context) {
         }); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can play video"), backgroundColor: Colors.redAccent)); } } else if (tool["name"] == "Wheel") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.push(context, MaterialPageRoute(builder: (context) => GenericWheelGame(roundId: 1, gameId: 'demo_wheel', title: 'Lucky Wheel', items: [{'label': 'Prize 1', 'color': Colors.red}, {'label': 'Prize 2', 'color': Colors.green}, {'label': 'Prize 3', 'color': Colors.blue}, {'label': 'Prize 4', 'color': Colors.orange}], themeColor: Colors.purpleAccent))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } else { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${tool["name"]} coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } }, child: Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(4),
                         decoration: const BoxDecoration(),
                         child: tool['isAsset'] == true
                             ? Image.asset(tool['icon'], width: 56, height: 56)
@@ -1567,7 +1567,7 @@ void _cleanRoomMessages(BuildContext context) {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _buildGlassIcon('assets/icons/new_grid.png', 26, onTap: () => _showPartyTools(context)),
+                      _buildGlassIcon('assets/icons/new_grid.png', 34, onTap: () => _showPartyTools(context)),
                       GestureDetector(
                         onTap: () => setState(() => _isRoomMuted = !_isRoomMuted),
                         child: Stack(
@@ -1575,7 +1575,7 @@ void _cleanRoomMessages(BuildContext context) {
                           children: [
                             Opacity(
                               opacity: _isRoomMuted ? 0.45 : 1.0,
-                              child: _buildGlassIcon('assets/icons/new_volume.png', 26),
+                              child: _buildGlassIcon('assets/icons/new_volume.png', 34),
                             ),
                             if (_isRoomMuted)
                               const Positioned(
@@ -1585,12 +1585,12 @@ void _cleanRoomMessages(BuildContext context) {
                           ],
                         ),
                       ),
-                      _buildGlassIcon('assets/icons/new_wand.png', 26, onTap: () => _showSoundEffectSheet(context)),
-                      _buildGlassIcon('assets/icons/new_chat.png', 26, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
+                      _buildGlassIcon('assets/icons/new_wand.png', 34, onTap: () => _showSoundEffectSheet(context)),
+                      _buildGlassIcon('assets/icons/new_chat.png', 34, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
-                        _buildGlassIcon('assets/icons/new_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
-                      _buildGlassIcon('assets/icons/new_game.png', 26),
-                      _buildGlassIcon('assets/icons/new_gift.png', 36, onTap: () => _showGiftSheet(context)),
+                        _buildGlassIcon('assets/icons/new_emoji.png', 34, onTap: () => _showEmojiMenu(context)),
+                      _buildGlassIcon('assets/icons/new_game.png', 34),
+                      _buildGlassIcon('assets/icons/new_gift.png', 44, onTap: () => _showGiftSheet(context)),
                     ],
                   ),
                 ),
