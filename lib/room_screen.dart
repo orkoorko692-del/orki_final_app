@@ -1396,7 +1396,7 @@ if (sel != null) {
                             onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => RoomInfoScreen(roomName: _roomName, coverImage: _roomCoverImage, announcement: _announcement, country: _roomCountry)),
+                      MaterialPageRoute(builder: (context) => RoomInfoScreen(roomId: widget.roomId, roomName: _roomName, coverImage: _roomCoverImage, announcement: _announcement, country: _roomCountry)),
                       ).then((_) { _fetchRoomData(); _fetchMicCount(); });
                             },
                         child: CircleAvatar(
