@@ -1648,8 +1648,8 @@ ConstrainedBox(
                       _buildGlassIcon('assets/icons/new_wand.png', 34, onTap: () => _showSoundEffectSheet(context)),
                       _buildGlassIcon('assets/icons/new_chat.png', 34, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
-                        _buildGlassIcon('assets/icons/new_emoji.png', 34, onTap: () => _showEmojiMenu(context)),
-                      _buildGlassIcon('assets/icons/new_game.png', 34),
+                        _buildGlassIcon('assets/icons/new_emoji.png', 30, onTap: () => _showEmojiMenu(context)),
+                      _buildGlassIcon('assets/icons/new_game.png', 40),
                       _buildGlassIcon('assets/icons/new_gift.png', 44, onTap: () => _showGiftSheet(context)),
                     ],
                   ),
@@ -1742,14 +1742,27 @@ ConstrainedBox(
 Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     return GestureDetector(
       onTap: onTap,
-      child: Image.asset(
-        imagePath,
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) {
-          return Icon(Icons.image_not_supported, color: Colors.white, size: size);
-        },
+      child: Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.55),
+              blurRadius: 6,
+              spreadRadius: 1,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Image.asset(
+          imagePath,
+          width: size,
+          height: size,
+          fit: BoxFit.contain,
+          errorBuilder: (context, error, stackTrace) {
+            return Icon(Icons.image_not_supported, color: Colors.white, size: size);
+          },
+        ),
       ),
     );
   }
