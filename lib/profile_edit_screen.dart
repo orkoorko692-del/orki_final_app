@@ -417,14 +417,4 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   
 
   
-  Future<void> _openCountryPicker() async {
-    final picked = await Navigator.push<String>(
-      context,
-      MaterialPageRoute(builder: (_) => CountryPickerPage(flagFor: _flagFor, common: _commonCountries, all: _allCountries)),
-    );
-    if (picked != null && mounted) {
-      setState(() => _countryController.text = picked);
-    }
-  }
-
 }
