@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'local_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class UserProfilePage extends StatefulWidget {
@@ -15,18 +16,30 @@ class _UserProfilePageState extends State<UserProfilePage> {
   @override
   void initState() {
     super.initState();
+    _resolveUserId();
+  }
+
+
+  Future<void> _resolveUserId() async {
     if (widget.userId != null && widget.userId!.isNotEmpty) {
+      _effectiveUserId = widget.userId;
+    } else {
+      try {
+        _effectiveUserId = await LocalService.getData('user_id');
+      } catch (_) {}
+    }
+    if (_effectiveUserId != null && _effectiveUserId!.isNotEmpty) {
       _loadUserData();
     }
   }
 
   Future<void> _loadUserData() async {
-    if (widget.userId == null || widget.userId!.isEmpty) return;
+    if (_effectiveUserId == null || _effectiveUserId!.isEmpty) return;
     try {
       final data = await Supabase.instance.client
           .from('users')
           .select()
-          .eq('id', widget.userId!)
+          .eq('id', _effectiveUserId!)
           .maybeSingle();
       if (data != null && mounted) {
         setState(() {
@@ -48,6 +61,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
   String _loadedUserIdNumber = '';
   String _loadedSvip = '';
   int _loadedJoinDays = -1;
+  String? _effectiveUserId;
 
 
   @override
