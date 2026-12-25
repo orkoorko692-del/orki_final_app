@@ -1596,20 +1596,8 @@ ConstrainedBox(
                     ],
                   ),
                 ),
-                  if (_roomMessages.isNotEmpty)
-                    Container(
-                      height: 320, // উচ্চতা বাড়ানো হলো
-                      margin: const EdgeInsets.only(top: 60, bottom: 40), // উপরে-নিচে ফাঁকা জায়গা
-                      padding: const EdgeInsets.only(left: 20, right: 100), // ডান দিকে আরও জায়গা
-                      child: ListView.builder(
-          reverse: true,
-                        itemCount: _roomMessages.length,
-                        itemBuilder: (context, index) {
-              return _buildPremiumMessage(index);
-                        },
-                      ),
-                    ),
-                  // === মেসেজ লিস্ট শেষ ===
+              // (চ্যাট ব্লক নিচে Expanded এ সরানো হয়েছে)
+
                       ],
                     ),
                   ),
