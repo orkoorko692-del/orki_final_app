@@ -38,7 +38,14 @@ class VoiceCallService {
       _listener = room.createListener();
 
       // ৪. Connect
-      await room.connect(url, token);
+      await room.connect(
+        url,
+        token,
+        options: const RoomConnectOptions(
+          // Force TCP to bypass UDP restrictions on mobile networks
+          rtcConfig: {'iceTransportPolicy': 'relay'},
+        ),
+      );
 
       // ৫. মাইক enable করো
       await room.localParticipant?.setMicrophoneEnabled(true);
