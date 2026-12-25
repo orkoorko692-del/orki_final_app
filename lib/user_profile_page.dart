@@ -25,7 +25,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
     try {
       final data = await Supabase.instance.client
           .from('users')
-          .select('id, name, avatar_url, country, user_id_number, coins, svip_level')
+          .select()
           .eq('id', widget.userId!)
           .maybeSingle();
       if (data != null && mounted) {
@@ -47,6 +47,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
   String _loadedCountry = '';
   String _loadedUserIdNumber = '';
   String _loadedSvip = '';
+  int _loadedJoinDays = -1;
 
 
   @override
@@ -126,7 +127,10 @@ class _UserProfilePageState extends State<UserProfilePage> {
                 style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
                     const SizedBox(height: 6),
-                    const Text('Join days: —', style: TextStyle(color: Colors.black54)),
+                    Text(
+                'Join days: ${_loadedJoinDays >= 0 ? _loadedJoinDays : '—'}',
+                style: const TextStyle(color: Colors.black54),
+              ),
                     const SizedBox(height: 4),
                     Text(
                 'ID: ${_loadedUserIdNumber.isEmpty ? '—' : _loadedUserIdNumber}',
