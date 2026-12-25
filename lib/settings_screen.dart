@@ -416,7 +416,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     builder: (_) => MicCountScreen(roomId: widget.roomId, initialCount: _micCount),
                   ),
                 );
-                if (res != null && mounted) setState(() => _micCount = res);
+                if (res != null && mounted) {
+                  setState(() => _micCount = res);
+                  Navigator.of(context).pop(res);
+                }
               },
               child: _buildSettingsItem('Number of Mic', '${_micCount}'),
             ),
