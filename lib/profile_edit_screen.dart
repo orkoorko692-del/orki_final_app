@@ -353,7 +353,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     'Tonga', 'Trinidad and Tobago', 'Tunisia', 'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda', 'Ukraine',
     'United Arab Emirates', 'United Kingdom', 'United States', 'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican', 'Venezuela',
     'Vietnam', 'Yemen', 'Zambia', 'Zimbabwe',
-  ]
+  ];
 
   String _flagFor(String country) {
     final c = country.trim().toLowerCase();
