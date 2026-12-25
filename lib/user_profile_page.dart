@@ -12,6 +12,14 @@ class UserProfilePage extends StatefulWidget {
 class _UserProfilePageState extends State<UserProfilePage> {
   int _tabIndex = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.userId != null && widget.userId!.isNotEmpty) {
+      _loadUserData();
+    }
+  }
+
   Future<void> _loadUserData() async {
     if (widget.userId == null || widget.userId!.isEmpty) return;
     try {
@@ -69,7 +77,9 @@ class _UserProfilePageState extends State<UserProfilePage> {
                     child: CircleAvatar(
                       radius: 34,
                       backgroundColor: Colors.orange,
-                      backgroundImage: const AssetImage('assets/orki_login.png'),
+                      backgroundImage: _loadedAvatarUrl.isNotEmpty && _loadedAvatarUrl.startsWith('http')
+                        ? NetworkImage(_loadedAvatarUrl) as ImageProvider
+                        : const AssetImage('assets/orki_login.png'),
                     ),
                   ),
                   Positioned(
@@ -111,11 +121,17 @@ class _UserProfilePageState extends State<UserProfilePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('ORko', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                    Text(
+                _loadedUserName.isEmpty ? 'User' : _loadedUserName,
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
                     const SizedBox(height: 6),
                     const Text('Join days: —', style: TextStyle(color: Colors.black54)),
                     const SizedBox(height: 4),
-                    const Text('ID: —', style: TextStyle(color: Colors.black54)),
+                    Text(
+                'ID: ${_loadedUserIdNumber.isEmpty ? '—' : _loadedUserIdNumber}',
+                style: const TextStyle(color: Colors.black54),
+              ),
                     const SizedBox(height: 16),
 
                     _sectionTitle('Nameplate', trailing: null),
