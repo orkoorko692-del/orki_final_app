@@ -135,6 +135,21 @@ class _HomeScreenState extends State<HomeScreen> {
           .order('created_at', ascending: false)
           .limit(1)
           .maybeSingle();
+      if (data != null) {
+        try {
+          final hostCountry = (data['country'] ?? '').toString();
+          if (hostCountry.trim().isEmpty) {
+            final hostUser = await Supabase.instance.client
+                .from('users')
+                .select('country')
+                .eq('id', data['host_id'])
+                .maybeSingle();
+            if (hostUser != null && hostUser['country'] != null) {
+              data['country'] = hostUser['country'];
+            }
+          }
+        } catch (_) {}
+      }
       if (mounted) {
         setState(() {
           _myRoom = data;
