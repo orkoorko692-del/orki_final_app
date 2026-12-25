@@ -151,9 +151,48 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_isCreating) return;
     setState(() => _isCreating = true);
     try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Please login first')),
+          );
+        }
+        return;
+      }
+      // Fetch user info (name, country, 9-digit id number)
+      final userData = await Supabase.instance.client
+          .from('users')
+          .select('name, country, user_id_number')
+          .eq('id', userId)
+          .maybeSingle();
+      final userName = (userData?['name'] ?? 'My Room').toString();
+      final userCountry = (userData?['country'] ?? '').toString();
+      final roomNumber = (userData?['user_id_number'] ?? '').toString();
+
+      final inserted = await Supabase.instance.client.from('rooms').insert({
+        'name': userName,
+        'host_id': userId,
+        'description': '',
+        'cover_image': '',
+        'mic_count': 5,
+        'listeners_count': 0,
+        'is_active': true,
+        'is_locked': false,
+        'room_number': roomNumber,
+        'country': userCountry,
+      }).select().single();
+
+      if (!mounted) return;
       await Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const CreateRoomScreen()),
+        MaterialPageRoute(
+          builder: (_) => RoomScreen(
+            roomId: inserted['id'].toString(),
+            roomName: inserted['name'].toString(),
+            isHost: true,
+          ),
+        ),
       );
       await _fetchMyRoom();
       if (mounted) setState(() {});
