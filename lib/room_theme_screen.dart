@@ -295,7 +295,10 @@ class _RoomThemeScreenState extends State<RoomThemeScreen>
         children: [
           _buildThemesGrid(),
           _buildMyThemes(),
-          _buildCustomizeTab(),
+          _CustomThemePage(
+            roomId: widget.roomId,
+            goldBalance: _goldBalance,
+          ),
         ],
       ),
     );
@@ -526,13 +529,13 @@ class _CustomThemePageState extends State<_CustomThemePage> {
                 itemExtent: 36,
                 diameterRatio: 1.6,
                 physics: const FixedExtentScrollPhysics(),
-                onSelectedItemChanged: (i) => temp = 12 + i,
+                onSelectedItemChanged: (i) => temp = 1 + i,
                 childDelegate: ListWheelChildBuilderDelegate(
-                  childCount: 19, // 12..30
+                  childCount: 30, // 1..30
                   builder: (_, i) => Center(
-                    child: Text('${12 + i}',
+                    child: Text('${1 + i}',
                         style: TextStyle(
-                          color: (12 + i) == temp ? const Color(0xFFE040FB) : Colors.white70,
+                          color: (1 + i) == temp ? const Color(0xFFE040FB) : Colors.white70,
                           fontSize: 16,
                         )),
                   ),
