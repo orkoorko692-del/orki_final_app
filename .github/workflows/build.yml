@@ -14,6 +14,7 @@ jobs:
           flutter-version: '3.19.0'
           channel: 'stable'
       - run: flutter create --platforms=android .
+      - run: sed -i 's/minSdkVersion 19/minSdkVersion 21/' android/app/build.gradle
       - name: Set Kotlin version to 1.8.0
         run: |
           python3 - << 'KPY'
