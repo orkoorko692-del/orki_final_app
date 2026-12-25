@@ -49,13 +49,13 @@ class _MicCountScreenState extends State<MicCountScreen> {
     return GestureDetector(
       onTap: () => setState(() => _selected = n),
       child: Container(
-        height: 40,
+        height: 34,
         decoration: BoxDecoration(
           color: const Color(0xFF2A2438),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(17),
           border: Border.all(
             color: selected ? const Color(0xFFE040FB) : Colors.transparent,
-            width: 1.5,
+            width: 1.3,
           ),
         ),
         alignment: Alignment.center,
@@ -63,7 +63,7 @@ class _MicCountScreenState extends State<MicCountScreen> {
           '$n',
           style: TextStyle(
             color: selected ? const Color(0xFFE040FB) : Colors.white70,
-            fontSize: 15,
+            fontSize: 13,
             fontWeight: selected ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -357,14 +357,14 @@ class _MicCountScreenState extends State<MicCountScreen> {
                   activeColor: const Color(0xFFE040FB),
                   onChanged: (v) => setState(() => _useRecommendedTheme = v ?? true),
                 ),
-                const Text('Use recommended theme', style: TextStyle(color: Colors.white70, fontSize: 14)),
+                const Text('Use recommended theme', style: TextStyle(color: Colors.white70, fontSize: 13)),
               ],
             ),
           ),
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
               child: GestureDetector(
                 onTap: _saving ? null : _confirm,
                 child: Container(
