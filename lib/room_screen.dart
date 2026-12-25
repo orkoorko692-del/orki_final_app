@@ -992,7 +992,7 @@ void _cleanRoomMessages(BuildContext context) {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) {
           return Container(
-            height: MediaQuery.of(ctx).size.height * 0.72,
+            height: MediaQuery.of(ctx).size.height * 0.50,
             decoration: const BoxDecoration(
               color: Color(0xFF1E1E1E),
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -1003,13 +1003,13 @@ void _cleanRoomMessages(BuildContext context) {
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
                   child: Row(
                     children: [
-                      const Icon(Icons.monetization_on, color: Color(0xFFE040FB), size: 20),
+                      const Icon(Icons.monetization_on, color: Color(0xFFD4AF37), size: 20),
                       const SizedBox(width: 6),
                       Text('$_giftCoinsBalance', style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold)),
                       const SizedBox(width: 16),
                       GestureDetector(
                         onTap: () {},
-                        child: const Text('Recharge>', style: TextStyle(color: Color(0xFFE040FB), fontSize: 13, fontWeight: FontWeight.w600)),
+                        child: const Text('Recharge>', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w500)),
                       ),
                     ],
                   ),
@@ -1063,7 +1063,7 @@ void _cleanRoomMessages(BuildContext context) {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             color: Colors.white.withOpacity(0.04),
-                            border: Border.all(color: sel ? const Color(0xFFE040FB) : Colors.transparent, width: 1.5),
+                            border: Border.all(color: sel ? const Color(0xFFD4AF37) : Colors.transparent, width: 1.5),
                           ),
                           child: Column(
                             children: [
@@ -1072,7 +1072,7 @@ void _cleanRoomMessages(BuildContext context) {
                                   child: Container(
                                     width: 50, height: 50,
                                     decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF4A148C).withOpacity(0.5)),
-                                    child: const Icon(Icons.card_giftcard, color: Color(0xFFE040FB), size: 26),
+                                    child: const Icon(Icons.card_giftcard, color: Color(0xFFD4AF37), size: 26),
                                   ),
                                 ),
                               ),
@@ -1084,7 +1084,7 @@ void _cleanRoomMessages(BuildContext context) {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Icon(Icons.monetization_on, color: Color(0xFFE040FB), size: 10),
+                                  const Icon(Icons.monetization_on, color: Color(0xFFD4AF37), size: 10),
                                   const SizedBox(width: 2),
                                   Text('${g['price']}', style: const TextStyle(color: Colors.white54, fontSize: 10)),
                                 ],
@@ -1137,7 +1137,7 @@ void _cleanRoomMessages(BuildContext context) {
                             child: Row(
                               children: [
                                 const Text('To ', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                                Expanded(child: Text(_giftTarget, style: const TextStyle(color: Color(0xFFE040FB), fontSize: 12, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis)),
+                                Expanded(child: Text(_giftTarget, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500), overflow: TextOverflow.ellipsis)),
                                 const Icon(Icons.keyboard_arrow_up, color: Colors.white54, size: 18),
                               ],
                             ),
@@ -1158,7 +1158,7 @@ void _cleanRoomMessages(BuildContext context) {
                                 itemCount: _giftCounts.length,
                                 itemBuilder: (_, i) => ListTile(
                                   dense: true,
-                                  title: Center(child: Text('${_giftCounts[i]}', style: TextStyle(color: _giftCount == _giftCounts[i] ? const Color(0xFFE040FB) : Colors.white70, fontSize: 14))),
+                                  title: Center(child: Text('${_giftCounts[i]}', style: TextStyle(color: _giftCount == _giftCounts[i] ? const Color(0xFFD4AF37) : Colors.white70, fontSize: 14))),
                                   onTap: () => Navigator.pop(c, _giftCounts[i]),
                                 ),
                               ),
