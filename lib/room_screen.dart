@@ -1397,7 +1397,7 @@ if (sel != null) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => RoomInfoScreen(roomName: _roomName, coverImage: _roomCoverImage, announcement: _announcement, country: _roomCountry)),
-                      ).then((_) => _fetchRoomData());
+                      ).then((_) { _fetchRoomData(); _fetchMicCount(); });
                             },
                         child: CircleAvatar(
                           radius: 22,
