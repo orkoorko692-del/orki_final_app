@@ -1596,7 +1596,20 @@ ConstrainedBox(
                     ],
                   ),
                 ),
-              // (চ্যাট ব্লক নিচে Expanded এ সরানো হয়েছে)
+              // === চ্যাট মেসেজ লিস্ট ===
+              if (_roomMessages.isNotEmpty)
+                Container(
+                  height: 320,
+                  margin: const EdgeInsets.only(top: 10, bottom: 40),
+                  padding: const EdgeInsets.only(left: 20, right: 100),
+                  child: ListView.builder(
+                    reverse: true,
+                    itemCount: _roomMessages.length,
+                    itemBuilder: (context, index) {
+                      return _buildPremiumMessage(index);
+                    },
+                  ),
+                ),
 
                       ],
                     ),
