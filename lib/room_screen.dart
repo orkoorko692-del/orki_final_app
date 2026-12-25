@@ -1549,7 +1549,12 @@ if (sel != null) {
                       children: [
                         const SizedBox(height: 30), // মাইকগুলোকে একটু নিচে নামানোর জন্য
                         // === ডাইনামিক মাইক সিট লেআউট (রেফারেন্স প্যাটার্ন) ===
-                        ..._buildMicLayout(),
+ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: _micCount <= 5 ? 140 : (_micCount <= 10 ? 240 : 340),
+          ),
+          child: Column(children: _buildMicLayout()),
+        ),
 
                         // ভবিষ্যতে এখানে আরও Row যোগ করলে মাইক বাড়বে এবং চ্যাট নিচে নামবে
 
