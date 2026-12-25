@@ -19,6 +19,13 @@ class _RoomInfoScreenState extends State<RoomInfoScreen> {
   String? _country;
 
 
+  @override
+  void initState() {
+    super.initState();
+    _country = widget.country;
+    _loadCountry();
+  }
+
   Future<void> _loadCountry() async {
     if (widget.roomId == null || widget.roomId!.isEmpty) return;
     try {
