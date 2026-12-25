@@ -7,6 +7,7 @@ environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
+  video_player: ^2.9.2
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.2
@@ -29,6 +30,7 @@ flutter:
     - assets/room_themes/
     - assets/edit_profile_bg.jpg
     - assets/svip_bg_new2.png
+    - assets/login_bg.mp4
     - assets/svip_bg_lower.png
     - assets/new_nameplate10.png
     - assets/new_nameplate9.png

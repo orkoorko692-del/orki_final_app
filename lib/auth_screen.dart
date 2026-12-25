@@ -1,11 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'local_service.dart';
 import 'main_screen.dart';
 
-class AuthScreen extends StatelessWidget {
+class AuthScreen extends StatefulWidget {
   const AuthScreen({Key? key}) : super(key: key);
+
+  @override
+  State<AuthScreen> createState() => _AuthScreenState();
+}
+
+class _AuthScreenState extends State<AuthScreen> {
+  VideoPlayerController? _bgVideoController;
+
+  @override
+  void initState() {
+    super.initState();
+    _initBgVideo();
+  }
+
+  @override
+  void dispose() {
+    _bgVideoController?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _initBgVideo() async {
+    try {
+      final ctrl = VideoPlayerController.asset('assets/login_bg.mp4');
+      await ctrl.initialize();
+      await ctrl.setLooping(true);
+      await ctrl.setVolume(0.0);
+      await ctrl.play();
+      if (mounted) {
+        setState(() => _bgVideoController = ctrl);
+      }
+    } catch (e) {
+      debugPrint('auth bg video error: $e');
+    }
+  }
 
   // সব বাটনের জন্য একই লজিক — আগের মতোই
   Future<void> _signInWithGoogle(BuildContext context) async {
@@ -64,12 +99,24 @@ class AuthScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // পুরো স্ক্রিন জুড়ে নতুন ছবি
-          Image.asset(
-            'assets/orki_login.png',
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-          ),
+          // ভিডিও ব্যাকগ্রাউন্ড (লুপ, মিউট) + ফলব্যাক PNG
+          if (_bgVideoController != null &&
+              _bgVideoController!.value.isInitialized)
+            FittedBox(
+              fit: BoxFit.cover,
+              child: SizedBox(
+                width: _bgVideoController!.value.size.width,
+                height: _bgVideoController!.value.size.height,
+                child: VideoPlayer(_bgVideoController!),
+              ),
+            )
+          else
+            Image.asset(
+              'assets/orki_login.png',
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            ),
 
           // ছবির বাটনগুলোর ওপর transparent ট্যাপ এরিয়া
           // (ছবির অনুপাত অনুযায়ী শতাংশে বসানো — সব স্ক্রিনে মিলবে)
