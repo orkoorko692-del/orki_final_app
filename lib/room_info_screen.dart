@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'settings_screen.dart';
 
 class RoomInfoScreen extends StatefulWidget {
@@ -15,6 +16,33 @@ class RoomInfoScreen extends StatefulWidget {
 
 class _RoomInfoScreenState extends State<RoomInfoScreen> {
   int _tab = 0;
+  String? _country;
+
+
+  Future<void> _loadCountry() async {
+    if (widget.roomId == null || widget.roomId!.isEmpty) return;
+    try {
+      final data = await Supabase.instance.client
+          .from('rooms')
+          .select('country, host_id')
+          .eq('id', widget.roomId!)
+          .maybeSingle();
+      String c = (data?['country'] ?? '').toString();
+      if (c.trim().isEmpty && data?['host_id'] != null) {
+        final u = await Supabase.instance.client
+            .from('users')
+            .select('country')
+            .eq('id', data!['host_id'])
+            .maybeSingle();
+        c = (u?['country'] ?? '').toString();
+      }
+      if (mounted && c.trim().isNotEmpty) {
+        setState(() => _country = c);
+      }
+    } catch (e) {
+      debugPrint('load country error: $e');
+    }
+  }
 
   void _openSettings() {
     Navigator.push(
@@ -115,7 +143,7 @@ class _RoomInfoScreenState extends State<RoomInfoScreen> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(27, 4, 16, 0),
                       child: Text(
-                        ((widget.country != null && widget.country!.trim().isNotEmpty) ? '${_countryToFlagForInfo(widget.country)} ${widget.country!.trim()}' : '—'),
+                        ((_country != null && _country!.trim().isNotEmpty) ? '${_countryToFlagForInfo(_country)} ${_country!.trim()}' : '—'),
                         style: const TextStyle(color: Colors.white70, fontSize: 12),
                       ),
                     ),
