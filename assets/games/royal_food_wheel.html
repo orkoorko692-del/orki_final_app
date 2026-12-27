@@ -18,7 +18,7 @@
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
     .status-dot.spinning { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
     .status-dot.winner { background: #fde047; box-shadow: 0 0 12px #fde047; }
-    .wheel-stage { position: relative; z-index: 4; width: 290px; height: 290px; margin: 0 auto; flex-shrink: 0; background: url('wheel_roulette.png') center/contain no-repeat; }
+    .wheel-stage { position: relative; z-index: 4; width: 320px; height: 320px; margin: 8px auto 0; flex-shrink: 0; background: url('wheel_roulette.png') center/contain no-repeat; }
     .stand-leg { position: absolute; bottom: 2px; width: 28px; height: 155px; border-radius: 8px; background: linear-gradient(90deg, #271108 0%, #5c2a12 45%, #3d1b0b 80%, #1c0b05 100%); border: 1px solid rgba(250,204,21,0.4); box-shadow: 0 8px 18px rgba(0,0,0,0.75); z-index: 1;  display: none; }
     .stand-leg.left { left: 102px; transform: rotate(15deg); transform-origin: top center; }
     .stand-leg.right { right: 102px; transform: rotate(-15deg); transform-origin: top center; }
@@ -38,7 +38,7 @@
     .hub-label { font-size: 8px; letter-spacing: 1px; font-weight: 800; color: #fde68a; opacity: 0.9; }
     .hub-time { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 12px rgba(250,204,21,0.6); line-height: 1.05; }
     .hub-time.urgent { color: #f87171; text-shadow: 0 0 14px rgba(239,68,68,0.85); }
-    .pod { position: absolute; top: 50%; left: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: transparent; padding: 0; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .pod { position: absolute; top: 50%; left: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; background: transparent; padding: 0; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); background-size: cover; background-position: center; background-repeat: no-repeat; }
     .pod-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; background: transparent; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: visible; }
     .pod-emoji { display: none; }
     .pod-bet { margin-top: 2px; padding: 1px 6px; border-radius: 99px; background: transparent; border: none; font-size: 11px; font-weight: 900; color: #fff; z-index: 3; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.9); position: relative; top: 38px; }
@@ -53,8 +53,8 @@
     @keyframes winPulse { from { filter: brightness(1.05); } to { filter: brightness(1.38); } }
     .repeat-btn { position: absolute; right: 2px; bottom: 8px; z-index: 14; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #fff3b0; background: linear-gradient(180deg, #fde047, #d97706); color: #271105; font-size: 12px; font-weight: 900; cursor: pointer; }
     .console-wrap { position: relative; z-index: 5; width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    .guide-ribbon { display: flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: #fde68a; opacity: 0.9; text-transform: uppercase; }
-    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .guide-ribbon { display: none; }
+    .quick-grid { display: none; }
     .vip-plate { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(250,204,21,0.5); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 900; letter-spacing: 0.8px; color: #fef3c7; cursor: pointer; }
     .vip-plate.meat { background: linear-gradient(135deg, #2b0b12 0%, #5e1323 55%, #1f070c 100%); }
     .vip-plate.veg { background: linear-gradient(135deg, #07261c 0%, #0d4a35 55%, #051c14 100%); }
@@ -206,7 +206,7 @@
       const podsLayer = document.getElementById("podsLayer");
       const marquee = document.getElementById("marqueeRing");
       spokesLayer.innerHTML = ""; podsLayer.innerHTML = ""; marquee.innerHTML = "";
-      const radius = 110;
+      const radius = 120;
       SLOTS.forEach((slot, i) => {
         const deg = -90 + i * 45;
         const rad = (deg * Math.PI) / 180;
