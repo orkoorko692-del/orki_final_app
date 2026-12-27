@@ -32,6 +32,7 @@ flutter:
     - assets/room_themes/
     - assets/edit_profile_bg.jpg
     - assets/svip_bg_new2.png
+    - assets/games/
     - assets/login_bg.mp4
     - assets/svip_bg_lower.png
     - assets/new_nameplate10.png

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Royal Food Wheel — VIP Casino Edition</title>
+  <style>
+    :root { --gold-1: #fff6c2; --gold-2: #facc15; --gold-3: #d97706; --gold-4: #78350f; --obsidian: #07080d; --panel-bg: rgba(12,14,22,0.88); }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body { width: 100%; min-height: 100vh; background: #05060a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; overflow-x: hidden; }
+    .app { position: relative; width: 100%; max-width: 430px; min-height: 100vh; background: radial-gradient(circle at 50% 0%, rgba(250,204,21,0.16), transparent 46%), linear-gradient(180deg, #0d1018 0%, #07080d 60%, #05060a 100%); display: flex; flex-direction: column; align-items: center; padding: 12px 12px 24px; gap: 10px; overflow: hidden; }
+    .top-bar { position: relative; z-index: 5; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff3b0; background: radial-gradient(circle at 30% 25%, #fde047, #d97706 70%, #92400e); color: #2d1606; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; cursor: pointer; }
+    .icon-btn:active { transform: scale(0.93); }
+    .top-right { display: flex; gap: 8px; }
+    .round-pill { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.55); background: rgba(15,18,28,0.85); color: #fef08a; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+    .status-banner { position: relative; z-index: 5; padding: 5px 18px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.45); background: rgba(10,12,18,0.9); display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; color: #fef3c7; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
+    .status-dot.spinning { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+    .status-dot.winner { background: #fde047; box-shadow: 0 0 12px #fde047; }
+    .wheel-stage { position: relative; z-index: 4; width: 320px; height: 320px; margin: 2px auto 0; flex-shrink: 0; }
+    .stand-leg { position: absolute; bottom: 2px; width: 28px; height: 155px; border-radius: 8px; background: linear-gradient(90deg, #271108 0%, #5c2a12 45%, #3d1b0b 80%, #1c0b05 100%); border: 1px solid rgba(250,204,21,0.4); box-shadow: 0 8px 18px rgba(0,0,0,0.75); z-index: 1; }
+    .stand-leg.left { left: 102px; transform: rotate(15deg); transform-origin: top center; }
+    .stand-leg.right { right: 102px; transform: rotate(-15deg); transform-origin: top center; }
+    .stand-bar { position: absolute; bottom: 42px; left: 102px; right: 102px; height: 16px; border-radius: 6px; background: linear-gradient(180deg, #5c2a12, #2b1207); border: 1px solid rgba(250,204,21,0.35); z-index: 2; }
+    .stand-foot { position: absolute; bottom: 0; width: 44px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #fef08a, #ca8a04, #78350f); border: 1px solid #fff3b0; z-index: 3; display: flex; justify-content: space-around; align-items: center; }
+    .stand-foot.left { left: 78px; }
+    .stand-foot.right { right: 78px; }
+    .rivet { width: 5px; height: 5px; border-radius: 50%; background: #271108; border: 1px solid #fef08a; }
+    .spoke { position: absolute; top: 50%; left: 50%; width: 112px; height: 10px; margin-top: -5px; border-radius: 99px; background: linear-gradient(180deg, #fde047, #b45309 55%, #451a03); border: 1px solid rgba(255,243,176,0.55); transform-origin: 0% 50%; z-index: 2; display: flex; align-items: center; justify-content: center; }
+    .spoke-led { width: 7px; height: 7px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #f59e0b; margin-left: 24px; }
+    .marquee-ring { position: absolute; inset: 42px; border-radius: 50%; pointer-events: none; z-index: 3; }
+    .bulb { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #facc15; animation: chaseBulb 1.2s infinite alternate; }
+    @keyframes chaseBulb { 0% { opacity: 0.35; transform: translate(var(--tx), var(--ty)) scale(0.8); } 100% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.2); } }
+    .center-hub { position: absolute; top: 50%; left: 50%; width: 112px; height: 112px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #2c2419, #0e0d12 75%); border: 3px solid #fde047; box-shadow: 0 0 22px rgba(250,204,21,0.45), inset 0 0 18px rgba(0,0,0,0.85); z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .timer-ring { position: absolute; inset: -6px; width: 118px; height: 118px; transform: rotate(-90deg); pointer-events: none; }
+    .hub-crown { font-size: 20px; line-height: 1; margin-bottom: 2px; filter: drop-shadow(0 0 6px rgba(250,204,21,0.7)); }
+    .hub-label { font-size: 8px; letter-spacing: 1px; font-weight: 800; color: #fde68a; opacity: 0.9; }
+    .hub-time { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 12px rgba(250,204,21,0.6); line-height: 1.05; }
+    .hub-time.urgent { color: #f87171; text-shadow: 0 0 14px rgba(239,68,68,0.85); }
+    .pod { position: absolute; top: 50%; left: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; background: linear-gradient(145deg, #fff3b0, #d97706 45%, #78350f); padding: 3px; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .pod-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #2a2430 0%, #101118 70%, #07080d 100%); border: 1.5px solid rgba(255,243,176,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+    .pod-emoji { font-size: 26px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.7)); z-index: 2; }
+    .pod-bet { margin-top: 2px; padding: 1px 6px; border-radius: 99px; background: rgba(0,0,0,0.72); border: 1px solid rgba(250,204,21,0.35); font-size: 9px; font-weight: 800; color: #fef3c7; z-index: 2; white-space: nowrap; }
+    .pod-mult { margin-top: 2px; padding: 1px 7px; border-radius: 99px; font-size: 10px; font-weight: 900; border: 1px solid rgba(255,255,255,0.35); }
+    .mult-5 { background: linear-gradient(180deg, #fde047, #ca8a04); color: #271105; }
+    .mult-10 { background: linear-gradient(180deg, #fb923c, #c2410c); color: #fff; }
+    .mult-15 { background: linear-gradient(180deg, #34d399, #047857); color: #fff; }
+    .mult-25 { background: linear-gradient(180deg, #60a5fa, #1d4ed8); color: #fff; }
+    .mult-45 { background: linear-gradient(180deg, #f43f5e, #9f1239); color: #fff; border-color: #fef08a; }
+    .pod.active { box-shadow: 0 0 24px #fde047, 0 0 42px rgba(245,158,11,0.85); z-index: 12; }
+    .pod.winner { box-shadow: 0 0 30px #fef08a, 0 0 55px #f59e0b; z-index: 15; animation: winPulse 0.6s infinite alternate; }
+    @keyframes winPulse { from { filter: brightness(1.05); } to { filter: brightness(1.38); } }
+    .repeat-btn { position: absolute; right: 2px; bottom: 8px; z-index: 14; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #fff3b0; background: linear-gradient(180deg, #fde047, #d97706); color: #271105; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .console-wrap { position: relative; z-index: 5; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .guide-ribbon { display: flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: #fde68a; opacity: 0.9; text-transform: uppercase; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vip-plate { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(250,204,21,0.5); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 900; letter-spacing: 0.8px; color: #fef3c7; cursor: pointer; }
+    .vip-plate.meat { background: linear-gradient(135deg, #2b0b12 0%, #5e1323 55%, #1f070c 100%); }
+    .vip-plate.veg { background: linear-gradient(135deg, #07261c 0%, #0d4a35 55%, #051c14 100%); }
+    .plate-badge { padding: 2px 6px; border-radius: 6px; font-size: 10px; background: rgba(250,204,21,0.18); border: 1px solid rgba(250,204,21,0.45); color: #fde047; }
+    .chip-tray { position: relative; z-index: 5; width: 100%; padding: 10px 8px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.45); background: linear-gradient(180deg, rgba(22,25,36,0.92), rgba(10,12,18,0.95)); display: flex; justify-content: space-between; align-items: center; }
+    .chip { width: 54px; height: 54px; border-radius: 50%; border: 4px dashed rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #fff; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.65); }
+    .chip.c-10k { background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 70%, #1e3a8a); }
+    .chip.c-100k { background: radial-gradient(circle at 35% 30%, #34d399, #047857 70%, #064e3b); }
+    .chip.c-1m { background: radial-gradient(circle at 35% 30%, #f87171, #b91c1c 70%, #7f1d1d); }
+    .chip.c-5m { background: radial-gradient(circle at 35% 30%, #c084fc, #7e22ce 70%, #581c87); }
+    .chip.c-10m { background: radial-gradient(circle at 35% 30%, #fde047, #b45309 70%, #451a03); color: #fff; }
+    .chip.selected { transform: translateY(-5px) scale(1.08); box-shadow: 0 0 0 3px #fde047, 0 8px 18px rgba(250,204,21,0.55); }
+    .dashboard { position: relative; z-index: 5; width: 100%; padding: 10px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.35); background: var(--panel-bg); display: flex; flex-direction: column; gap: 10px; }
+    .dash-top { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 8px; }
+    .dash-card { padding: 7px 9px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.35); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 800; }
+    .dash-card.center { flex-direction: column; justify-content: center; text-align: center; line-height: 1.2; }
+    .dash-card .lbl { font-size: 8px; color: #fde68a; }
+    .dash-card .val { font-size: 12px; color: #fff; }
+    .plus-btn { width: 22px; height: 22px; border-radius: 50%; border: none; background: #10b981; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; }
+    .history-btn { justify-content: center; cursor: pointer; color: #fef08a; }
+    .panel-row { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(250,204,21,0.18); display: flex; flex-direction: column; gap: 6px; }
+    .panel-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #fde68a; }
+    .results-strip { display: flex; gap: 6px; overflow-x: auto; min-height: 28px; align-items: center; }
+    .res-badge { width: 28px; height: 28px; border-radius: 50%; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .empty-note { font-size: 11px; color: rgba(255,255,255,0.45); font-style: italic; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 360px; background: #121520; border: 1px solid rgba(250,204,21,0.55); border-radius: 16px; padding: 16px; color: #fff; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: #fde047; font-weight: 800; }
+    .modal-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+    .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: rgba(15,18,28,0.95); border: 1px solid #fde047; color: #fef08a; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 120; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <button class="icon-btn" id="backBtn">‹</button>
+      <div class="round-pill" id="roundLabel">Round #1</div>
+      <div class="top-right">
+        <button class="icon-btn" id="helpBtn">?</button>
+        <button class="icon-btn" id="soundBtn"></button>
+      </div>
+    </div>
+    <div class="status-banner">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">BETTING OPEN</span>
+    </div>
+    <div class="wheel-stage" id="wheelStage">
+      <div class="stand-leg left"></div>
+      <div class="stand-leg right"></div>
+      <div class="stand-bar"></div>
+      <div class="stand-foot left"><span class="rivet"></span><span class="rivet"></span></div>
+      <div class="stand-foot right"><span class="rivet"></span><span class="rivet"></span></div>
+      <div id="spokesLayer"></div>
+      <div class="marquee-ring" id="marqueeRing"></div>
+      <div id="podsLayer"></div>
+      <div class="center-hub">
+        <svg class="timer-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5"></circle>
+          <circle id="timerArc" cx="60" cy="60" r="56" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="hub-crown">👑</div>
+        <div class="hub-label" id="hubLabel">SELECT TIME</div>
+        <div class="hub-time" id="hubTime">30</div>
+      </div>
+      <button class="repeat-btn" id="repeatBtn">↻ Repeat</button>
+    </div>
+    <div class="console-wrap">
+      <div class="guide-ribbon">SELECT CHIP • TAP MEDALLION</div>
+      <div class="quick-grid">
+        <button class="vip-plate meat" id="meatBtn"><span>MEAT</span><span class="plate-badge">×4</span></button>
+        <button class="vip-plate veg" id="vegBtn"><span>VEGGIES</span><span class="plate-badge">×4</span></button>
+      </div>
+    </div>
+    <div class="chip-tray" id="chipTray"></div>
+    <div class="dashboard">
+      <div class="dash-top">
+        <div class="dash-card"><span>🪙 <span id="balanceVal">0</span></span><button class="plus-btn" id="topupBtn">+</button></div>
+        <div class="dash-card center"><span class="lbl">DAILY REVENUE</span><span class="val" id="revenueVal">+0</span></div>
+        <div class="dash-card history-btn" id="historyBtn">My history ›</div>
+      </div>
+      <div class="panel-row"><div class="panel-head"><span>Results</span></div><div class="results-strip" id="resultsStrip"></div></div>
+      <div class="panel-row"><div class="panel-head"><span>Ranking</span><span>TOP WINNERS</span></div><div id="rankingBox"></div></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head"><span id="modalTitle">Info</span><button class="modal-close" id="modalClose">×</button></div>
+      <div id="modalBody" style="font-size:13px; line-height:1.5; color:#e5e7eb;"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const SLOTS = [
+      { id: 0, name: "Eggplant", emoji: "🍆", mult: 5, group: "veg" },
+      { id: 1, name: "Tomato", emoji: "🍅", mult: 5, group: "veg" },
+      { id: 2, name: "Potato", emoji: "🥔", mult: 5, group: "veg" },
+      { id: 3, name: "Broccoli", emoji: "🥦", mult: 5, group: "veg" },
+      { id: 4, name: "Crab", emoji: "🦀", mult: 10, group: "meat" },
+      { id: 5, name: "Burger", emoji: "🍔", mult: 15, group: "meat" },
+      { id: 6, name: "Kebab", emoji: "🍢", mult: 25, group: "meat" },
+      { id: 7, name: "Chicken", emoji: "🍗", mult: 45, group: "meat" }
+    ];
+    const CHIPS = [
+      { label: "10K", value: 10000, cls: "c-10k" },
+      { label: "100K", value: 100000, cls: "c-100k" },
+      { label: "1M", value: 1000000, cls: "c-1m" },
+      { label: "5M", value: 5000000, cls: "c-5m" },
+      { label: "10M", value: 10000000, cls: "c-10m" }
+    ];
+    const state = { round: 1, balance: 0, dailyRevenue: 0, selectedChip: 10000, bets: Array(8).fill(0), lastBets: Array(8).fill(0), resultsHistory: [], myHistory: [], ranking: [], phase: "betting", timeLeft: 30, soundOn: true };
+    const ROUND_SECONDS = 30;
+    const ARC_CIRCUMFERENCE = 2 * Math.PI * 56;
+    let timerInterval = null;
+    let audioCtx = null;
+    function unlockAudio() {
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; audioCtx = new AC(); }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function playTone(freq, dur, type, vol, delay) {
+      if (!state.soundOn || !audioCtx) return;
+      const now = audioCtx.currentTime + (delay || 0);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.08, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+    function sfxBet() { playTone(1240, 0.08, "sine", 0.09); playTone(1680, 0.08, "sine", 0.05, 0.04); }
+    function sfxSpin() { playTone(320, 0.04, "square", 0.04); }
+    function sfxWin() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.25, "triangle", 0.09, i * 0.09)); }
+    function fmt(n) { if (n >= 1e6) return (n / 1e6).toFixed(n % 1e6 === 0 ? 0 : 1) + "M"; if (n >= 1e3) return (n / 1e3).toFixed(n % 1e3 === 0 ? 0 : 1) + "K"; return String(n); }
+    let toastTimer = null;
+    function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1800); }
+    function renderWheel() {
+      const spokesLayer = document.getElementById("spokesLayer");
+      const podsLayer = document.getElementById("podsLayer");
+      const marquee = document.getElementById("marqueeRing");
+      spokesLayer.innerHTML = ""; podsLayer.innerHTML = ""; marquee.innerHTML = "";
+      const radius = 118;
+      SLOTS.forEach((slot, i) => {
+        const deg = -90 + i * 45;
+        const rad = (deg * Math.PI) / 180;
+        const x = Math.cos(rad) * radius;
+        const y = Math.sin(rad) * radius;
+        const spoke = document.createElement("div");
+        spoke.className = "spoke";
+        spoke.style.transform = "rotate(" + deg + "deg)";
+        spoke.innerHTML = '<span class="spoke-led"></span>';
+        spokesLayer.appendChild(spoke);
+        const pod = document.createElement("div");
+        pod.className = "pod";
+        pod.dataset.id = slot.id;
+        pod.style.transform = "translate(" + x + "px, " + y + "px)";
+        pod.innerHTML = '<div class="pod-inner"><div class="pod-emoji">' + slot.emoji + '</div><div class="pod-bet" id="bet-' + slot.id + '">You: ' + fmt(state.bets[slot.id]) + '</div><div class="pod-mult mult-' + slot.mult + '">x' + slot.mult + '</div></div>';
+        pod.addEventListener("click", () => placeBet(slot.id));
+        podsLayer.appendChild(pod);
+      });
+      for (let i = 0; i < 24; i++) {
+        const a = (i * 15 * Math.PI) / 180;
+        const b = document.createElement("div");
+        b.className = "bulb";
+        b.style.setProperty("--tx", Math.cos(a) * 116 + "px");
+        b.style.setProperty("--ty", Math.sin(a) * 116 + "px");
+        b.style.animationDelay = (i % 4) * 0.2 + "s";
+        marquee.appendChild(b);
+      }
+    }
+    function renderChips() {
+      const tray = document.getElementById("chipTray");
+      tray.innerHTML = "";
+      CHIPS.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.className = "chip " + c.cls + (state.selectedChip === c.value ? " selected" : "");
+        btn.textContent = c.label;
+        btn.addEventListener("click", () => { unlockAudio(); state.selectedChip = c.value; renderChips(); });
+        tray.appendChild(btn);
+      });
+    }
+    function updateHUD() {
+      document.getElementById("roundLabel").textContent = "Round #" + state.round;
+      document.getElementById("balanceVal").textContent = fmt(state.balance);
+      const rev = state.dailyRevenue;
+      document.getElementById("revenueVal").textContent = (rev >= 0 ? "+" : "") + fmt(rev);
+      SLOTS.forEach((s) => { const el = document.getElementById("bet-" + s.id); if (el) el.textContent = "You: " + fmt(state.bets[s.id]); });
+      const resStrip = document.getElementById("resultsStrip");
+      resStrip.innerHTML = state.resultsHistory.length ? state.resultsHistory.map((id) => '<div class="res-badge">' + SLOTS[id].emoji + '</div>').join("") : '<span class="empty-note">No results yet</span>';
+    }
+    function updateStatus(phase) {
+      state.phase = phase;
+      const dot = document.getElementById("statusDot");
+      const txt = document.getElementById("statusText");
+      dot.className = "status-dot";
+      if (phase === "betting") { txt.textContent = "BETTING OPEN"; document.getElementById("hubLabel").textContent = "SELECT TIME"; }
+      else if (phase === "spinning") { dot.classList.add("spinning"); txt.textContent = "SPINNING"; document.getElementById("hubLabel").textContent = "LOCKED"; }
+      else { dot.classList.add("winner"); txt.textContent = "WINNER"; document.getElementById("hubLabel").textContent = "RESULT"; }
+    }
+    function placeBet(slotId) {
+      unlockAudio();
+      if (state.phase !== "betting") return showToast("Betting closed");
+      if (state.balance < state.selectedChip) return showToast("Insufficient balance");
+      state.balance -= state.selectedChip;
+      state.bets[slotId] += state.selectedChip;
+      sfxBet();
+      updateHUD();
+    }
+    function quickGroupBet(group) {
+      unlockAudio();
+      if (state.phase !== "betting") return showToast("Betting closed");
+      const targets = SLOTS.filter((s) => s.group === group);
+      const total = state.selectedChip * targets.length;
+      if (state.balance < total) return showToast("Insufficient balance");
+      state.balance -= total;
+      targets.forEach((s) => (state.bets[s.id] += state.selectedChip));
+      sfxBet();
+      updateHUD();
+    }
+    function startBettingPhase() {
+      updateStatus("betting");
+      state.timeLeft = ROUND_SECONDS;
+      document.querySelectorAll(".pod").forEach((p) => p.classList.remove("active", "winner"));
+      updateTimerUI();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        state.timeLeft--;
+        if (state.timeLeft > 0) { updateTimerUI(); }
+        else { clearInterval(timerInterval); startSpinPhase(); }
+      }, 1000);
+    }
+    function updateTimerUI() {
+      const tEl = document.getElementById("hubTime");
+      const arc = document.getElementById("timerArc");
+      tEl.textContent = state.timeLeft;
+      tEl.classList.toggle("urgent", state.timeLeft <= 5);
+      const progress = (ROUND_SECONDS - state.timeLeft) / ROUND_SECONDS;
+      arc.style.strokeDashoffset = (ARC_CIRCUMFERENCE * progress).toFixed(2);
+    }
+    function startSpinPhase() {
+      updateStatus("spinning");
+      const winnerId = Math.floor(Math.random() * SLOTS.length);
+      const totalSteps = 24 + winnerId;
+      let step = 0;
+      function nextStep() {
+        document.querySelectorAll(".pod").forEach((p) => p.classList.remove("active"));
+        const idx = step % SLOTS.length;
+        const activePod = document.querySelector('.pod[data-id="' + idx + '"]');
+        if (activePod) activePod.classList.add("active");
+        sfxSpin();
+        if (step >= totalSteps) { showResultPhase(winnerId); return; }
+        step++;
+        const delay = 70 + Math.pow(step / totalSteps, 2.2) * 260;
+        setTimeout(nextStep, delay);
+      }
+      nextStep();
+    }
+    function showResultPhase(winnerId) {
+      updateStatus("result");
+      const slot = SLOTS[winnerId];
+      const pod = document.querySelector('.pod[data-id="' + winnerId + '"]');
+      if (pod) pod.classList.add("winner");
+      const betOnWinner = state.bets[winnerId];
+      const totalBet = state.bets.reduce((a, b) => a + b, 0);
+      const winAmount = betOnWinner * slot.mult;
+      if (winAmount > 0) { state.balance += winAmount; state.dailyRevenue += winAmount - totalBet; sfxWin(); showToast(slot.emoji + " " + slot.name + " x" + slot.mult + "! Won " + fmt(winAmount)); }
+      else { state.dailyRevenue -= totalBet; showToast(slot.emoji + " " + slot.name + " x" + slot.mult); }
+      state.resultsHistory.unshift(winnerId);
+      if (state.resultsHistory.length > 14) state.resultsHistory.pop();
+      state.bets = Array(8).fill(0);
+      state.round++;
+      updateHUD();
+      setTimeout(startBettingPhase, 4000);
+    }
+    document.addEventListener("pointerdown", unlockAudio, { once: true });
+    document.getElementById("meatBtn").addEventListener("click", () => quickGroupBet("meat"));
+    document.getElementById("vegBtn").addEventListener("click", () => quickGroupBet("veg"));
+    document.getElementById("repeatBtn").addEventListener("click", () => {
+      unlockAudio();
+      if (state.phase !== "betting") return showToast("Betting closed");
+      const need = state.lastBets.reduce((a, b) => a + b, 0);
+      if (need === 0) return showToast("No previous bets");
+      if (state.balance < need) return showToast("Insufficient balance");
+      state.balance -= need;
+      state.lastBets.forEach((v, i) => (state.bets[i] += v));
+      sfxBet();
+      updateHUD();
+    });
+    document.getElementById("backBtn").addEventListener("click", () => showToast("Back"));
+    document.getElementById("helpBtn").addEventListener("click", () => {
+      document.getElementById("modalTitle").textContent = "How to Play";
+      document.getElementById("modalBody").innerHTML = "1. Select a chip (10K-10M).<br>2. Tap any food medallion or MEAT / VEGGIES x4.<br>3. Every round runs for 30 seconds before spinning.";
+      document.getElementById("modalBackdrop").classList.add("open");
+    });
+    document.getElementById("historyBtn").addEventListener("click", () => {
+      document.getElementById("modalTitle").textContent = "My History";
+      document.getElementById("modalBody").innerHTML = "No history yet.";
+      document.getElementById("modalBackdrop").classList.add("open");
+    });
+    document.getElementById("modalClose").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      renderWheel();
+      renderChips();
+      updateHUD();
+      startBettingPhase();
+    });
+  </script>
+</body>
+</html>
