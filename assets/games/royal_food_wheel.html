@@ -38,11 +38,11 @@
     .hub-label { font-size: 8px; letter-spacing: 1px; font-weight: 800; color: #fde68a; opacity: 0.9; }
     .hub-time { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 12px rgba(250,204,21,0.6); line-height: 1.05; }
     .hub-time.urgent { color: #f87171; text-shadow: 0 0 14px rgba(239,68,68,0.85); }
-    .pod { position: absolute; top: 50%; left: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; background: linear-gradient(145deg, #fff3b0, #d97706 45%, #78350f); padding: 3px; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
-    .pod-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #2a2430 0%, #101118 70%, #07080d 100%); border: 1.5px solid rgba(255,243,176,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-    .pod-emoji { font-size: 26px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.7)); z-index: 2; }
-    .pod-bet { margin-top: 2px; padding: 1px 6px; border-radius: 99px; background: rgba(0,0,0,0.72); border: 1px solid rgba(250,204,21,0.35); font-size: 9px; font-weight: 800; color: #fef3c7; z-index: 2; white-space: nowrap; }
-    .pod-mult { margin-top: 2px; padding: 1px 7px; border-radius: 99px; font-size: 10px; font-weight: 900; border: 1px solid rgba(255,255,255,0.35); }
+    .pod { position: absolute; top: 50%; left: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; background: transparent; padding: 0; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .pod-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; background: transparent; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: visible; }
+    .pod-emoji { display: none; }
+    .pod-bet { margin-top: 2px; padding: 1px 6px; border-radius: 99px; background: transparent; border: none; font-size: 11px; font-weight: 900; color: #fff; z-index: 3; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.9); position: relative; top: 38px; }
+    .pod-mult { display: none; }
     .mult-5 { background: linear-gradient(180deg, #fde047, #ca8a04); color: #271105; }
     .mult-10 { background: linear-gradient(180deg, #fb923c, #c2410c); color: #fff; }
     .mult-15 { background: linear-gradient(180deg, #34d399, #047857); color: #fff; }
@@ -216,7 +216,9 @@
         pod.className = "pod";
         pod.dataset.id = slot.id;
         pod.style.transform = "translate(" + x + "px, " + y + "px)";
-        pod.innerHTML = '<div class="pod-inner"><div class="pod-emoji">' + slot.emoji + '</div><div class="pod-bet" id="bet-' + slot.id + '">You: ' + fmt(state.bets[slot.id]) + '</div><div class="pod-mult mult-' + slot.mult + '">x' + slot.mult + '</div></div>';
+        const podImgMap = { "Eggplant": "pod_eggplant.png", "Tomato": "pod_tomato.png", "Potato": "pod_potato.png", "Broccoli": "pod_broccoli.png", "Crab": "pod_crab.png", "Burger": "pod_burger.png", "Kebab": "pod_sausage.png", "Chicken": "pod_chicken.png" };
+        pod.style.backgroundImage = "url('" + (podImgMap[slot.name] || "") + "')";
+        pod.innerHTML = '<div class="pod-inner"><div class="pod-emoji">' + slot.emoji + '</div><div class="pod-bet" id="bet-' + slot.id + '">' + fmt(state.bets[slot.id]) + '</div><div class="pod-mult mult-' + slot.mult + '">x' + slot.mult + '</div></div>';
         pod.addEventListener("click", () => placeBet(slot.id));
         podsLayer.appendChild(pod);
       });
@@ -246,7 +248,7 @@
       document.getElementById("balanceVal").textContent = fmt(state.balance);
       const rev = state.dailyRevenue;
       document.getElementById("revenueVal").textContent = (rev >= 0 ? "+" : "") + fmt(rev);
-      SLOTS.forEach((s) => { const el = document.getElementById("bet-" + s.id); if (el) el.textContent = "You: " + fmt(state.bets[s.id]); });
+      SLOTS.forEach((s) => { const el = document.getElementById("bet-" + s.id); if (el) el.textContent = fmt(state.bets[s.id]); });
       const resStrip = document.getElementById("resultsStrip");
       resStrip.innerHTML = state.resultsHistory.length ? state.resultsHistory.map((id) => '<div class="res-badge">' + SLOTS[id].emoji + '</div>').join("") : '<span class="empty-note">No results yet</span>';
     }
