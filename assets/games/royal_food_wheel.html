@@ -60,12 +60,12 @@
     .vip-plate.veg { background: linear-gradient(135deg, #07261c 0%, #0d4a35 55%, #051c14 100%); }
     .plate-badge { padding: 2px 6px; border-radius: 6px; font-size: 10px; background: rgba(250,204,21,0.18); border: 1px solid rgba(250,204,21,0.45); color: #fde047; }
     .chip-tray { position: relative; z-index: 5; width: 100%; padding: 10px 8px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.45); background: linear-gradient(180deg, rgba(22,25,36,0.92), rgba(10,12,18,0.95)); display: flex; justify-content: space-between; align-items: center; }
-    .chip { width: 54px; height: 54px; border-radius: 50%; border: 4px dashed rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #fff; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.65); }
-    .chip.c-10k { background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 70%, #1e3a8a); }
-    .chip.c-100k { background: radial-gradient(circle at 35% 30%, #34d399, #047857 70%, #064e3b); }
-    .chip.c-1m { background: radial-gradient(circle at 35% 30%, #f87171, #b91c1c 70%, #7f1d1d); }
-    .chip.c-5m { background: radial-gradient(circle at 35% 30%, #c084fc, #7e22ce 70%, #581c87); }
-    .chip.c-10m { background: radial-gradient(circle at 35% 30%, #fde047, #b45309 70%, #451a03); color: #fff; }
+    .chip { width: 54px; height: 54px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 0px; font-weight: 900; color: transparent; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.65); background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .chip.c-10k { background-image: url('chip_10k.png'); }
+    .chip.c-100k { background-image: url('chip_100k.png'); }
+    .chip.c-1m { background-image: url('chip_1m.png'); }
+    .chip.c-5m { background-image: url('chip_5m.png'); }
+    .chip.c-10m { background-image: url('chip_10m.png'); }
     .chip.selected { transform: translateY(-5px) scale(1.08); box-shadow: 0 0 0 3px #fde047, 0 8px 18px rgba(250,204,21,0.55); }
     .dashboard { position: relative; z-index: 5; width: 100%; padding: 10px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.35); background: var(--panel-bg); display: flex; flex-direction: column; gap: 10px; }
     .dash-top { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 8px; }
