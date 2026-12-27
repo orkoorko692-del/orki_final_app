@@ -18,19 +18,19 @@
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
     .status-dot.spinning { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
     .status-dot.winner { background: #fde047; box-shadow: 0 0 12px #fde047; }
-    .wheel-stage { position: relative; z-index: 4; width: 320px; height: 320px; margin: 2px auto 0; flex-shrink: 0; }
-    .stand-leg { position: absolute; bottom: 2px; width: 28px; height: 155px; border-radius: 8px; background: linear-gradient(90deg, #271108 0%, #5c2a12 45%, #3d1b0b 80%, #1c0b05 100%); border: 1px solid rgba(250,204,21,0.4); box-shadow: 0 8px 18px rgba(0,0,0,0.75); z-index: 1; }
+    .wheel-stage { position: relative; z-index: 4; width: 320px; height: 320px; margin: 2px auto 0; flex-shrink: 0; background: url('wheel_roulette.png') center/contain no-repeat; }
+    .stand-leg { position: absolute; bottom: 2px; width: 28px; height: 155px; border-radius: 8px; background: linear-gradient(90deg, #271108 0%, #5c2a12 45%, #3d1b0b 80%, #1c0b05 100%); border: 1px solid rgba(250,204,21,0.4); box-shadow: 0 8px 18px rgba(0,0,0,0.75); z-index: 1;  display: none; }
     .stand-leg.left { left: 102px; transform: rotate(15deg); transform-origin: top center; }
     .stand-leg.right { right: 102px; transform: rotate(-15deg); transform-origin: top center; }
-    .stand-bar { position: absolute; bottom: 42px; left: 102px; right: 102px; height: 16px; border-radius: 6px; background: linear-gradient(180deg, #5c2a12, #2b1207); border: 1px solid rgba(250,204,21,0.35); z-index: 2; }
-    .stand-foot { position: absolute; bottom: 0; width: 44px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #fef08a, #ca8a04, #78350f); border: 1px solid #fff3b0; z-index: 3; display: flex; justify-content: space-around; align-items: center; }
+    .stand-bar { position: absolute; bottom: 42px; left: 102px; right: 102px; height: 16px; border-radius: 6px; background: linear-gradient(180deg, #5c2a12, #2b1207); border: 1px solid rgba(250,204,21,0.35); z-index: 2;  display: none; }
+    .stand-foot { position: absolute; bottom: 0; width: 44px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #fef08a, #ca8a04, #78350f); border: 1px solid #fff3b0; z-index: 3; display: flex; justify-content: space-around; align-items: center;  display: none; }
     .stand-foot.left { left: 78px; }
     .stand-foot.right { right: 78px; }
     .rivet { width: 5px; height: 5px; border-radius: 50%; background: #271108; border: 1px solid #fef08a; }
-    .spoke { position: absolute; top: 50%; left: 50%; width: 112px; height: 10px; margin-top: -5px; border-radius: 99px; background: linear-gradient(180deg, #fde047, #b45309 55%, #451a03); border: 1px solid rgba(255,243,176,0.55); transform-origin: 0% 50%; z-index: 2; display: flex; align-items: center; justify-content: center; }
-    .spoke-led { width: 7px; height: 7px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #f59e0b; margin-left: 24px; }
-    .marquee-ring { position: absolute; inset: 42px; border-radius: 50%; pointer-events: none; z-index: 3; }
-    .bulb { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #facc15; animation: chaseBulb 1.2s infinite alternate; }
+    .spoke { position: absolute; top: 50%; left: 50%; width: 112px; height: 10px; margin-top: -5px; border-radius: 99px; background: linear-gradient(180deg, #fde047, #b45309 55%, #451a03); border: 1px solid rgba(255,243,176,0.55); transform-origin: 0% 50%; z-index: 2; display: flex; align-items: center; justify-content: center;  display: none; }
+    .spoke-led { width: 7px; height: 7px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #f59e0b; margin-left: 24px;  display: none; }
+    .marquee-ring { position: absolute; inset: 42px; border-radius: 50%; pointer-events: none; z-index: 3;  display: none; }
+    .bulb { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fef08a; box-shadow: 0 0 8px #facc15; animation: chaseBulb 1.2s infinite alternate;  display: none; }
     @keyframes chaseBulb { 0% { opacity: 0.35; transform: translate(var(--tx), var(--ty)) scale(0.8); } 100% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.2); } }
     .center-hub { position: absolute; top: 50%; left: 50%; width: 112px; height: 112px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #2c2419, #0e0d12 75%); border: 3px solid #fde047; box-shadow: 0 0 22px rgba(250,204,21,0.45), inset 0 0 18px rgba(0,0,0,0.85); z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .timer-ring { position: absolute; inset: -6px; width: 118px; height: 118px; transform: rotate(-90deg); pointer-events: none; }
