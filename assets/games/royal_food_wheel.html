@@ -8,7 +8,7 @@
     :root { --gold-1: #fff6c2; --gold-2: #facc15; --gold-3: #d97706; --gold-4: #78350f; --obsidian: #07080d; --panel-bg: rgba(12,14,22,0.88); }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body { width: 100%; min-height: 100vh; background: #05060a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; overflow-x: hidden; }
-    .app { position: relative; width: 100%; max-width: 430px; min-height: 100vh; background: linear-gradient(rgba(5,8,14,0.50), rgba(5,6,10,0.68)), url('royal_food_new_bg.png') center/cover no-repeat, linear-gradient(180deg, #0d1018 0%, #07080d 60%, #05060a 100%); display: flex; flex-direction: column; align-items: center; padding: 4px 8px 6px; gap: 4px; overflow: hidden; }
+    .app { position: relative; width: 100%; max-width: 430px; min-height: 100vh; background: linear-gradient(rgba(5,8,14,0.50), rgba(5,6,10,0.68)), url('royal_food_new_bg.png') center/cover no-repeat, linear-gradient(180deg, #0d1018 0%, #07080d 60%, #05060a 100%); display: flex; flex-direction: column; align-items: center; padding: 8px 10px 10px; gap: 7px; overflow: hidden; }
     .top-bar { position: relative; z-index: 5; width: 100%; display: flex; align-items: center; justify-content: space-between; }
     .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff3b0; background: radial-gradient(circle at 30% 25%, #fde047, #d97706 70%, #92400e); color: #2d1606; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; cursor: pointer; }
     .icon-btn:active { transform: scale(0.93); }
@@ -18,7 +18,7 @@
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
     .status-dot.spinning { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
     .status-dot.winner { background: #fde047; box-shadow: 0 0 12px #fde047; }
-    .wheel-stage { position: relative; z-index: 4; width: 250px; height: 250px; margin: 0 auto; flex-shrink: 0; background: url('wheel_roulette.png') center/contain no-repeat; }
+    .wheel-stage { position: relative; z-index: 4; width: 290px; height: 290px; margin: 0 auto; flex-shrink: 0; background: url('wheel_roulette.png') center/contain no-repeat; }
     .stand-leg { position: absolute; bottom: 2px; width: 28px; height: 155px; border-radius: 8px; background: linear-gradient(90deg, #271108 0%, #5c2a12 45%, #3d1b0b 80%, #1c0b05 100%); border: 1px solid rgba(250,204,21,0.4); box-shadow: 0 8px 18px rgba(0,0,0,0.75); z-index: 1;  display: none; }
     .stand-leg.left { left: 102px; transform: rotate(15deg); transform-origin: top center; }
     .stand-leg.right { right: 102px; transform: rotate(-15deg); transform-origin: top center; }
@@ -38,7 +38,7 @@
     .hub-label { font-size: 8px; letter-spacing: 1px; font-weight: 800; color: #fde68a; opacity: 0.9; }
     .hub-time { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 12px rgba(250,204,21,0.6); line-height: 1.05; }
     .hub-time.urgent { color: #f87171; text-shadow: 0 0 14px rgba(239,68,68,0.85); }
-    .pod { position: absolute; top: 50%; left: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: transparent; padding: 0; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .pod { position: absolute; top: 50%; left: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: transparent; padding: 0; z-index: 5; cursor: pointer; transition: transform 0.14s ease, box-shadow 0.2s ease; box-shadow: 0 6px 14px rgba(0,0,0,0.7); background-size: cover; background-position: center; background-repeat: no-repeat; }
     .pod-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; background: transparent; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: visible; }
     .pod-emoji { display: none; }
     .pod-bet { margin-top: 2px; padding: 1px 6px; border-radius: 99px; background: transparent; border: none; font-size: 11px; font-weight: 900; color: #fff; z-index: 3; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.9); position: relative; top: 38px; }
@@ -59,15 +59,15 @@
     .vip-plate.meat { background: linear-gradient(135deg, #2b0b12 0%, #5e1323 55%, #1f070c 100%); }
     .vip-plate.veg { background: linear-gradient(135deg, #07261c 0%, #0d4a35 55%, #051c14 100%); }
     .plate-badge { padding: 2px 6px; border-radius: 6px; font-size: 10px; background: rgba(250,204,21,0.18); border: 1px solid rgba(250,204,21,0.45); color: #fde047; }
-    .chip-tray { position: relative; z-index: 5; width: 100%; padding: 5px 6px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.45); background: linear-gradient(180deg, rgba(22,25,36,0.92), rgba(10,12,18,0.95)); display: flex; justify-content: space-between; align-items: center; }
-    .chip { width: 44px; height: 44px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 0px; font-weight: 900; color: transparent; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.65); background-color: transparent; background-size: contain; background-position: center; background-repeat: no-repeat; }
+    .chip-tray { position: relative; z-index: 5; width: 100%; padding: 7px 7px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.45); background: linear-gradient(180deg, rgba(22,25,36,0.92), rgba(10,12,18,0.95)); display: flex; justify-content: space-between; align-items: center; }
+    .chip { width: 52px; height: 52px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 0px; font-weight: 900; color: transparent; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.65); background-color: transparent; background-size: contain; background-position: center; background-repeat: no-repeat; }
     .chip.c-10k { background-image: url('chip_10k.png'); }
     .chip.c-100k { background-image: url('chip_100k.png'); }
     .chip.c-1m { background-image: url('chip_1m.png'); }
     .chip.c-5m { background-image: url('chip_5m.png'); }
     .chip.c-10m { background-image: url('chip_10m.png'); }
     .chip.selected { transform: translateY(-5px) scale(1.08); box-shadow: 0 0 0 3px #fde047, 0 8px 18px rgba(250,204,21,0.55); }
-    .dashboard { position: relative; z-index: 5; width: 100%; padding: 6px; border-radius: 14px; border: 1px solid rgba(250,204,21,0.35); background: var(--panel-bg); display: flex; flex-direction: column; gap: 5px; }
+    .dashboard { position: relative; z-index: 5; width: 100%; padding: 8px; border-radius: 14px; border: 1px solid rgba(250,204,21,0.35); background: var(--panel-bg); display: flex; flex-direction: column; gap: 7px; }
     .dash-top { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 8px; }
     .dash-card { padding: 7px 9px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.35); background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 800; }
     .dash-card.center { flex-direction: column; justify-content: center; text-align: center; line-height: 1.2; }
@@ -75,10 +75,10 @@
     .dash-card .val { font-size: 12px; color: #fff; }
     .plus-btn { width: 22px; height: 22px; border-radius: 50%; border: none; background: #10b981; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; }
     .history-btn { justify-content: center; cursor: pointer; color: #fef08a; }
-    .panel-row { padding: 4px 8px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(250,204,21,0.18); display: flex; flex-direction: column; gap: 6px; }
+    .panel-row { padding: 6px 9px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(250,204,21,0.18); display: flex; flex-direction: column; gap: 6px; }
     .panel-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #fde68a; }
     .results-strip { display: flex; gap: 6px; overflow-x: auto; min-height: 28px; align-items: center; }
-    .res-badge { width: 22px; height: 22px; border-radius: 50%; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .res-badge { width: 26px; height: 26px; border-radius: 50%; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
     .empty-note { font-size: 11px; color: rgba(255,255,255,0.45); font-style: italic; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     .modal-backdrop.open { display: flex; }
@@ -201,7 +201,7 @@
       const podsLayer = document.getElementById("podsLayer");
       const marquee = document.getElementById("marqueeRing");
       spokesLayer.innerHTML = ""; podsLayer.innerHTML = ""; marquee.innerHTML = "";
-      const radius = 96;
+      const radius = 110;
       SLOTS.forEach((slot, i) => {
         const deg = -90 + i * 45;
         const rad = (deg * Math.PI) / 180;
