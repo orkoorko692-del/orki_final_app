@@ -1,7 +1,7 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'generic_wheel_game.dart';
-import 'fruit_master_page.dart';
 import 'leaderboard_screen.dart';
+import 'royal_food_wheel_game.dart';
 
 class GameTab extends StatelessWidget {
   const GameTab({Key? key}) : super(key: key);
@@ -10,11 +10,11 @@ class GameTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> games = [
       {
-        'roundId': 5,
-        'gameId': 'fruit_master',
-        'name': 'Fruit Master',
-        'image': 'assets/fruif_game_icon.png',
-        'themeColor': Colors.orange,
+        'roundId': 1,
+        'gameId': 'royal_food_wheel',
+        'name': 'Royal Food Wheel',
+        'image': '',
+        'themeColor': Colors.amber,
         'items': [],
       },
     ];
@@ -30,7 +30,7 @@ class GameTab extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [Colors.amber, Colors.orange]),
+                  gradient: const LinearGradient(colors: [Colors.amber, Colors.amber]),
                   borderRadius: BorderRadius.circular(30),
                   boxShadow: [BoxShadow(color: Colors.amber.withOpacity(0.3), blurRadius: 10)],
                 ),
@@ -78,15 +78,9 @@ class GameTab extends StatelessWidget {
         Navigator.push(
           context, 
           MaterialPageRoute(
-              builder: (context) => game['gameId'] == 'fruit_master'
-                  ? const FruitMasterPage()
-                  : GenericWheelGame(
-                      roundId: game['roundId'],
-                      gameId: game['gameId'],
-                      title: game['name'],
-                      items: game['items'],
-                      themeColor: game['themeColor'],
-                    ),
+              builder: (context) => game['gameId'] == 'royal_food_wheel'
+                  ? const RoyalFoodWheelGame()
+                  : const RoyalFoodWheelGame(),
             )
         );
       },
@@ -138,4 +132,84 @@ class GameTab extends StatelessWidget {
       ),
     );
   }
+}
+
+
+class _RoyalFoodWheelIconPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+    final r = size.width * 0.42;
+
+    // গোল্ডেন বর্ডার
+    final borderPaint = Paint()
+      ..shader = LinearGradient(
+        colors: [Colors.amber.shade300, Colors.amber.shade800, Colors.amber.shade300],
+      ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: r))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 8;
+    canvas.drawCircle(Offset(cx, cy), r, borderPaint);
+
+    // গ্লো
+    final glowPaint = Paint()
+      ..color = Colors.amber.withOpacity(0.35)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14);
+    canvas.drawCircle(Offset(cx, cy), r * 0.95, glowPaint);
+
+    // ভেতরের ব্যাকগ্রাউন্ড
+    final bgPaint = Paint()..color = const Color(0xFF2A2430);
+    canvas.drawCircle(Offset(cx, cy), r * 0.85, bgPaint);
+
+    // স্পোক (৮টা রেখা)
+    final spokePaint = Paint()
+      ..color = Colors.amber
+      ..strokeWidth = 3;
+    for (int i = 0; i < 8; i++) {
+      final angle = i * (math.pi / 4);
+      final x1 = cx + (r * 0.3) * math.cos(angle);
+      final y1 = cy + (r * 0.3) * math.sin(angle);
+      final x2 = cx + (r * 0.85) * math.cos(angle);
+      final y2 = cy + (r * 0.85) * math.sin(angle);
+      canvas.drawLine(Offset(x1, y1), Offset(x2, y2), spokePaint);
+    }
+
+    // সেন্টার হাব
+    final hubPaint = Paint()..color = const Color(0xFF0E0D12);
+    canvas.drawCircle(Offset(cx, cy), r * 0.3, hubPaint);
+    final hubBorder = Paint()
+      ..color = Colors.amber
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+    canvas.drawCircle(Offset(cx, cy), r * 0.3, hubBorder);
+
+    // ৮টা খাবারের ইমোজি
+    const emojis = ['🍆', '🍅', '🥔', '🥦', '🦀', '🍔', '🍢', '🍗'];
+    for (int i = 0; i < 8; i++) {
+      final angle = -math.pi / 2 + i * (math.pi / 4);
+      final ex = cx + (r * 0.62) * math.cos(angle);
+      final ey = cy + (r * 0.62) * math.sin(angle);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: emojis[i],
+          style: const TextStyle(fontSize: 16),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(ex - tp.width / 2, ey - tp.height / 2));
+    }
+
+    // সেন্টারে 👑
+    final crownTp = TextPainter(
+      text: const TextSpan(
+        text: '👑',
+        style: TextStyle(fontSize: 22),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    crownTp.paint(canvas, Offset(cx - crownTp.width / 2, cy - crownTp.height / 2));
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
