@@ -3,7 +3,6 @@ import 'voice_call_service.dart';
 import 'music_player_widget.dart';
 import 'music_player_page.dart';
 import 'my_music_page.dart';
-import 'generic_wheel_game.dart';
 import 'youtube_player_widget.dart';
 import 'floating_music_list.dart';
 import 'dart:ui';
@@ -1327,7 +1326,7 @@ if (sel != null) {
               return GestureDetector(onTap: () { if (tool["name"] == "Broadcast") { showModalBottomSheet(context: context, isScrollControlled: true, backgroundColor: Colors.transparent, builder: (_) => const BroadcastSheet()); } else if (tool["name"] == "Clean") { _cleanRoomMessages(context); } else if (tool["name"] == "Music") { _openMusicPlayer(context); } else if (tool["name"] == "Video") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.pop(context);
         setState(() {
           _showYoutubePlayer = true;
-        }); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can play video"), backgroundColor: Colors.redAccent)); } } else if (tool["name"] == "Wheel") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { Navigator.push(context, MaterialPageRoute(builder: (context) => GenericWheelGame(roundId: 1, gameId: 'demo_wheel', title: 'Lucky Wheel', items: [{'label': 'Prize 1', 'color': Colors.red}, {'label': 'Prize 2', 'color': Colors.green}, {'label': 'Prize 3', 'color': Colors.blue}, {'label': 'Prize 4', 'color': Colors.orange}], themeColor: Colors.purpleAccent))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } else { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${tool["name"]} coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } }, child: Column(
+        }); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can play video"), backgroundColor: Colors.redAccent)); } } else if (tool["name"] == "Wheel") { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Wheel game coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } else { if (_currentUserRole == "owner" || _currentUserRole == "manager" || _currentUserRole == "admin") { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("${tool["name"]} coming soon"))); } else { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Only Owner, Manager, and Admin can do this"), backgroundColor: Colors.redAccent)); } } }, child: Column(
                     children: [
                       Container(
                         padding: const EdgeInsets.all(4),
