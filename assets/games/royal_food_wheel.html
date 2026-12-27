@@ -10,11 +10,11 @@
     html, body { width: 100%; min-height: 100vh; background: #05060a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; display: flex; justify-content: center; overflow-x: hidden; }
     .app { position: relative; width: 100%; max-width: 430px; min-height: 100vh; background: linear-gradient(rgba(5,8,14,0.50), rgba(5,6,10,0.68)), url('royal_food_new_bg.png') center/cover no-repeat, linear-gradient(180deg, #0d1018 0%, #07080d 60%, #05060a 100%); display: flex; flex-direction: column; align-items: center; padding: 8px 10px 10px; gap: 7px; overflow: hidden; }
     .top-bar { position: relative; z-index: 5; width: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff3b0; background: radial-gradient(circle at 30% 25%, #fde047, #d97706 70%, #92400e); color: #2d1606; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; cursor: pointer; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; background-size: contain; background-position: center; background-repeat: no-repeat; color: transparent; font-size: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn:active { transform: scale(0.93); }
     .top-right { display: flex; gap: 8px; }
-    .round-pill { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.55); background: rgba(15,18,28,0.85); color: #fef08a; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
-    .status-banner { position: relative; z-index: 5; padding: 3px 12px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.45); background: rgba(10,12,18,0.9); display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; color: #fef3c7; }
+    .round-pill { padding: 8px 22px; border-radius: 12px; border: none; background: transparent; background-image: url('hdr_round.png'); background-size: contain; background-position: center; background-repeat: no-repeat; color: transparent; font-size: 0; min-width: 130px; min-height: 38px; display: flex; align-items: center; justify-content: center; }
+    .status-banner { position: relative; z-index: 5; padding: 6px 26px; border-radius: 999px; border: none; background: transparent; background-image: url('hdr_betting.png'); background-size: contain; background-position: center; background-repeat: no-repeat; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; color: transparent; min-height: 30px; min-width: 200px; justify-content: center; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
     .status-dot.spinning { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
     .status-dot.winner { background: #fde047; box-shadow: 0 0 12px #fde047; }
@@ -87,6 +87,11 @@
     .modal-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
     .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: rgba(15,18,28,0.95); border: 1px solid #fde047; color: #fef08a; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 120; }
     .toast.show { opacity: 1; }
+  
+    #backBtn { background-image: url('hdr_back.png'); }
+    #helpBtn { background-image: url('hdr_help.png'); }
+    #soundBtn { background-image: url('hdr_settings.png'); }
+
   </style>
 </head>
 <body>
