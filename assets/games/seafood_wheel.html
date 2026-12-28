@@ -141,6 +141,7 @@
     position: relative;
     width: 328px;
     height: 328px;
+    background: url("seafood_wheel.png") center / contain no-repeat;
   }
   @media (max-width: 360px) {
     .wheel-stage { transform: scale(0.88); }
@@ -148,6 +149,7 @@
 
   /* Wooden Ship Wheel Ring & Spokes */
   .wheel-ring {
+    display: none;
     position: absolute;
     inset: 28px;
     border-radius: 50%;
@@ -159,6 +161,7 @@
     pointer-events: none;
   }
   .spoke {
+    display: none;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -180,12 +183,9 @@
     height: 118px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #27a4c4 0%, #094059 75%, #04212e 100%);
-    border: 5px solid var(--gold-mid);
-    box-shadow:
-      0 0 0 3px var(--gold-dark),
-      0 8px 20px rgba(0,0,0,0.7),
-      inset 0 4px 10px rgba(255,255,255,0.25);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -219,12 +219,9 @@
     width: 78px;
     height: 78px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #27b1d1 0%, #0a4d68 68%, #042636 100%);
-    border: 4px solid var(--gold-mid);
-    box-shadow:
-      0 0 0 2px var(--gold-dark),
-      0 6px 14px rgba(0,0,0,0.6),
-      inset 0 2px 8px rgba(255,255,255,0.35);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     transform: translate(-50%, -50%);
     display: flex;
     flex-direction: column;
