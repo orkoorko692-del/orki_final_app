@@ -216,8 +216,8 @@
   /* 8 Betting Portholes */
   .porthole {
     position: absolute;
-    width: 64px;
-    height: 64px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
     background: transparent;
     border: none;
@@ -257,11 +257,12 @@
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
   }
   .porthole-icon img {
-    width: 44px;
-    height: 44px;
+    width: 66px;
+    height: 66px;
     object-fit: contain;
   }
   .multi-badge {
+    display: none;
     position: absolute;
     bottom: -9px;
     background: linear-gradient(180deg, #1b2838, #080d14);
@@ -559,14 +560,14 @@
 
 <script>
   const ITEMS = [
-    { id: 0, name: "Pearl Shell", icon: "🦪", isImage: false, mult: 5 },
-    { id: 1, name: "Starfish",    icon: "⭐", isImage: false, mult: 5 },
-    { id: 2, name: "Turtle",      icon: "🐢", isImage: false, mult: 5 },
-    { id: 3, name: "Conch",       icon: "🐚", isImage: false, mult: 5 },
-    { id: 4, name: "Treasure",    icon: "🧰", isImage: false, mult: 15 },
-    { id: 5, name: "Jellyfish",   icon: "🪼", isImage: false, mult: 10 },
-    { id: 6, name: "Octopus",     icon: "🐙", isImage: false, mult: 25 },
-    { id: 7, name: "Seahorse",    icon: "🐴", isImage: false, mult: 45 }
+    { id: 0, name: "Pearl Shell", icon: "pod_pearl.png",     isImage: true, mult: 5 },
+    { id: 1, name: "Starfish",    icon: "pod_starfish.png",  isImage: true, mult: 5 },
+    { id: 2, name: "Turtle",      icon: "pod_turtle.png",    isImage: true, mult: 5 },
+    { id: 3, name: "Conch",       icon: "pod_conch.png",     isImage: true, mult: 5 },
+    { id: 4, name: "Treasure",    icon: "pod_treasure.png",  isImage: true, mult: 15 },
+    { id: 5, name: "Jellyfish",   icon: "pod_jellyfish.png", isImage: true, mult: 10 },
+    { id: 6, name: "Octopus",     icon: "pod_octopus.png",   isImage: true, mult: 25 },
+    { id: 7, name: "Seahorse",    icon: "pod_seahorse.png",  isImage: true, mult: 45 }
   ];
 
   const CHIPS = [
