@@ -179,8 +179,8 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 118px;
-    height: 118px;
+    width: 110px;
+    height: 110px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: transparent;
@@ -216,8 +216,8 @@
   /* 8 Betting Portholes */
   .porthole {
     position: absolute;
-    width: 78px;
-    height: 78px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     background: transparent;
     border: none;
@@ -641,18 +641,25 @@
   }
 
   function renderPortholes() {
-    const radius = 118;
-    const center = 164;
+    // Positions measured from seafood_wheel.png (1024x1024) scaled to 328x328 stage
+    const SLOT_POS = [
+      { x: 164, y: 32 },
+      { x: 275, y: 53 },
+      { x: 294, y: 163 },
+      { x: 275, y: 275 },
+      { x: 164, y: 295 },
+      { x: 53,  y: 275 },
+      { x: 32,  y: 164 },
+      { x: 52,  y: 52 }
+    ];
     ITEMS.forEach((item, i) => {
-      const angle = (-90 + i * 45) * (Math.PI / 180);
-      const x = center + radius * Math.cos(angle);
-      const y = center + radius * Math.sin(angle);
-
+      const pos = SLOT_POS[i];
       const el = document.createElement("div");
       el.className = "porthole";
       el.id = `port-${item.id}`;
-      el.style.left = x + "px";
-      el.style.top = y + "px";
+      el.style.left = pos.x + "px";
+      el.style.top = pos.y + "px";
+      el.style.transform = "translate(-50%, -50%)";
       el.innerHTML = `
         <div class="bet-badge" id="bet-${item.id}">0</div>
         <div class="porthole-icon">${item.isImage ? `<img src="${item.icon}" alt="${item.name}">` : item.icon}</div>
