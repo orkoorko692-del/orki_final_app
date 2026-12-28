@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'leaderboard_screen.dart';
 import 'royal_food_wheel_game.dart';
+import 'seafood_wheel_game.dart';
 
 class GameTab extends StatelessWidget {
   const GameTab({Key? key}) : super(key: key);
@@ -57,8 +58,8 @@ class GameTab extends StatelessWidget {
                     mainAxisSpacing: 15,
                     childAspectRatio: 1.0,
                   ),
-                  itemCount: 1,
-                  itemBuilder: (context, index) => _buildGameCard(context),
+                  itemCount: 2,
+                  itemBuilder: (context, index) => _buildGameCard(context, index),
                 ),
               ],
             ),
@@ -68,12 +69,13 @@ class GameTab extends StatelessWidget {
     );
   }
 
-  Widget _buildGameCard(BuildContext context) {
+  Widget _buildGameCard(BuildContext context, int index) {
+    final bool isSeafood = index == 1;
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const RoyalFoodWheelGame()),
+          MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : const RoyalFoodWheelGame()),
         );
       },
       child: Container(
@@ -94,10 +96,12 @@ class GameTab extends StatelessWidget {
                 child: Container(
                   color: const Color(0xFF1A0F30),
                   padding: const EdgeInsets.all(12),
-                  child: CustomPaint(
-                    size: const Size(140, 140),
-                    painter: _RoyalFoodWheelIconPainter(),
-                  ),
+                  child: isSeafood
+                        ? const Icon(Icons.waves, size: 90, color: Colors.cyanAccent)
+                        : CustomPaint(
+                            size: const Size(140, 140),
+                            painter: _RoyalFoodWheelIconPainter(),
+                          ),
                 ),
               ),
             ),
@@ -108,11 +112,11 @@ class GameTab extends StatelessWidget {
                 color: Colors.amber.withOpacity(0.3),
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
               ),
-              child: const Text(
-                'Royal Food Wheel',
-                style: TextStyle(
-                    fontWeight: FontWeight.bold, fontSize: 15, color: Colors.black87),
-                textAlign: TextAlign.center,
+              child: Text(
+                        isSeafood ? 'SeaFood' : 'Royal Food Wheel',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 15, color: Colors.black87),
+                        textAlign: TextAlign.center,
               ),
             ),
           ],

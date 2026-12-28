@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ocean Wheel Game</title>
+<style>
+  :root {
+    --gold-light: #fff3b0;
+    --gold-mid: #f5b942;
+    --gold-dark: #a66a14;
+    --wood-light: #8d5524;
+    --wood-dark: #4a2810;
+    --sea-deep: #021d2b;
+    --sea-mid: #08415c;
+    --sea-top: #1282a2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #010f17;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .game-shell {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 100vh;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 10%, var(--sea-top) 0%, var(--sea-mid) 40%, var(--sea-deep) 85%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Animated Bubbles */
+  .bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -30px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(255,255,255,0.08));
+    border-radius: 50%;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Top Utility Bar */
+  .top-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px 4px;
+  }
+  .round-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #fff1c1, #d4a656);
+    color: #3d2208;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 5px 14px 5px 6px;
+    border-radius: 999px;
+    border: 2px solid var(--gold-dark);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+  }
+  .round-pill .back-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f5c156, #a66a14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3d2208;
+    font-size: 13px;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+  }
+  .top-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #1d6f8a, #083042);
+    border: 2px solid var(--gold-mid);
+    color: var(--gold-light);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* Wheel Stage */
+  .wheel-wrapper {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-height: 320px;
+  }
+  .wheel-stage {
+    position: relative;
+    width: 328px;
+    height: 328px;
+  }
+  @media (max-width: 360px) {
+    .wheel-stage { transform: scale(0.88); }
+  }
+
+  /* Wooden Ship Wheel Ring & Spokes */
+  .wheel-ring {
+    position: absolute;
+    inset: 28px;
+    border-radius: 50%;
+    border: 14px solid var(--wood-light);
+    box-shadow:
+      0 0 0 3px var(--gold-mid),
+      inset 0 0 0 3px var(--gold-dark),
+      0 10px 25px rgba(0,0,0,0.7);
+    pointer-events: none;
+  }
+  .spoke {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 336px;
+    background: linear-gradient(90deg, var(--wood-dark), var(--wood-light), var(--wood-dark));
+    border: 1px solid #c98a2c;
+    border-radius: 8px;
+    transform-origin: center center;
+    pointer-events: none;
+  }
+
+  /* Center Mascot & Timer */
+  .center-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 118px;
+    height: 118px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #27a4c4 0%, #094059 75%, #04212e 100%);
+    border: 5px solid var(--gold-mid);
+    box-shadow:
+      0 0 0 3px var(--gold-dark),
+      0 8px 20px rgba(0,0,0,0.7),
+      inset 0 4px 10px rgba(255,255,255,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    text-align: center;
+  }
+  .mascot {
+    font-size: 38px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+  }
+  .timer-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-top: 2px;
+    text-shadow: 0 1px 2px #000;
+  }
+  .timer-num {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffe066;
+    line-height: 1;
+    text-shadow: 0 2px 4px #000;
+  }
+
+  /* 8 Betting Portholes */
+  .porthole {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #27b1d1 0%, #0a4d68 68%, #042636 100%);
+    border: 4px solid var(--gold-mid);
+    box-shadow:
+      0 0 0 2px var(--gold-dark),
+      0 6px 14px rgba(0,0,0,0.6),
+      inset 0 2px 8px rgba(255,255,255,0.35);
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 8;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .porthole:active {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  .porthole.active-spin {
+    border-color: #fff;
+    box-shadow:
+      0 0 18px 6px #ffe066,
+      0 0 30px 10px rgba(255, 196, 0, 0.7),
+      inset 0 0 14px #fff;
+    transform: translate(-50%, -50%) scale(1.1);
+    z-index: 12;
+  }
+  .porthole.winner {
+    animation: winPulse 0.45s ease-in-out infinite alternate;
+    z-index: 15;
+  }
+  @keyframes winPulse {
+    from { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 0 18px 6px #00ffae; border-color: #fff; }
+    to { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 0 28px 10px #ffe066; border-color: #ffe066; }
+  }
+  .porthole-icon {
+    font-size: 32px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+  }
+  .porthole-icon img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .multi-badge {
+    position: absolute;
+    bottom: -9px;
+    background: linear-gradient(180deg, #1b2838, #080d14);
+    border: 1.5px solid var(--gold-mid);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7);
+  }
+  .bet-badge {
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    background: linear-gradient(180deg, #ff5f6d, #c31432);
+    border: 1.5px solid #fff3b0;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    display: none;
+  }
+  .bet-badge.show { display: block; }
+
+  /* Repeat Button */
+  .repeat-btn {
+    position: absolute;
+    right: 0;
+    bottom: 16px;
+    z-index: 10;
+    background: linear-gradient(180deg, #ffe066, #d99116);
+    color: #3d2208;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 8px 16px 8px 14px;
+    border-radius: 999px 0 0 999px;
+    border: 2px solid #fff3b0;
+    border-right: none;
+    box-shadow: -2px 4px 10px rgba(0,0,0,0.5);
+    cursor: pointer;
+  }
+  .repeat-btn:active { transform: scale(0.95); }
+
+  /* Bottom Control Deck */
+  .bottom-deck {
+    position: relative;
+    z-index: 10;
+    padding: 0 10px 10px;
+  }
+  .step-banner {
+    background: linear-gradient(180deg, #e8c37e, #b88940);
+    color: #3d2208;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 10px 10px 0 0;
+    border: 2px solid var(--gold-dark);
+    border-bottom: none;
+  }
+  .chip-tray {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    background: linear-gradient(180deg, #0b4f6c, #042535);
+    border: 2px solid var(--gold-mid);
+    border-radius: 0 0 12px 12px;
+    padding: 8px 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  .chip-card {
+    background: linear-gradient(180deg, #167a99, #0a3c4f);
+    border: 2px solid #48b2cc;
+    border-radius: 10px;
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .chip-card.selected {
+    border-color: #ffe066;
+    background: linear-gradient(180deg, #27a4c4, #0f5f78);
+    box-shadow: 0 0 10px rgba(255, 224, 102, 0.7);
+    transform: translateY(-3px);
+  }
+  .coin-disc {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #f5b942 60%, #a66a14 100%);
+    border: 2px solid #fff3b0;
+    color: #5c3406;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  }
+  .chip-val {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* Player HUD */
+  .player-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .profile-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #277da1, #092c3d);
+    border: 2px solid var(--gold-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .player-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+  .balance-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 15, 25, 0.75);
+    border: 1.5px solid var(--gold-mid);
+    border-radius: 999px;
+    padding: 2px 4px 2px 6px;
+    margin-top: 2px;
+  }
+  .balance-text {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffe066;
+  }
+  .add-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #32d296, #108a5d);
+    border: 1px solid #fff;
+    color: #fff;
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .status-box {
+    flex: 1;
+    background: rgba(4, 30, 44, 0.85);
+    border: 1.5px solid #2b7a94;
+    border-radius: 10px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b7eef7;
+  }
+
+  /* Result History Bar */
+  .history-bar {
+    margin-top: 8px;
+    background: linear-gradient(180deg, #06344a, #021824);
+    border: 2px solid var(--gold-mid);
+    border-radius: 12px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    min-height: 44px;
+  }
+  .hist-item {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #1d86a3, #063142);
+    border: 1.5px solid var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(2, 24, 36, 0.95);
+    border: 2px solid var(--gold-mid);
+    color: #ffe066;
+    font-weight: 900;
+    font-size: 18px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+</style>
+</head>
+<body>
+
+<div class="game-shell">
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="top-bar">
+    <div class="round-pill">
+      <span class="back-dot">↩</span>
+      <span>Round: <span id="roundNum">1</span></span>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn" id="helpBtn" title="Rules">?</div>
+      <div class="icon-btn" id="soundBtn" title="Sound">🔊</div>
+      <div class="icon-btn" id="settingsBtn" title="Reset">⚙</div>
+    </div>
+  </div>
+
+  <div class="wheel-wrapper">
+    <div class="wheel-stage" id="wheelStage">
+      <div class="spoke" style="transform: translate(-50%, -50%) rotate(0deg);"></div>
+      <div class="spoke" style="transform: translate(-50%, -50%) rotate(45deg);"></div>
+      <div class="spoke" style="transform: translate(-50%, -50%) rotate(90deg);"></div>
+      <div class="spoke" style="transform: translate(-50%, -50%) rotate(135deg);"></div>
+      <div class="wheel-ring"></div>
+
+      <div class="center-hub">
+        <div class="mascot">🐲</div>
+        <div class="timer-label" id="phaseLabel">Select Time:</div>
+        <div class="timer-num" id="timerText">15s</div>
+      </div>
+    </div>
+
+    <button class="repeat-btn" id="repeatBtn">Repeat</button>
+  </div>
+
+  <div class="bottom-deck">
+    <div class="step-banner">Step: Select amount &gt; Click item to bet</div>
+    <div class="chip-tray" id="chipTray"></div>
+
+    <div class="player-hud">
+      <div class="profile-box">
+        <div class="avatar">⚓</div>
+        <div>
+          <div class="player-name">CAPTAIN</div>
+          <div class="balance-pill">
+            <span>🪙</span>
+            <span class="balance-text" id="balanceText">100M</span>
+            <button class="add-btn" id="addCoinsBtn">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="status-box" id="statusBox">Place your bets!</div>
+    </div>
+
+    <div class="history-bar" id="historyBar"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  const ITEMS = [
+    { id: 0, name: "Pearl Shell", icon: "🦪", isImage: false, mult: 5 },
+    { id: 1, name: "Starfish",    icon: "⭐", isImage: false, mult: 5 },
+    { id: 2, name: "Turtle",      icon: "🐢", isImage: false, mult: 5 },
+    { id: 3, name: "Conch",       icon: "🐚", isImage: false, mult: 5 },
+    { id: 4, name: "Treasure",    icon: "🧰", isImage: false, mult: 15 },
+    { id: 5, name: "Jellyfish",   icon: "🪼", isImage: false, mult: 10 },
+    { id: 6, name: "Octopus",     icon: "🐙", isImage: false, mult: 25 },
+    { id: 7, name: "Seahorse",    icon: "🐴", isImage: false, mult: 45 }
+  ];
+
+  const CHIPS = [
+    { label: "10K",  value: 10000 },
+    { label: "100K", value: 100000 },
+    { label: "1M",   value: 1000000 },
+    { label: "5M",   value: 5000000 },
+    { label: "10M",  value: 10000000 }
+  ];
+
+  let balance = 100000000;
+  let selectedChip = CHIPS[0].value;
+  let currentBets = {};
+  let lastBets = {};
+  let round = 1;
+  let timeLeft = 15;
+  let phase = "BETTING";
+  let soundOn = true;
+  let history = [];
+  let audioCtx = null;
+
+  const wheelStage = document.getElementById("wheelStage");
+  const chipTray = document.getElementById("chipTray");
+  const balanceText = document.getElementById("balanceText");
+  const roundNum = document.getElementById("roundNum");
+  const timerText = document.getElementById("timerText");
+  const phaseLabel = document.getElementById("phaseLabel");
+  const statusBox = document.getElementById("statusBox");
+  const historyBar = document.getElementById("historyBar");
+  const toastEl = document.getElementById("toast");
+
+  function formatMoney(num) {
+    if (num >= 1000000) return (num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1) + "M";
+    if (num >= 1000) return (num / 1000).toFixed(num % 1000 === 0 ? 0 : 1) + "K";
+    return String(num);
+  }
+
+  function playTone(freq, duration = 0.08, type = "sine") {
+    if (!soundOn) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function showToast(msg, duration = 1600) {
+    toastEl.innerHTML = msg;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), duration);
+  }
+
+  function renderBubbles() {
+    const container = document.getElementById("bubbles");
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement("div");
+      b.className = "bubble";
+      const size = 6 + Math.random() * 14;
+      b.style.width = size + "px";
+      b.style.height = size + "px";
+      b.style.left = Math.random() * 100 + "%";
+      b.style.animationDuration = 6 + Math.random() * 9 + "s";
+      b.style.animationDelay = Math.random() * 6 + "s";
+      container.appendChild(b);
+    }
+  }
+
+  function renderPortholes() {
+    const radius = 118;
+    const center = 164;
+    ITEMS.forEach((item, i) => {
+      const angle = (-90 + i * 45) * (Math.PI / 180);
+      const x = center + radius * Math.cos(angle);
+      const y = center + radius * Math.sin(angle);
+
+      const el = document.createElement("div");
+      el.className = "porthole";
+      el.id = `port-${item.id}`;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.innerHTML = `
+        <div class="bet-badge" id="bet-${item.id}">0</div>
+        <div class="porthole-icon">${item.isImage ? `<img src="${item.icon}" alt="${item.name}">` : item.icon}</div>
+        <div class="multi-badge">x${item.mult}</div>
+      `;
+      el.addEventListener("click", () => placeBet(item.id));
+      wheelStage.appendChild(el);
+    });
+  }
+
+  function renderChips() {
+    chipTray.innerHTML = "";
+    CHIPS.forEach(chip => {
+      const card = document.createElement("div");
+      card.className = "chip-card" + (chip.value === selectedChip ? " selected" : "");
+      card.innerHTML = `
+        <div class="coin-disc">$</div>
+        <div class="chip-val">${chip.label}</div>
+      `;
+      card.addEventListener("click", () => {
+        selectedChip = chip.value;
+        playTone(520, 0.05);
+        renderChips();
+      });
+      chipTray.appendChild(card);
+    });
+  }
+
+  function updateUI() {
+    balanceText.textContent = formatMoney(balance);
+    roundNum.textContent = round;
+    ITEMS.forEach(item => {
+      const badge = document.getElementById(`bet-${item.id}`);
+      const amt = currentBets[item.id] || 0;
+      if (amt > 0) {
+        badge.textContent = formatMoney(amt);
+        badge.classList.add("show");
+      } else {
+        badge.classList.remove("show");
+      }
+    });
+  }
+
+  function placeBet(id) {
+    if (phase !== "BETTING") {
+      showToast("Wait for next round!");
+      return;
+    }
+    if (balance < selectedChip) {
+      showToast("Not enough coins! Tap +");
+      return;
+    }
+    balance -= selectedChip;
+    currentBets[id] = (currentBets[id] || 0) + selectedChip;
+    playTone(680, 0.06, "triangle");
+    updateUI();
+  }
+
+  document.getElementById("repeatBtn").addEventListener("click", () => {
+    if (phase !== "BETTING") return;
+    const keys = Object.keys(lastBets);
+    if (!keys.length) {
+      showToast("No previous bet!");
+      return;
+    }
+    let totalNeeded = 0;
+    keys.forEach(k => totalNeeded += lastBets[k]);
+    if (balance < totalNeeded) {
+      showToast("Not enough coins!");
+      return;
+    }
+    balance -= totalNeeded;
+    keys.forEach(k => {
+      currentBets[k] = (currentBets[k] || 0) + lastBets[k];
+    });
+    playTone(750, 0.08);
+    updateUI();
+  });
+
+  document.getElementById("addCoinsBtn").addEventListener("click", () => {
+    balance += 50000000;
+    playTone(880, 0.12);
+    showToast("+50M Coins Added!");
+    updateUI();
+  });
+
+  document.getElementById("soundBtn").addEventListener("click", (e) => {
+    soundOn = !soundOn;
+    e.target.textContent = soundOn ? "🔊" : "🔇";
+  });
+
+  document.getElementById("helpBtn").addEventListener("click", () => {
+    showToast("Pick a chip, tap any sea icon before time ends!", 2200);
+  });
+
+  document.getElementById("settingsBtn").addEventListener("click", () => {
+    balance = 100000000;
+    currentBets = {};
+    updateUI();
+    showToast("Balance reset to 100M");
+  });
+
+  function startBettingLoop() {
+    phase = "BETTING";
+    timeLeft = 15;
+    phaseLabel.textContent = "Select Time:";
+    timerText.textContent = timeLeft + "s";
+    statusBox.textContent = "Place your bets!";
+    document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin", "winner"));
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      timerText.textContent = timeLeft + "s";
+      if (timeLeft <= 3 && timeLeft > 0) playTone(440, 0.07);
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        startSpin();
+      }
+    }, 1000);
+  }
+
+  function startSpin() {
+    phase = "SPINNING";
+    phaseLabel.textContent = "Spinning...";
+    timerText.textContent = "🎲";
+    statusBox.textContent = "Good luck!";
+
+    const winIndex = Math.floor(Math.random() * ITEMS.length);
+    const totalSteps = 24 + winIndex;
+    let step = 0;
+
+    function tick() {
+      document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
+      const idx = step % ITEMS.length;
+      document.getElementById(`port-${idx}`).classList.add("active-spin");
+      playTone(300 + idx * 40, 0.05);
+
+      if (step < totalSteps) {
+        step++;
+        const delay = 60 + Math.pow(step / totalSteps, 2.2) * 260;
+        setTimeout(tick, delay);
+      } else {
+        finishRound(idx);
+      }
+    }
+    tick();
+  }
+
+  function finishRound(winIdx) {
+    phase = "RESULT";
+    const winItem = ITEMS[winIdx];
+    const winEl = document.getElementById(`port-${winIdx}`);
+    winEl.classList.remove("active-spin");
+    winEl.classList.add("winner");
+
+    history.unshift(winItem);
+    if (history.length > 10) history.pop();
+    renderHistory();
+
+    const betAmt = currentBets[winIdx] || 0;
+    if (Object.keys(currentBets).length > 0) {
+      lastBets = { ...currentBets };
+    }
+
+    if (betAmt > 0) {
+      const prize = betAmt * winItem.mult;
+      balance += prize;
+      playTone(900, 0.25, "triangle");
+      statusBox.textContent = `WON +${formatMoney(prize)}!`;
+      showToast(`${winItem.icon} ${winItem.name} (x${winItem.mult})<br>YOU WON +${formatMoney(prize)}!`, 2600);
+    } else {
+      statusBox.textContent = `Result: ${winItem.icon} x${winItem.mult}`;
+      showToast(`Winner: ${winItem.icon} ${winItem.name} (x${winItem.mult})`, 2200);
+    }
+
+    currentBets = {};
+    round++;
+    updateUI();
+
+    setTimeout(() => {
+      startBettingLoop();
+    }, 3200);
+  }
+
+  function renderHistory() {
+    historyBar.innerHTML = history
+      .map(item => `<div class="hist-item" title="${item.name} x${item.mult}">${item.isImage ? `<img src="${item.icon}" width="20">` : item.icon}</div>`)
+      .join("");
+  }
+
+  // === AppBridge / backend hooks (Dart থেকে কল করা হয়) ===
+  window.setGameBalance = function (coins) {
+    if (typeof coins === "number") {
+      balance = coins;
+      updateUI();
+    }
+  };
+  window.setUserData = function ({ id, vip, coins, gems, captainName, dailyRevenue } = {}) {
+    if (typeof coins === "number") {
+      balance = coins;
+      updateUI();
+    }
+    if (captainName !== undefined) {
+      const el = document.querySelector(".player-name");
+      if (el) el.textContent = captainName;
+    }
+  };
+  window.setRound = function (n) {
+    round = Number(n) || 1;
+    updateUI();
+  };
+
+  // Init
+  renderBubbles();
+  renderPortholes();
+  renderChips();
+  updateUI();
+  startBettingLoop();
+</script>
+</body>
+</html>
