@@ -216,20 +216,16 @@
   /* 8 Betting Portholes */
   .porthole {
     position: absolute;
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     background: transparent;
     border: none;
     box-shadow: none;
     transform: translate(-50%, -50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     cursor: pointer;
     z-index: 8;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition: transform 0.12s ease;
   }
   .porthole:active {
     transform: translate(-50%, -50%) scale(0.92);
@@ -252,14 +248,22 @@
     to { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 0 28px 10px #ffe066; border-color: #ffe066; }
   }
   .porthole-icon {
-    font-size: 32px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     line-height: 1;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
   }
   .porthole-icon img {
-    width: 78px;
-    height: 78px;
+    width: 80px;
+    height: 80px;
     object-fit: contain;
+    display: block;
   }
   .multi-badge {
     display: none;
