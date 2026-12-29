@@ -481,13 +481,13 @@
 
   /* Wheel Stand (A-frame + wooden board) */
   .wheel-stand {
-    position: relative;
-    z-index: 6;
+    position: absolute;
+    left: 50%;
+    bottom: 150px;
+    transform: translateX(-50%);
     width: 100%;
-    margin-top: -22px;
+    z-index: 2;
     pointer-events: none;
-    display: flex;
-    justify-content: center;
   }
   .wheel-stand img {
     width: 100%;
@@ -557,7 +557,7 @@
   </div>
 
   <div class="wheel-stand">
-    <img src="seafood_stand.png" alt="wheel stand">
+    <img src="seafood_stand2.png" alt="wheel stand">
   </div>
 
   <div class="bottom-deck">
