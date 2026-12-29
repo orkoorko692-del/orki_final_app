@@ -341,21 +341,24 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.6);
   }
   .chip-card {
-    background: linear-gradient(180deg, #167a99, #0a3c4f);
-    border: 2px solid #48b2cc;
+    background: transparent;
+    border: 2px solid transparent;
     border-radius: 10px;
-    padding: 6px 2px;
+    padding: 2px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 3px;
+    justify-content: center;
     cursor: pointer;
-    transition: transform 0.12s, border-color 0.12s;
+    transition: transform 0.12s;
+  }
+  .chip-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }
   .chip-card.selected {
-    border-color: #ffe066;
-    background: linear-gradient(180deg, #27a4c4, #0f5f78);
-    box-shadow: 0 0 10px rgba(255, 224, 102, 0.7);
+    box-shadow: 0 0 12px rgba(255, 224, 102, 0.85);
     transform: translateY(-3px);
   }
   .coin-disc {
@@ -575,11 +578,11 @@
   ];
 
   const CHIPS = [
-    { label: "10K",  value: 10000 },
-    { label: "100K", value: 100000 },
-    { label: "1M",   value: 1000000 },
-    { label: "5M",   value: 5000000 },
-    { label: "10M",  value: 10000000 }
+    { label: "10K",  value: 10000,   img: "sf_chip_10k.png" },
+    { label: "100K", value: 100000,  img: "sf_chip_100k.png" },
+    { label: "1M",   value: 1000000, img: "sf_chip_1m.png" },
+    { label: "5M",   value: 5000000, img: "sf_chip_5m.png" },
+    { label: "10M",  value: 10000000, img: "sf_chip_10m.png" }
   ];
 
   let balance = 100000000;
@@ -681,8 +684,7 @@
       const card = document.createElement("div");
       card.className = "chip-card" + (chip.value === selectedChip ? " selected" : "");
       card.innerHTML = `
-        <div class="coin-disc">$</div>
-        <div class="chip-val">${chip.label}</div>
+        <img class="chip-img" src="${chip.img}" alt="${chip.label}">
       `;
       card.addEventListener("click", () => {
         selectedChip = chip.value;
