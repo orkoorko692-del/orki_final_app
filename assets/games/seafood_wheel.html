@@ -917,8 +917,8 @@
     timerText.textContent = "🎲";
     statusBox.textContent = "Good luck!";
 
-    const winnerIdx = Math.floor(Math.random() * ITEMS.length);
-    const totalSteps = 24 + winnerIdx;
+    const winIndex = Math.floor(Math.random() * ITEMS.length);
+    const totalSteps = 24 + winIndex;
     let step = 0;
 
     function tick() {
@@ -937,6 +937,7 @@
     }
     tick();
   }
+
 
 
 
