@@ -479,6 +479,22 @@
     flex-shrink: 0;
   }
 
+  /* Wheel Stand (A-frame + wooden board) */
+  .wheel-stand {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    margin-top: -22px;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+  }
+  .wheel-stand img {
+    width: 100%;
+    max-width: 440px;
+    display: block;
+  }
+
   /* Toast */
   .toast {
     position: absolute;
@@ -538,6 +554,10 @@
     </div>
 
     <button class="repeat-btn" id="repeatBtn">Repeat</button>
+  </div>
+
+  <div class="wheel-stand">
+    <img src="seafood_stand.png" alt="wheel stand">
   </div>
 
   <div class="bottom-deck">
