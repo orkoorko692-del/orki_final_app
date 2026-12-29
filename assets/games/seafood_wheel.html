@@ -296,6 +296,14 @@
     right: auto;
     left: -6px;
   }
+  .porthole.bet-bottom .bet-badge {
+    top: auto;
+    bottom: -8px;
+  }
+  .porthole.bet-bottom.bet-left .bet-badge {
+    right: auto;
+    left: -6px;
+  }
 
   /* Repeat Button */
   .repeat-btn {
@@ -674,8 +682,8 @@
       { x: 245.3, y: 82.7 },
       { x: 279.0, y: 164.0 },
       { x: 245.3, y: 245.3 },
-      { x: 164.0, y: 279.0 },
       { x: 82.7, y: 245.3 },
+      { x: 164.0, y: 279.0 },
       { x: 49.0, y: 164.0 },
       { x: 82.7, y: 82.7 }
     ];
@@ -693,6 +701,7 @@
         <div class="multi-badge">x${item.mult}</div>
       `;
       if (pos.x < 164) el.classList.add("bet-left");
+      if (pos.y > 220) el.classList.add("bet-bottom");
       el.addEventListener("click", () => placeBet(item.id));
       wheelStage.appendChild(el);
     });
@@ -859,8 +868,8 @@
     winEl.classList.remove("active-spin");
     winEl.classList.add("winner");
 
-    history.unshift(winItem);
-    if (history.length > 10) history.pop();
+    history.push(winItem);
+    if (history.length > 10) history.shift();
     renderHistory();
 
     const betAmt = currentBets[winIdx] || 0;
