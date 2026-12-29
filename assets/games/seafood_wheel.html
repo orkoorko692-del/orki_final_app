@@ -994,8 +994,8 @@
     winEl.classList.remove("active-spin");
     winEl.classList.add("winner");
 
-    history.push(winItem);
-    if (history.length > 10) history.shift();
+    history.unshift(winItem);
+    if (history.length > 10) history.pop();
     renderHistory();
 
     const betAmt = currentBets[winIdx] || 0;
