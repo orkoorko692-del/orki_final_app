@@ -544,7 +544,7 @@
       <div class="center-hub">
         <div class="mascot">🐲</div>
         <div class="timer-label" id="phaseLabel">Select Time:</div>
-        <div class="timer-num" id="timerText">15s</div>
+        <div class="timer-num" id="timerText">30s</div>
       </div>
     </div>
 
@@ -787,7 +787,7 @@
 
   function startBettingLoop() {
     phase = "BETTING";
-    timeLeft = 15;
+    timeLeft = 30;
     phaseLabel.textContent = "Select Time:";
     timerText.textContent = timeLeft + "s";
     statusBox.textContent = "Place your bets!";
@@ -810,26 +810,45 @@
     timerText.textContent = "🎲";
     statusBox.textContent = "Good luck!";
 
-    const winIndex = Math.floor(Math.random() * ITEMS.length);
-    const totalSteps = 24 + winIndex;
+    const totalSlots = ITEMS.length;
+    const winnerIdx = Math.floor(Math.random() * totalSlots);
+    const totalSteps = totalSlots * 4 + winnerIdx;
     let step = 0;
+    const startTime = performance.now();
+    const duration = 6000; // 6s: প্রথম 3s ধীরে, শেষ 3s দ্রুত
 
-    function tick() {
-      document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
-      const idx = step % ITEMS.length;
-      document.getElementById(`port-${idx}`).classList.add("active-spin");
-      playTone(300 + idx * 40, 0.05);
-
-      if (step < totalSteps) {
-        step++;
-        const delay = 60 + Math.pow(step / totalSteps, 2.2) * 260;
-        setTimeout(tick, delay);
+    function tick(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      let eased;
+      if (progress < 0.5) {
+        // প্রথম 3s: ধীরে, মাত্র 30% ধাপ
+        eased = (progress / 0.5) * 0.30;
       } else {
-        finishRound(idx);
+        // শেষ 3s: দ্রুত, বাকি 70% ধাপ
+        const p2 = (progress - 0.5) / 0.5;
+        eased = 0.30 + Math.pow(p2, 0.45) * 0.70;
+      }
+      const targetStep = Math.floor(eased * totalSteps);
+
+      if (targetStep > step) {
+        step = targetStep;
+        document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
+        const idx = step % totalSlots;
+        document.getElementById(`port-${idx}`).classList.add("active-spin");
+        playTone(300 + idx * 40, 0.05);
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
+        finishRound(winnerIdx);
       }
     }
-    tick();
+    requestAnimationFrame(tick);
   }
+
 
   function finishRound(winIdx) {
     phase = "RESULT";
