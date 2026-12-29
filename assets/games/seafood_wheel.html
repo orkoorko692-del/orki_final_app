@@ -502,6 +502,94 @@
     display: block;
   }
 
+  /* Round Result Board */
+  .result-board {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 10, 18, 0.55);
+  }
+  .result-board.show { display: flex; }
+  .result-panel {
+    position: relative;
+    width: 88%;
+    max-width: 370px;
+    aspect-ratio: 864 / 1152;
+    background: url("sf_result_bg.png") center / contain no-repeat;
+    font-family: inherit;
+  }
+  .rb-win-icon {
+    position: absolute;
+    left: 42%;
+    top: 30.5%;
+    width: 16%;
+    height: 12%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rb-win-icon img { width: 100%; height: 100%; object-fit: contain; }
+  .rb-win-name {
+    position: absolute;
+    left: 60%;
+    top: 32%;
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(8px, 2.2vw, 12px);
+    text-shadow: 0 1px 2px #000;
+    white-space: nowrap;
+  }
+  .rb-top3 {
+    position: absolute;
+    left: 9%;
+    top: 55%;
+    width: 82%;
+    height: 12%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3%;
+  }
+  .rb-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    color: #fff;
+    font-size: clamp(7px, 1.8vw, 10px);
+    font-weight: 700;
+    text-shadow: 0 1px 2px #000;
+  }
+  .rb-player .rb-name { color: #ffe066; font-weight: 800; }
+  .rb-player .rb-coins { color: #fff; }
+  .rb-my {
+    position: absolute;
+    left: 10%;
+    top: 76%;
+    width: 80%;
+    height: 11%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3%;
+    color: #fff;
+    font-size: clamp(7px, 1.8vw, 10px);
+    font-weight: 700;
+  }
+  .rb-my > div { display: flex; flex-direction: column; justify-content: center; }
+  .rb-my .rb-val { color: #ffe066; font-weight: 800; }
+  .rb-ok {
+    position: absolute;
+    left: 33%;
+    top: 88.5%;
+    width: 34%;
+    height: 7%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
   /* Toast */
   .toast {
     position: absolute;
@@ -590,6 +678,23 @@
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <div class="result-board" id="resultBoard">
+    <div class="result-panel">
+      <div class="rb-win-icon"><img id="rbWinImg" src="" alt=""></div>
+      <div class="rb-win-name" id="rbWinName"></div>
+      <div class="rb-top3">
+        <div class="rb-player"><span class="rb-name" id="rbN1">ASIF</span><span class="rb-coins" id="rbC1">110,000</span></div>
+        <div class="rb-player"><span class="rb-name" id="rbN2">SAKIB</span><span class="rb-coins" id="rbC2">150,000</span></div>
+        <div class="rb-player"><span class="rb-name" id="rbN3">TAMIM</span><span class="rb-coins" id="rbC3">80,000</span></div>
+      </div>
+      <div class="rb-my">
+        <div>MY BET:<br><span class="rb-val" id="rbMyBet">0</span></div>
+        <div>I WON:<br><span class="rb-val" id="rbMyWon">0</span></div>
+      </div>
+      <button class="rb-ok" id="rbOk" type="button" aria-label="OK"></button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -920,13 +1025,16 @@
       showToast(`Winner: ${winItem.icon} ${winItem.name} (x${winItem.mult})`, 2200);
     }
 
+    // === Round Result Board show ===
+    document.getElementById("rbWinImg").src = winItem.icon;
+    document.getElementById("rbWinName").textContent = `${winItem.name} (x${winItem.mult})`;
+    document.getElementById("rbMyBet").textContent = formatMoney(betAmt > 0 ? betAmt : 0);
+    document.getElementById("rbMyWon").textContent = formatMoney(betAmt > 0 ? betAmt * winItem.mult : 0);
+    document.getElementById("resultBoard").classList.add("show");
+
     currentBets = {};
     round++;
     updateUI();
-
-    setTimeout(() => {
-      startBettingLoop();
-    }, 3200);
   }
 
   function renderHistory() {
@@ -965,6 +1073,11 @@
       startOceanBgm();
     } catch(e) {}
   }, { once: true });
+
+  document.getElementById("rbOk").addEventListener("click", () => {
+    document.getElementById("resultBoard").classList.remove("show");
+    startBettingLoop();
+  });
 
   renderBubbles();
   renderPortholes();
