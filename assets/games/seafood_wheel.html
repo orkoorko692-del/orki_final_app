@@ -231,21 +231,21 @@
     transform: translate(-50%, -50%) scale(0.92);
   }
   .porthole.active-spin {
-    border-color: #fff;
+    background: radial-gradient(circle, rgba(255,224,102,0.35) 60%, rgba(255,196,0,0.7) 100%);
     box-shadow:
-      0 0 18px 6px #ffe066,
-      0 0 30px 10px rgba(255, 196, 0, 0.7),
-      inset 0 0 14px #fff;
-    transform: translate(-50%, -50%) scale(1.1);
+      0 0 10px 3px #ffe066,
+      0 0 18px 6px rgba(255, 196, 0, 0.85);
+    transform: translate(-50%, -50%) scale(1.06);
     z-index: 12;
   }
   .porthole.winner {
+    background: radial-gradient(circle, rgba(0,255,174,0.3) 60%, rgba(255,224,102,0.75) 100%);
     animation: winPulse 0.45s ease-in-out infinite alternate;
     z-index: 15;
   }
   @keyframes winPulse {
-    from { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 0 18px 6px #00ffae; border-color: #fff; }
-    to { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 0 28px 10px #ffe066; border-color: #ffe066; }
+    from { transform: translate(-50%, -50%) scale(1.04); box-shadow: 0 0 10px 3px #00ffae; }
+    to { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 16px 6px #ffe066; }
   }
   .porthole-icon {
     position: absolute;
