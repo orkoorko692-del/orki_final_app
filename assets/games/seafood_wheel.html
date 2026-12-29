@@ -886,6 +886,7 @@
   });
 
   function startBettingLoop() {
+    if (phase === "SPINNING") return;
     if (window.__betTimer) { clearInterval(window.__betTimer); window.__betTimer = null; }
     phase = "BETTING";
     timeLeft = 30;
@@ -911,6 +912,7 @@
   }
 
   function startSpin() {
+    if (phase === "SPINNING") return;
     if (window.__spinTimer) { clearTimeout(window.__spinTimer); window.__spinTimer = null; }
     phase = "SPINNING";
     phaseLabel.textContent = "Spinning...";
