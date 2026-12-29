@@ -913,7 +913,7 @@
 
   function startSpin() {
     if (phase === "SPINNING") return;
-    if (window.__spinTimer) { cancelAnimationFrame(window.__spinTimer); window.__spinTimer = null; }
+    if (window.__spinTimer) { clearTimeout(window.__spinTimer); window.__spinTimer = null; }
     window.__spinGen = (window.__spinGen || 0) + 1;
     const myGen = window.__spinGen;
 
@@ -924,36 +924,27 @@
 
     const winIndex = Math.floor(Math.random() * ITEMS.length);
     const totalSteps = 24 + winIndex;
-    const duration = 3800;
-    const startTime = performance.now();
-    let step = -1;
+    let step = 0;
 
-    function frame(now) {
+    function tick() {
       if (window.__spinGen !== myGen) return;
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      // easing: ধীরে শুরু, শেষে দ্রুত থামে
-      const eased = 1 - Math.pow(1 - progress, 2.4);
-      const targetStep = Math.floor(eased * totalSteps);
 
-      // একবারে ঠিক এক ধাপ করে বাড়াই (লাফ নয়)
-      while (step < targetStep) {
+      document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
+      const idx = step % ITEMS.length;
+      document.getElementById(`port-${idx}`).classList.add("active-spin");
+      playTone(300 + idx * 40, 0.05);
+
+      if (step < totalSteps) {
         step++;
-        document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
-        const idx = step % ITEMS.length;
-        document.getElementById(`port-${idx}`).classList.add("active-spin");
-        playTone(760 + idx * 30, 0.035, "square", 0.045);
-      }
-
-      if (progress < 1) {
-        window.__spinTimer = requestAnimationFrame(frame);
+        const delay = 60 + Math.pow(step / totalSteps, 2.2) * 260;
+        window.__spinTimer = setTimeout(tick, delay);
       } else {
-        const finalIdx = totalSteps % ITEMS.length;
-        finishRound(finalIdx);
+        finishRound(idx);
       }
     }
-    window.__spinTimer = requestAnimationFrame(frame);
+    tick();
   }
+
 
 
 
