@@ -292,6 +292,10 @@
     display: none;
   }
   .bet-badge.show { display: block; }
+  .porthole.bet-left .bet-badge {
+    right: auto;
+    left: -6px;
+  }
 
   /* Repeat Button */
   .repeat-btn {
@@ -692,6 +696,7 @@
         <div class="porthole-icon">${item.isImage ? `<img src="${item.icon}" alt="${item.name}">` : item.icon}</div>
         <div class="multi-badge">x${item.mult}</div>
       `;
+      if (pos.x < 164) el.classList.add("bet-left");
       el.addEventListener("click", () => placeBet(item.id));
       wheelStage.appendChild(el);
     });
