@@ -654,6 +654,30 @@
     osc.stop(audioCtx.currentTime + duration);
   }
 
+  // === Soft ocean BGM ===
+  let bgmTimer = null;
+  let bgmStep = 0;
+  const BGM_NOTES = [196.0, 220.0, 261.63, 293.66, 329.63, 293.66, 261.63, 220.0]; // G3 A3 C4 D4 E4 ...
+
+  function startOceanBgm() {
+    if (bgmTimer) return;
+    bgmTimer = setInterval(() => {
+      if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
+      const freq = BGM_NOTES[bgmStep % BGM_NOTES.length];
+      playTone(freq, 0.9, "sine", 0.022);
+      // নিচে একটু সাগরের গভীর সুর
+      playTone(freq / 2, 1.1, "sine", 0.012);
+      bgmStep++;
+    }, 950);
+  }
+
+  function stopOceanBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
   function showToast(msg, duration = 1600) {
     toastEl.innerHTML = msg;
     toastEl.classList.add("show");
@@ -809,7 +833,12 @@
     const timer = setInterval(() => {
       timeLeft--;
       timerText.textContent = timeLeft + "s";
-      if (timeLeft <= 3 && timeLeft > 0) playTone(440, 0.07);
+      // ৩০s ও ২৫s-এ ধীর ঘড়ির টিক
+      if (timeLeft === 30 || timeLeft === 25) {
+        playTone(520, 0.06, "triangle", 0.06);
+      }
+      // শেষ ৫ সেকেন্ডে ছোট টিক (তাড়াহুড়ো বোঝাতে)
+      if (timeLeft <= 5 && timeLeft > 0) playTone(660, 0.05, "triangle", 0.05);
       if (timeLeft <= 0) {
         clearInterval(timer);
         startSpin();
@@ -825,29 +854,31 @@
 
     const totalSlots = ITEMS.length;
     const winnerIdx = Math.floor(Math.random() * totalSlots);
-    const totalSteps = totalSlots * 4 + winnerIdx;
+    const totalSteps = totalSlots * 5 + winnerIdx; // ৫ পাক + winner
     let step = 0;
     const startTime = performance.now();
-    const duration = 6000; // 6s: প্রথম 3s ধীরে, শেষ 3s দ্রুত
+    const duration = 6000; // ৬ সেকেন্ড (৩s ধীরে + ৩s দ্রুত)
 
     function tick(now) {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / duration);
+      // প্রথম ৩s: ৩৫% ধাপ (ধীরে), শেষ ৩s: বাকি ৬৫% (দ্রুত)
       let eased;
       if (progress < 0.5) {
-        eased = (progress / 0.5) * 0.85;
+        eased = (progress / 0.5) * 0.35;
       } else {
         const p2 = (progress - 0.5) / 0.5;
-        eased = 0.85 + Math.pow(p2, 0.5) * 0.15;
+        eased = 0.35 + Math.pow(p2, 0.5) * 0.65;
       }
       const targetStep = Math.floor(eased * totalSteps);
 
-      if (targetStep > step) {
-        step = targetStep;
+      // এক ধাপে একাধিক লাফ নয় — একা একা ধাপে ধাপে সরাই
+      while (step < targetStep) {
+        step++;
         document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
         const idx = step % totalSlots;
         document.getElementById(`port-${idx}`).classList.add("active-spin");
-        playTone(300 + idx * 40, 0.05);
+        playTone(760 + idx * 30, 0.035, "square", 0.045);
       }
 
       if (progress < 1) {
@@ -859,6 +890,7 @@
     }
     requestAnimationFrame(tick);
   }
+
 
 
   function finishRound(winIdx) {
@@ -926,6 +958,14 @@
   };
 
   // Init
+  document.addEventListener("pointerdown", () => {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      startOceanBgm();
+    } catch(e) {}
+  }, { once: true });
+
   renderBubbles();
   renderPortholes();
   renderChips();
