@@ -963,44 +963,27 @@
     timerText.textContent = "🎲";
     statusBox.textContent = "Good luck!";
 
-    const totalSlots = ITEMS.length;
-    const winnerIdx = Math.floor(Math.random() * totalSlots);
-    const totalSteps = totalSlots * 5 + winnerIdx; // ৫ পাক + winner
+    const winnerIdx = Math.floor(Math.random() * ITEMS.length);
+    const totalSteps = 24 + winnerIdx;
     let step = 0;
-    const startTime = performance.now();
-    const duration = 6000; // ৬ সেকেন্ড (৩s ধীরে + ৩s দ্রুত)
 
-    function tick(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      // প্রথম ৩s: ৩৫% ধাপ (ধীরে), শেষ ৩s: বাকি ৬৫% (দ্রুত)
-      let eased;
-      if (progress < 0.5) {
-        eased = (progress / 0.5) * 0.35;
-      } else {
-        const p2 = (progress - 0.5) / 0.5;
-        eased = 0.35 + Math.pow(p2, 0.5) * 0.65;
-      }
-      const targetStep = Math.floor(eased * totalSteps);
+    function tick() {
+      document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
+      const idx = step % ITEMS.length;
+      document.getElementById(`port-${idx}`).classList.add("active-spin");
+      playTone(760 + idx * 30, 0.035, "square", 0.045);
 
-      // এক ধাপে একাধিক লাফ নয় — একা একা ধাপে ধাপে সরাই
-      while (step < targetStep) {
+      if (step < totalSteps) {
         step++;
-        document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
-        const idx = step % totalSlots;
-        document.getElementById(`port-${idx}`).classList.add("active-spin");
-        playTone(760 + idx * 30, 0.035, "square", 0.045);
-      }
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
+        const delay = 60 + Math.pow(step / totalSteps, 2.2) * 260;
+        setTimeout(tick, delay);
       } else {
-        document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
-        finishRound(winnerIdx);
+        finishRound(idx);
       }
     }
-    requestAnimationFrame(tick);
+    tick();
   }
+
 
 
 
