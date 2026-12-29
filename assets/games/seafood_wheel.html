@@ -183,7 +183,7 @@
     height: 110px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: url("seafood_center.png") center / contain no-repeat;
+    background: url("seafood_center.png") center 12px / contain no-repeat;
     border: none;
     box-shadow: none;
     display: flex;
@@ -822,12 +822,10 @@
       const progress = Math.min(1, elapsed / duration);
       let eased;
       if (progress < 0.5) {
-        // প্রথম 3s: ধীরে, মাত্র 30% ধাপ
-        eased = (progress / 0.5) * 0.30;
+        eased = (progress / 0.5) * 0.85;
       } else {
-        // শেষ 3s: দ্রুত, বাকি 70% ধাপ
         const p2 = (progress - 0.5) / 0.5;
-        eased = 0.30 + Math.pow(p2, 0.45) * 0.70;
+        eased = 0.85 + Math.pow(p2, 0.5) * 0.15;
       }
       const targetStep = Math.floor(eased * totalSteps);
 
