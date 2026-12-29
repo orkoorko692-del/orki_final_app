@@ -886,6 +886,7 @@
   });
 
   function startBettingLoop() {
+    if (window.__betTimer) { clearInterval(window.__betTimer); window.__betTimer = null; }
     phase = "BETTING";
     timeLeft = 30;
     phaseLabel.textContent = "Select Time:";
@@ -893,7 +894,7 @@
     statusBox.textContent = "Place your bets!";
     document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin", "winner"));
 
-    const timer = setInterval(() => {
+    window.__betTimer = setInterval(() => {
       timeLeft--;
       timerText.textContent = timeLeft + "s";
       // ৩০s ও ২৫s-এ ধীর ঘড়ির টিক
@@ -903,13 +904,14 @@
       // শেষ ৫ সেকেন্ডে ছোট টিক (তাড়াহুড়ো বোঝাতে)
       if (timeLeft <= 5 && timeLeft > 0) playTone(660, 0.05, "triangle", 0.05);
       if (timeLeft <= 0) {
-        clearInterval(timer);
+        clearInterval(window.__betTimer); window.__betTimer = null;
         startSpin();
       }
     }, 1000);
   }
 
   function startSpin() {
+    if (window.__spinTimer) { clearTimeout(window.__spinTimer); window.__spinTimer = null; }
     phase = "SPINNING";
     phaseLabel.textContent = "Spinning...";
     timerText.textContent = "🎲";
@@ -928,7 +930,7 @@
       if (step < totalSteps) {
         step++;
         const delay = 60 + Math.pow(step / totalSteps, 2.2) * 260;
-        setTimeout(tick, delay);
+        window.__spinTimer = setTimeout(tick, delay);
       } else {
         finishRound(idx);
       }
