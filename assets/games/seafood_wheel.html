@@ -224,17 +224,16 @@
     transform: translate(-50%, -50%);
     cursor: pointer;
     z-index: 8;
-    transition: transform 0.12s ease;
+    
   }
   .porthole:active {
     transform: translate(-50%, -50%) scale(0.92);
   }
   .porthole.active-spin {
-    background: radial-gradient(circle, rgba(255,224,102,0.35) 60%, rgba(255,196,0,0.7) 100%);
-    box-shadow:
-      0 0 10px 3px #ffe066,
-      0 0 18px 6px rgba(255, 196, 0, 0.85);
-    transform: translate(-50%, -50%) scale(1.06);
+    background: transparent;
+    border: 3px solid #ffe066;
+    box-shadow: none;
+    transform: translate(-50%, -50%) scale(1);
     z-index: 12;
   }
   .porthole.winner {
@@ -936,7 +935,7 @@
 
       if (step < totalSteps) {
         step++;
-        const delay = 60 + Math.pow(step / totalSteps, 2.2) * 260;
+        const delay = 80 + Math.pow(step / totalSteps, 2.2) * 260;
         window.__spinTimer = setTimeout(tick, delay);
       } else {
         finishRound(idx);
