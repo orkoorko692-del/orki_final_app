@@ -216,8 +216,8 @@
   /* 8 Betting Portholes */
   .porthole {
     position: absolute;
-    width: 108px;
-    height: 108px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
     background: transparent;
     border: none;
@@ -252,16 +252,16 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 108px;
-    height: 108px;
+    width: 92px;
+    height: 92px;
     display: flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
   }
   .porthole-icon img {
-    width: 108px;
-    height: 108px;
+    width: 92px;
+    height: 92px;
     object-fit: contain;
     display: block;
   }
@@ -648,14 +648,14 @@
   function renderPortholes() {
     // Positions measured from seafood_wheel.png (1024x1024) scaled to 328x328 stage
     const SLOT_POS = [
-      { x: 164.3, y: 50.6 },
-      { x: 262.0, y: 65.0 },
+      { x: 164.3, y: 52.0 },
+      { x: 262.0, y: 66.0 },
       { x: 277.4, y: 164.0 },
-      { x: 264.9, y: 263.6 },
-      { x: 164.0, y: 278.0 },
-      { x: 63.7,  y: 263.6 },
+      { x: 264.9, y: 262.5 },
+      { x: 164.0, y: 276.5 },
+      { x: 63.7,  y: 262.5 },
       { x: 48.4,  y: 164.0 },
-      { x: 62.8,  y: 64.1 }
+      { x: 62.8,  y: 65.0 }
     ];
     ITEMS.forEach((item, i) => {
       const pos = SLOT_POS[i];
