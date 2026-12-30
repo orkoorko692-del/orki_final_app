@@ -328,8 +328,8 @@
     /* Animated Pointer Hand */
     .pointer-hand {
       position: absolute;
-      width: 68px;
-      height: 68px;
+      width: 88px;
+      height: 88px;
       z-index: 20;
       pointer-events: none;
       background: url("fg_hand.png") center / contain no-repeat;
@@ -759,8 +759,8 @@
 
       pointerHand.classList.toggle("fast-spin", isFast);
       pointerHand.classList.add("tap");
-      const left = target.offsetLeft + target.offsetWidth * 0.45;
-      const top = target.offsetTop + target.offsetHeight * 0.45;
+      const left = target.offsetLeft + target.offsetWidth * 0.5;
+      const top = target.offsetTop + target.offsetHeight * 0.5;
       pointerHand.style.left = `${left}px`;
       pointerHand.style.top = `${top}px`;
       setTimeout(() => pointerHand.classList.remove("tap"), isFast ? 50 : 140);
