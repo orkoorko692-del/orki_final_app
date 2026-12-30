@@ -470,18 +470,18 @@
     align-items: center;
     gap: 6px;
     overflow-x: auto;
-    min-height: 52px;
+    min-height: 68px;
   }
   .hist-item {
-    min-width: 46px;
-    height: 46px;
+    min-width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: transparent;
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 28px;
     flex-shrink: 0;
   }
 
@@ -996,7 +996,7 @@
 
   function renderHistory() {
     historyBar.innerHTML = history
-      .map(item => `<div class="hist-item" title="${item.name} x${item.mult}">${item.isImage ? `<img src="${item.icon}" width="44">` : item.icon}</div>`)
+      .map(item => `<div class="hist-item" title="${item.name} x${item.mult}">${item.isImage ? `<img src="${item.icon}" width="56">` : item.icon}</div>`)
       .join("");
   }
 
