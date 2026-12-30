@@ -519,6 +519,29 @@
     display: block;
   }
 
+  /* Special round box glow */
+  .box-glow {
+    position: absolute;
+    left: 10%;
+    top: 68%;
+    width: 22%;
+    height: 18%;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .box-glow-right { left: auto; right: 10%; }
+  .box-glow.box-shine {
+    opacity: 1;
+    box-shadow: 0 0 22px 10px rgba(255,224,102,0.85), 0 0 40px 18px rgba(255,196,0,0.7);
+    animation: boxPulse 0.8s ease-in-out infinite;
+  }
+  @keyframes boxPulse {
+    0%,100% { opacity: 0.6; }
+    50%     { opacity: 1; }
+  }
+
   /* Round Result Board (simple, bg image based) */
   .result-board {
     position: fixed;
@@ -637,6 +660,8 @@
 
   <div class="wheel-stand">
     <img src="seafood_stand2.png" alt="wheel stand">
+    <div class="box-glow" id="shellBox"></div>
+    <div class="box-glow box-glow-right" id="coinBox"></div>
   </div>
 
   <div class="bottom-deck">
@@ -683,6 +708,13 @@
     { id: 6, name: "Octopus",     icon: "pod_octopus.png",   isImage: true, mult: 25 },
     { id: 7, name: "Seahorse",    icon: "pod_seahorse.png",  isImage: true, mult: 45 }
   ];
+
+  // === Special 4-winner round ===
+  function randThreshold() { return 100 + Math.floor(Math.random() * 101); } // 100..200
+  let specialRoundLeft = randThreshold();
+  let pendingWinIdxs = null;
+  let pendingBox = null; // "left" or "right"
+
 
   const CHIPS = [
     { label: "10K",  value: 10000,   img: "sf_chip_10k.png" },
@@ -939,6 +971,17 @@
     timerText.textContent = "🎲";
     statusBox.textContent = "Good luck!";
 
+    // === Special 4-winner round check ===
+    specialRoundLeft--;
+    if (specialRoundLeft <= 0) {
+      pendingBox = Math.random() < 0.5 ? "left" : "right";
+      pendingWinIdxs = pendingBox === "right" ? [0,1,2,3] : [4,5,6,7];
+      specialRoundLeft = randThreshold();
+    } else {
+      pendingWinIdxs = null;
+      pendingBox = null;
+    }
+
     const winIndex = Math.floor(Math.random() * ITEMS.length);
     const totalSteps = 24 + winIndex;
     let step = 0;
@@ -971,34 +1014,65 @@
 
   function finishRound(winIdx) {
     phase = "RESULT";
-    const winItem = ITEMS[winIdx];
-    const winEl = document.getElementById(`port-${winIdx}`);
-    winEl.classList.remove("active-spin");
-    winEl.classList.add("winner");
 
-    history.unshift(winItem);
-    if (history.length > 10) history.pop();
+    // Special round? (4 winners)
+    const isSpecial = Array.isArray(pendingWinIdxs) && pendingWinIdxs.length > 1;
+    const winIdxs = isSpecial ? pendingWinIdxs : [winIdx];
+    const winItems = winIdxs.map(i => ITEMS[i]);
+
+    winIdxs.forEach(wi => {
+      const el = document.getElementById(`port-${wi}`);
+      if (el) { el.classList.remove("active-spin"); el.classList.add("winner"); }
+    });
+
+    const winItem = winItems[0];
+
+    winItems.forEach(wi => {
+      history.unshift(wi);
+      if (history.length > 10) history.pop();
+    });
     renderHistory();
 
-    const betAmt = currentBets[winIdx] || 0;
     if (Object.keys(currentBets).length > 0) {
       lastBets = { ...currentBets };
     }
 
-    if (betAmt > 0) {
-      const prize = betAmt * winItem.mult;
-      balance += prize;
+    let totalPrize = 0;
+    winIdxs.forEach(wi => {
+      const bet = currentBets[wi] || 0;
+      if (bet > 0) totalPrize += bet * ITEMS[wi].mult;
+    });
+
+    if (totalPrize > 0) {
+      balance += totalPrize;
       playTone(900, 0.25, "triangle");
-      statusBox.textContent = `WON +${formatMoney(prize)}!`;
-      // (win toast removed — result board shows it)
+      statusBox.textContent = isSpecial
+        ? `🎉 4 WINNERS! +${formatMoney(totalPrize)}`
+        : `WON +${formatMoney(totalPrize)}!`;
     } else {
-      statusBox.textContent = `Result: ${winItem.icon} x${winItem.mult}`;
-      // (winner toast removed — result board shows it)
+      statusBox.textContent = isSpecial
+        ? `🎉 4 WINNERS!`
+        : `Result: ${winItem.icon} x${winItem.mult}`;
     }
 
     // === Round Result Board show ===
     document.getElementById("rbWinImg").src = winItem.icon;
     document.getElementById("resultBoard").classList.add("show");
+
+    // box shine for special round
+    const leftBox = document.getElementById("shellBox");
+    const rightBox = document.getElementById("coinBox");
+    if (leftBox) leftBox.classList.remove("box-shine");
+    if (rightBox) rightBox.classList.remove("box-shine");
+    if (isSpecial) {
+      if (pendingBox === "left" && leftBox) leftBox.classList.add("box-shine");
+      if (pendingBox === "right" && rightBox) rightBox.classList.add("box-shine");
+      setTimeout(() => {
+        if (leftBox) leftBox.classList.remove("box-shine");
+        if (rightBox) rightBox.classList.remove("box-shine");
+        pendingWinIdxs = null; pendingBox = null;
+      }, 4000);
+    }
 
     currentBets = {};
     round++;
