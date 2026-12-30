@@ -931,6 +931,7 @@
       document.querySelectorAll(".porthole").forEach(p => p.classList.remove("active-spin"));
       const idx = step % ITEMS.length;
       document.getElementById(`port-${idx}`).classList.add("active-spin");
+      if (statusBox) statusBox.textContent = `step=${step} idx=${idx}`;
       playTone(300 + idx * 40, 0.05);
 
       if (step < totalSteps) {
