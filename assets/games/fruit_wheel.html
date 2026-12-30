@@ -72,41 +72,43 @@
 
     .ribbon-title {
       width: 100%;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #217a5d 0%, #0b3c2d 100%);
-      border: 1.5px solid var(--gold-mid);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.5), inset 0 1px 0 var(--gold-light);
-      text-align: center;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 1px 0 var(--gold-dark);
+      height: 58px;
+      background: url("fg_banner.png") center / contain no-repeat;
+      border: none;
+      box-shadow: none;
+      font-size: 0;
+      color: transparent;
+      text-shadow: none;
     }
 
     /* Utility Buttons Row */
     .top-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 6px;
+      padding: 0 2px;
     }
 
     .pill-btn {
-      background: linear-gradient(180deg, #f5d27a 0%, #c6922b 55%, #84560d 100%);
-      border: 1.5px solid #fff0a8;
-      border-radius: 999px;
-      padding: 4px 6px;
-      color: #241400;
-      font-weight: 800;
-      font-size: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 44px;
+      height: 44px;
+      font-size: 0;
       cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
       display: flex;
       align-items: center;
       justify-content: center;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
     }
+    #btnSettings { background-image: url("fg_icon_settings.png"); }
+    #btnRecords  { background-image: url("fg_icon_records.png"); }
+    #btnTop      { background-image: url("fg_icon_top.png"); }
+    #btnInfo     { background-image: url("fg_icon_info.png"); }
 
     .pill-btn:active {
       transform: scale(0.96);
@@ -163,22 +165,22 @@
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       gap: 5px;
-      background: linear-gradient(180deg, #083426 0%, #052118 100%);
-      padding: 5px;
-      border-radius: 10px;
-      border: 1.5px solid #593504;
+      background: url("fg_grid_frame.png") center / 100% 100% no-repeat;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
     }
 
     .cell {
       position: relative;
       border-radius: 10px;
-      background: linear-gradient(180deg, #166b51 0%, #0a3829 100%);
-      border: 1.5px solid #c79633;
+      background: url("fg_cell_bg.png") center / 100% 100% no-repeat;
+      border: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 4px 3px;
+      justify-content: center;
+      padding: 6px 4px 18px;
       cursor: pointer;
       overflow: hidden;
     }
@@ -226,6 +228,15 @@
       height: 46px;
       display: block;
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+      animation: fruitFloat 2.8s ease-in-out infinite;
+    }
+    .fruit-img {
+      width: 62%;
+      max-width: 78px;
+      max-height: 70%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
       animation: fruitFloat 2.8s ease-in-out infinite;
     }
 
@@ -282,8 +293,8 @@
     /* Center Timer */
     .center-cell {
       cursor: default;
-      background: radial-gradient(circle at center, #251905 0%, #100b02 100%);
-      border: 2px solid #ffd56b;
+      background: url("fg_timer_frame.png") center / 100% 100% no-repeat;
+      border: none;
       justify-content: center;
       gap: 2px;
     }
@@ -306,11 +317,11 @@
     /* Animated Pointer Hand */
     .pointer-hand {
       position: absolute;
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       z-index: 20;
       pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+      background: url("fg_hand.png") center / contain no-repeat;
       transition: left 0.22s ease, top 0.22s ease, transform 0.14s ease;
     }
     .pointer-hand.fast-spin {
@@ -332,10 +343,11 @@
 
     /* Chips Dock */
     .chips-dock {
-      background: linear-gradient(180deg, #125842 0%, #083225 100%);
-      border: 1px solid var(--gold-mid);
+      position: relative;
+      background: url("fg_chip_tray.png") center / 100% 100% no-repeat;
+      border: none;
       border-radius: 12px;
-      padding: 5px;
+      padding: 10px 12px 26px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -349,17 +361,20 @@
 
     .chip-btn {
       aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      border: 2px dashed #fff3c4;
-      font-weight: 900;
-      font-size: 10px;
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      border: none;
+      background: transparent;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 0;
+      color: transparent;
     }
+    .chip-btn[data-chip="100000"]  { background-image: url("fg_chip_100k.png"); }
+    .chip-btn[data-chip="500000"]  { background-image: url("fg_chip_500k.png"); }
+    .chip-btn[data-chip="1000000"] { background-image: url("fg_chip_1m.png"); }
+    .chip-btn[data-chip="5000000"] { background-image: url("fg_chip_5m.png"); }
+    .chip-btn[data-chip="10000000"]{ background-image: url("fg_chip_10m.png"); }
 
     .chip-btn[data-chip="100000"] { background: radial-gradient(circle, #ffbe3b 0%, #b86600 100%); }
     .chip-btn[data-chip="500000"] { background: radial-gradient(circle, #48cae4 0%, #0077b6 100%); }
@@ -437,9 +452,12 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .result-pill .fruit-svg {
+    .result-pill .fruit-svg,
+    .result-pill .fruit-img {
       width: 22px;
       height: 22px;
+      max-width: 22px;
+      max-height: 22px;
       animation: none;
     }
     .new-tag {
@@ -573,13 +591,7 @@
 
     <div class="game-frame">
       <div class="board-grid" id="boardGrid">
-        <svg class="pointer-hand" id="pointerHand" viewBox="0 0 64 64">
-          <path d="M24 34V13a5 5 0 0 1 10 0v14h2a4 4 0 0 1 4 4v1h2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 4 4v6c0 9-6 15-15 15H31c-7 0-12-3-16-9l-6-8a4.5 4.5 0 0 1 7-5.6l8 5.6Z"
-                fill="#ffffff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
-          <line x1="34" y1="32" x2="34" y2="45" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="40" y1="35" x2="40" y2="46" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="46" y1="38" x2="46" y2="47" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
+        <div class="pointer-hand" id="pointerHand"></div>
       </div>
     </div>
 
@@ -595,7 +607,7 @@
       </div>
       <div class="action-row">
         <button class="action-btn secondary" id="btnClear">Clear</button>
-        <button class="action-btn" id="btnRepeat">Repeat</button>
+        <button class="action-btn" id="btnRepeat" style="display:none;">Repeat</button>
       </div>
     </div>
 
@@ -637,108 +649,9 @@
     const CLOCKWISE_CELL_POSITIONS = [0, 1, 2, 5, 8, 7, 6, 3];
 
     let uidCounter = 0;
-    function getFruitSvg(id, sizeClass = "fruit-svg") {
-      const uid = `fg_${id}_${++uidCounter}`;
-      const art = {
-        mango: `
-          <defs>
-            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff5e3a"/>
-              <stop offset="55%" stop-color="#ffaa00"/>
-              <stop offset="100%" stop-color="#ffe033"/>
-            </linearGradient>
-          </defs>
-          <path d="M35 12 C52 12 58 28 52 44 C47 54 31 57 20 50 C11 44 12 26 22 17 C26 13 30 12 35 12 Z" fill="url(#${uid}_a)"/>
-          <path d="M36 12 C42 5 52 6 54 12 C47 14 41 14 36 12 Z" fill="#2ecc71"/>
-          <ellipse cx="27" cy="24" rx="5" ry="9" transform="rotate(-22 27 24)" fill="#ffffff" opacity="0.38"/>
-        `,
-        banana: `
-          <defs>
-            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff176"/>
-              <stop offset="60%" stop-color="#fbc02d"/>
-              <stop offset="100%" stop-color="#c68400"/>
-            </linearGradient>
-          </defs>
-          <path d="M16 44 C26 48 44 37 51 16 L56 19 C50 44 31 57 13 50 Z" fill="url(#${uid}_a)"/>
-          <path d="M12 40 C24 41 39 28 45 11 L50 13 C45 35 28 48 10 45 Z" fill="#ffe066"/>
-          <rect x="47" y="9" width="7" height="6" rx="2" transform="rotate(20 47 9)" fill="#6d4c41"/>
-        `,
-        dragon: `
-          <defs>
-            <radialGradient id="${uid}_a" cx="40%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#ff4d8d"/>
-              <stop offset="100%" stop-color="#a4064d"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="32" cy="35" rx="20" ry="22" fill="url(#${uid}_a)"/>
-          <path d="M14 27 L8 22 M50 27 L56 22 M20 17 L16 10 M44 17 L48 10" stroke="#a3e635" stroke-width="3.5" stroke-linecap="round"/>
-          <ellipse cx="26" cy="26" rx="5" ry="7" fill="#ffffff" opacity="0.28"/>
-        `,
-        blueberry: `
-          <defs>
-            <radialGradient id="${uid}_a" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#60a5fa"/>
-              <stop offset="65%" stop-color="#2563eb"/>
-              <stop offset="100%" stop-color="#1e1b4b"/>
-            </radialGradient>
-          </defs>
-          <circle cx="24" cy="38" r="13" fill="url(#${uid}_a)"/>
-          <circle cx="41" cy="36" r="13" fill="url(#${uid}_a)"/>
-          <circle cx="33" cy="25" r="14" fill="url(#${uid}_a)"/>
-          <path d="M29 14 L33 19 L37 14" stroke="#93c5fd" stroke-width="2.5" fill="none"/>
-        `,
-        pineapple: `
-          <defs>
-            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffd166"/>
-              <stop offset="100%" stop-color="#d97706"/>
-            </linearGradient>
-          </defs>
-          <path d="M32 7 L24 22 L32 19 L40 22 Z" fill="#22c55e"/>
-          <path d="M18 13 L22 24 L29 20 Z" fill="#16a34a"/>
-          <path d="M46 13 L42 24 L35 20 Z" fill="#16a34a"/>
-          <ellipse cx="32" cy="40" rx="17" ry="19" fill="url(#${uid}_a)"/>
-          <path d="M20 31 L44 49 M44 31 L20 49 M18 40 L46 40" stroke="#92400e" stroke-width="1.5" opacity="0.45"/>
-        `,
-        pomegranate: `
-          <defs>
-            <radialGradient id="${uid}_a" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fb7185"/>
-              <stop offset="65%" stop-color="#be123c"/>
-              <stop offset="100%" stop-color="#4c0519"/>
-            </radialGradient>
-          </defs>
-          <path d="M26 16 L32 9 L38 16 Z" fill="#be123c"/>
-          <circle cx="32" cy="35" r="20" fill="url(#${uid}_a)"/>
-          <ellipse cx="25" cy="27" rx="5" ry="7" fill="#ffffff" opacity="0.26"/>
-        `,
-        avocado: `
-          <defs>
-            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4d7c0f"/>
-              <stop offset="100%" stop-color="#1a2e05"/>
-            </linearGradient>
-          </defs>
-          <path d="M32 9 C44 9 50 28 50 40 C50 51 42 56 32 56 C22 56 14 51 14 40 C14 28 20 9 32 9 Z" fill="url(#${uid}_a)"/>
-          <ellipse cx="32" cy="39" rx="11" ry="13" fill="#d9f99d"/>
-          <circle cx="32" cy="42" r="7" fill="#78350f"/>
-        `,
-        papaya: `
-          <defs>
-            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fb923c"/>
-              <stop offset="100%" stop-color="#ea580c"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="32" cy="33" rx="15" ry="22" transform="rotate(-18 32 33)" fill="url(#${uid}_a)"/>
-          <ellipse cx="32" cy="33" rx="8" ry="14" transform="rotate(-18 32 33)" fill="#fed7aa"/>
-          <circle cx="31" cy="30" r="1.8" fill="#1c1917"/>
-          <circle cx="34" cy="34" r="1.8" fill="#1c1917"/>
-          <circle cx="30" cy="37" r="1.8" fill="#1c1917"/>
-        `
-      };
-      return `<svg class="${sizeClass}" viewBox="0 0 64 64" aria-hidden="true">${art[id] || ""}</svg>`;
+    function getFruitSvg(id, sizeClass = "fruit-img") {
+      // এখন আসল PNG ছবি (fg_fruit_<id>.png)
+      return `<img class="${sizeClass}" src="fg_fruit_${id}.png" alt="${id}" draggable="false" />`;
     }
 
     const state = {
