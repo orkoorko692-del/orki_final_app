@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fruit Game</title>
+  <style>
+    :root {
+      --bg-dark: #07241b;
+      --bg-emerald: #0d4534;
+      --bg-emerald-mid: #125a44;
+      --gold-light: #fff0a8;
+      --gold-mid: #e0b044;
+      --gold-dark: #7a4e0c;
+      --panel-bg: rgba(8, 49, 36, 0.92);
+      --panel-border: #cfa03b;
+      --text-light: #fff9e6;
+      --text-muted: #c9dfd5;
+      --win-glow: #ffd54f;
+      --danger: #ff5252;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #15664d 0%, #092c21 55%, #041510 100%);
+      color: var(--text-light);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      padding: 8px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Top Title Banner */
+    .title-banner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .crown-svg {
+      width: 66px;
+      height: 24px;
+      margin-bottom: -6px;
+      z-index: 2;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+
+    .ribbon-title {
+      width: 100%;
+      padding: 7px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #217a5d 0%, #0b3c2d 100%);
+      border: 2px solid var(--gold-mid);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 var(--gold-light);
+      text-align: center;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background-clip: padding-box;
+      color: var(--gold-light);
+      text-shadow: 0 2px 0 var(--gold-dark), 0 4px 10px rgba(0,0,0,0.65);
+    }
+
+    /* Utility Buttons Row */
+    .top-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: linear-gradient(180deg, #f5d27a 0%, #c6922b 55%, #84560d 100%);
+      border: 1.5px solid #fff0a8;
+      border-radius: 999px;
+      padding: 6px 8px;
+      color: #241400;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+      filter: brightness(0.95);
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr 1.15fr;
+      gap: 6px;
+    }
+
+    .stat-box {
+      background: linear-gradient(180deg, #105540 0%, #072c21 100%);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,240,168,0.35), 0 3px 8px rgba(0,0,0,0.35);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Frame */
+    .game-frame {
+      position: relative;
+      background: linear-gradient(180deg, #f3ce75 0%, #b78222 50%, #6d4407 100%);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.6),
+        inset 0 2px 3px #fff4bd;
+    }
+
+    .board-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: linear-gradient(180deg, #083426 0%, #052118 100%);
+      padding: 8px;
+      border-radius: 14px;
+      border: 2px solid #593504;
+    }
+
+    .cell {
+      position: relative;
+      aspect-ratio: 1 / 1.04;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #166b51 0%, #0a3829 100%);
+      border: 2px solid #c79633;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 244, 189, 0.25),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 5px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cell:active:not(.center-cell) { transform: scale(0.96); }
+
+    .cell.has-bet {
+      border-color: #fff0a8;
+      box-shadow:
+        0 0 0 2px rgba(255, 224, 102, 0.65),
+        0 0 16px rgba(255, 213, 79, 0.55);
+    }
+
+    .cell.active-pointer {
+      border-color: #ffffff;
+      box-shadow:
+        0 0 0 3px #ffd54f,
+        0 0 22px rgba(255, 235, 130, 0.95);
+      transform: scale(1.03);
+      z-index: 4;
+    }
+
+    .cell.winner {
+      animation: winnerPulse 0.55s ease-in-out infinite alternate;
+      border-color: #fff7c2;
+      z-index: 5;
+    }
+
+    @keyframes winnerPulse {
+      from { box-shadow: 0 0 12px #ffd54f, 0 0 24px rgba(255, 213, 79, 0.8); }
+      to   { box-shadow: 0 0 24px #ffffff, 0 0 42px rgba(255, 230, 128, 1); }
+    }
+
+    .fruit-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .fruit-svg {
+      width: 62px;
+      height: 62px;
+      display: block;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.48));
+      animation: fruitFloat 2.8s ease-in-out infinite;
+    }
+
+    .cell.winner .fruit-svg { animation: fruitBounce 0.5s ease-in-out infinite alternate; }
+
+    @keyframes fruitFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    @keyframes fruitBounce {
+      from { transform: translateY(0) scale(1.08); }
+      to { transform: translateY(-6px) scale(1.18); }
+    }
+
+    .shine-sweep {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+      transform: translateX(-140%);
+      animation: sweepShine 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sweepShine {
+      0%, 72% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+
+    .mult-badge {
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff3bd;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 224, 130, 0.45);
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.3;
+    }
+
+    .bet-chip-tag {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: linear-gradient(180deg, #ffe07d 0%, #d48c12 100%);
+      color: #241200;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      border: 1px solid #fff9d6;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+      display: none;
+    }
+    .cell.has-bet .bet-chip-tag { display: block; }
+
+    /* Center Timer */
+    .center-cell {
+      cursor: default;
+      background: radial-gradient(circle at center, #251905 0%, #100b02 100%);
+      border: 2px solid #ffd56b;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .timer-digits {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffe885;
+      text-shadow: 0 0 12px rgba(255, 213, 79, 0.85);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phase-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ffd97d;
+      text-transform: uppercase;
+    }
+
+    /* Animated Pointer Hand */
+    .pointer-hand {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+      transition: left 0.22s ease, top 0.22s ease, transform 0.14s ease;
+    }
+    .pointer-hand.fast-spin {
+      transition: left 0.06s linear, top 0.06s linear, transform 0.08s ease;
+    }
+    .pointer-hand.tap { transform: scale(0.84) translateY(3px); }
+
+    /* Helper Text */
+    .helper-text {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(5, 32, 23, 0.78);
+      border: 1px solid rgba(224, 176, 68, 0.45);
+      border-radius: 10px;
+      padding: 5px 8px;
+    }
+
+    /* Chips Dock */
+    .chips-dock {
+      background: linear-gradient(180deg, #125842 0%, #083225 100%);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chips-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 3px dashed #fff3c4;
+      font-weight: 900;
+      font-size: 11px;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .chip-btn[data-chip="100000"] { background: radial-gradient(circle, #ffbe3b 0%, #b86600 100%); }
+    .chip-btn[data-chip="500000"] { background: radial-gradient(circle, #48cae4 0%, #0077b6 100%); }
+    .chip-btn[data-chip="1000000"] { background: radial-gradient(circle, #4cc9f0 0%, #274c77 100%); }
+    .chip-btn[data-chip="5000000"] { background: radial-gradient(circle, #52b788 0%, #1b4332 100%); }
+    .chip-btn[data-chip="10000000"] { background: radial-gradient(circle, #ff5d8f 0%, #9d0208 100%); }
+
+    .chip-btn.selected {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 0 0 2px #fff0a8, 0 8px 16px rgba(255, 213, 79, 0.55);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #ffe699;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      color: #211200;
+      background: linear-gradient(180deg, #ffe28a 0%, #c68c22 100%);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+    }
+
+    .action-btn.secondary {
+      background: linear-gradient(180deg, #257a5e 0%, #0e4030 100%);
+      color: #fff6d6;
+    }
+
+    .action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Result History Bar */
+    .result-bar {
+      background: linear-gradient(180deg, #0b3d2e 0%, #052219 100%);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 14px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+    }
+
+    .result-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .result-items {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex: 1;
+    }
+
+    .result-empty { font-size: 11px; color: var(--text-muted); }
+
+    .result-pill {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,224,130,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .result-pill .fruit-svg {
+      width: 26px;
+      height: 26px;
+      animation: none;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+    }
+    .new-tag {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      background: #ff3b30;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 999px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: linear-gradient(180deg, #1b6b51 0%, #092c21 100%);
+      border: 2px solid #ffe07d;
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff9e0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
+      z-index: 100;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast .fruit-svg { width: 28px; height: 28px; animation: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 80vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #125842 0%, #07291e 100%);
+      border: 2px solid var(--gold-mid);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.75);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 900; color: var(--gold-light); }
+    .close-btn {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--gold-mid);
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .record-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.28);
+      margin-bottom: 6px;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .record-row .fruit-svg { width: 24px; height: 24px; animation: none; }
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="title-banner">
+      <svg class="crown-svg" viewBox="0 0 100 36">
+        <path d="M8 30 L18 10 L36 22 L50 5 L64 22 L82 10 L92 30 Z" fill="#ffd54f" stroke="#7a4e0c" stroke-width="3"/>
+        <circle cx="50" cy="18" r="4" fill="#10b981"/>
+      </svg>
+      <div class="ribbon-title">Fruit Game</div>
+    </div>
+
+    <div class="top-actions">
+      <button class="pill-btn" id="btnSettings">Settings</button>
+      <button class="pill-btn" id="btnRecords">Records</button>
+      <button class="pill-btn" id="btnTop">Top</button>
+      <button class="pill-btn" id="btnInfo">Info</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Coin Balance</div>
+        <div class="stat-value" id="balanceDisplay">1,000,000,000</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Round</div>
+        <div class="stat-value" id="roundDisplay">1</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Profits of Today</div>
+        <div class="stat-value" id="profitDisplay">0</div>
+      </div>
+    </div>
+
+    <div class="game-frame">
+      <div class="board-grid" id="boardGrid">
+        <svg class="pointer-hand" id="pointerHand" viewBox="0 0 64 64">
+          <path d="M24 34V13a5 5 0 0 1 10 0v14h2a4 4 0 0 1 4 4v1h2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 4 4v6c0 9-6 15-15 15H31c-7 0-12-3-16-9l-6-8a4.5 4.5 0 0 1 7-5.6l8 5.6Z"
+                fill="#ffffff" stroke="#1f2937" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="34" y1="32" x2="34" y2="45" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="40" y1="35" x2="40" y2="46" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="46" y1="38" x2="46" y2="47" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="helper-text" id="statusText">Select the amount of coins &gt; Select fruit</div>
+
+    <div class="chips-dock">
+      <div class="chips-row">
+        <button class="chip-btn selected" data-chip="100000">100K</button>
+        <button class="chip-btn" data-chip="500000">500K</button>
+        <button class="chip-btn" data-chip="1000000">1M</button>
+        <button class="chip-btn" data-chip="5000000">5M</button>
+        <button class="chip-btn" data-chip="10000000">10M</button>
+      </div>
+      <div class="action-row">
+        <button class="action-btn secondary" id="btnClear">Clear</button>
+        <button class="action-btn" id="btnRepeat">Repeat</button>
+      </div>
+    </div>
+
+    <div class="result-bar">
+      <div class="result-label">Result:</div>
+      <div class="result-items" id="resultBar">
+        <span class="result-empty">No rounds finished yet</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toastIcon"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Modal</div>
+        <button class="close-btn" id="closeModal">X</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const FRUITS = [
+      { id: "mango", name: "Mango", mult: 5, weight: 22 },
+      { id: "banana", name: "Banana", mult: 5, weight: 22 },
+      { id: "dragon", name: "Dragon Fruit", mult: 5, weight: 22 },
+      { id: "blueberry", name: "Blueberry", mult: 5, weight: 22 },
+      { id: "pineapple", name: "Pineapple", mult: 10, weight: 10 },
+      { id: "pomegranate", name: "Pomegranate", mult: 15, weight: 7 },
+      { id: "avocado", name: "Avocado", mult: 25, weight: 4 },
+      { id: "papaya", name: "Papaya", mult: 50, weight: 2 }
+    ];
+
+    const CLOCKWISE_CELL_POSITIONS = [0, 1, 2, 5, 8, 7, 6, 3];
+
+    let uidCounter = 0;
+    function getFruitSvg(id, sizeClass = "fruit-svg") {
+      const uid = `fg_${id}_${++uidCounter}`;
+      const art = {
+        mango: `
+          <defs>
+            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff5e3a"/>
+              <stop offset="55%" stop-color="#ffaa00"/>
+              <stop offset="100%" stop-color="#ffe033"/>
+            </linearGradient>
+          </defs>
+          <path d="M35 12 C52 12 58 28 52 44 C47 54 31 57 20 50 C11 44 12 26 22 17 C26 13 30 12 35 12 Z" fill="url(#${uid}_a)"/>
+          <path d="M36 12 C42 5 52 6 54 12 C47 14 41 14 36 12 Z" fill="#2ecc71"/>
+          <ellipse cx="27" cy="24" rx="5" ry="9" transform="rotate(-22 27 24)" fill="#ffffff" opacity="0.38"/>
+        `,
+        banana: `
+          <defs>
+            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff176"/>
+              <stop offset="60%" stop-color="#fbc02d"/>
+              <stop offset="100%" stop-color="#c68400"/>
+            </linearGradient>
+          </defs>
+          <path d="M16 44 C26 48 44 37 51 16 L56 19 C50 44 31 57 13 50 Z" fill="url(#${uid}_a)"/>
+          <path d="M12 40 C24 41 39 28 45 11 L50 13 C45 35 28 48 10 45 Z" fill="#ffe066"/>
+          <rect x="47" y="9" width="7" height="6" rx="2" transform="rotate(20 47 9)" fill="#6d4c41"/>
+        `,
+        dragon: `
+          <defs>
+            <radialGradient id="${uid}_a" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff4d8d"/>
+              <stop offset="100%" stop-color="#a4064d"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="32" cy="35" rx="20" ry="22" fill="url(#${uid}_a)"/>
+          <path d="M14 27 L8 22 M50 27 L56 22 M20 17 L16 10 M44 17 L48 10" stroke="#a3e635" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="26" cy="26" rx="5" ry="7" fill="#ffffff" opacity="0.28"/>
+        `,
+        blueberry: `
+          <defs>
+            <radialGradient id="${uid}_a" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="65%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </radialGradient>
+          </defs>
+          <circle cx="24" cy="38" r="13" fill="url(#${uid}_a)"/>
+          <circle cx="41" cy="36" r="13" fill="url(#${uid}_a)"/>
+          <circle cx="33" cy="25" r="14" fill="url(#${uid}_a)"/>
+          <path d="M29 14 L33 19 L37 14" stroke="#93c5fd" stroke-width="2.5" fill="none"/>
+        `,
+        pineapple: `
+          <defs>
+            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd166"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 7 L24 22 L32 19 L40 22 Z" fill="#22c55e"/>
+          <path d="M18 13 L22 24 L29 20 Z" fill="#16a34a"/>
+          <path d="M46 13 L42 24 L35 20 Z" fill="#16a34a"/>
+          <ellipse cx="32" cy="40" rx="17" ry="19" fill="url(#${uid}_a)"/>
+          <path d="M20 31 L44 49 M44 31 L20 49 M18 40 L46 40" stroke="#92400e" stroke-width="1.5" opacity="0.45"/>
+        `,
+        pomegranate: `
+          <defs>
+            <radialGradient id="${uid}_a" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fb7185"/>
+              <stop offset="65%" stop-color="#be123c"/>
+              <stop offset="100%" stop-color="#4c0519"/>
+            </radialGradient>
+          </defs>
+          <path d="M26 16 L32 9 L38 16 Z" fill="#be123c"/>
+          <circle cx="32" cy="35" r="20" fill="url(#${uid}_a)"/>
+          <ellipse cx="25" cy="27" rx="5" ry="7" fill="#ffffff" opacity="0.26"/>
+        `,
+        avocado: `
+          <defs>
+            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4d7c0f"/>
+              <stop offset="100%" stop-color="#1a2e05"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 9 C44 9 50 28 50 40 C50 51 42 56 32 56 C22 56 14 51 14 40 C14 28 20 9 32 9 Z" fill="url(#${uid}_a)"/>
+          <ellipse cx="32" cy="39" rx="11" ry="13" fill="#d9f99d"/>
+          <circle cx="32" cy="42" r="7" fill="#78350f"/>
+        `,
+        papaya: `
+          <defs>
+            <linearGradient id="${uid}_a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fb923c"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="33" rx="15" ry="22" transform="rotate(-18 32 33)" fill="url(#${uid}_a)"/>
+          <ellipse cx="32" cy="33" rx="8" ry="14" transform="rotate(-18 32 33)" fill="#fed7aa"/>
+          <circle cx="31" cy="30" r="1.8" fill="#1c1917"/>
+          <circle cx="34" cy="34" r="1.8" fill="#1c1917"/>
+          <circle cx="30" cy="37" r="1.8" fill="#1c1917"/>
+        `
+      };
+      return `<svg class="${sizeClass}" viewBox="0 0 64 64" aria-hidden="true">${art[id] || ""}</svg>`;
+    }
+
+    const state = {
+      balance: 1000000000,
+      profit: 0,
+      round: 1,
+      selectedChip: 100000,
+      bets: Array(8).fill(0),
+      lastBets: Array(8).fill(0),
+      phase: "betting",
+      timeLeft: 30,
+      history: [],
+      records: [],
+      soundEnabled: true,
+      pointerIndex: 0
+    };
+
+    const boardGrid = document.getElementById("boardGrid");
+    const pointerHand = document.getElementById("pointerHand");
+    const balanceDisplay = document.getElementById("balanceDisplay");
+    const profitDisplay = document.getElementById("profitDisplay");
+    const roundDisplay = document.getElementById("roundDisplay");
+    const statusText = document.getElementById("statusText");
+    const resultBar = document.getElementById("resultBar");
+    const toast = document.getElementById("toast");
+    const toastIcon = document.getElementById("toastIcon");
+    const toastText = document.getElementById("toastText");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.06, type = "triangle", gainVal = 0.06) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = gainVal;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function playWinFanfare() {
+      [523, 659, 784, 1046].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.14, "triangle", 0.09), idx * 90);
+      });
+    }
+
+    function formatShort(num) {
+      if (num >= 1000000000) return (num / 1000000000).toFixed(num % 1000000000 === 0 ? 0 : 1) + "B";
+      if (num >= 1000000) return (num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1) + "M";
+      if (num >= 1000) return (num / 1000).toFixed(num % 1000 === 0 ? 0 : 1) + "K";
+      return String(num);
+    }
+
+    function showToast(fruitId, text) {
+      toastIcon.innerHTML = fruitId ? getFruitSvg(fruitId) : "";
+      toastText.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function buildBoard() {
+      const cells = boardGrid.querySelectorAll(".cell");
+      cells.forEach(c => c.remove());
+
+      for (let gridIdx = 0; gridIdx < 9; gridIdx++) {
+        const div = document.createElement("div");
+        if (gridIdx === 4) {
+          div.className = "cell center-cell";
+          div.innerHTML = `
+            <div class="timer-digits" id="timerDigits">30</div>
+            <div class="phase-label" id="phaseLabel">BETTING</div>
+          `;
+        } else {
+          const fruitIdx = CLOCKWISE_CELL_POSITIONS.indexOf(gridIdx);
+          const fruit = FRUITS[fruitIdx];
+          div.className = "cell";
+          div.dataset.fruitIdx = fruitIdx;
+          div.innerHTML = `
+            <div class="shine-sweep"></div>
+            <div class="bet-chip-tag" id="betTag_${fruitIdx}">0</div>
+            <div class="fruit-stage">${getFruitSvg(fruit.id)}</div>
+            <div class="mult-badge">${fruit.mult} times</div>
+          `;
+          div.addEventListener("click", () => placeBet(fruitIdx));
+        }
+        boardGrid.insertBefore(div, pointerHand);
+      }
+    }
+
+    function movePointerTo(fruitIdx, isFast = false) {
+      const target = boardGrid.querySelector(`.cell[data-fruit-idx="${fruitIdx}"]`);
+      if (!target) return;
+      boardGrid.querySelectorAll(".cell").forEach(c => c.classList.remove("active-pointer"));
+      target.classList.add("active-pointer");
+
+      pointerHand.classList.toggle("fast-spin", isFast);
+      pointerHand.classList.add("tap");
+      const left = target.offsetLeft + target.offsetWidth * 0.45;
+      const top = target.offsetTop + target.offsetHeight * 0.45;
+      pointerHand.style.left = `${left}px`;
+      pointerHand.style.top = `${top}px`;
+      setTimeout(() => pointerHand.classList.remove("tap"), isFast ? 50 : 140);
+    }
+
+    function placeBet(fruitIdx) {
+      if (state.phase !== "betting") {
+        showToast(null, "Wait for next round!");
+        return;
+      }
+      const amt = state.selectedChip;
+      if (state.balance < amt) {
+        showToast(null, "Insufficient Coin Balance!");
+        return;
+      }
+      state.balance -= amt;
+      state.bets[fruitIdx] += amt;
+      playTone(620, 0.05, "sine", 0.06);
+      syncUI();
+    }
+
+    function clearBets() {
+      if (state.phase !== "betting") return;
+      const refund = state.bets.reduce((a, b) => a + b, 0);
+      if (!refund) return;
+      state.balance += refund;
+      state.bets.fill(0);
+      playTone(340, 0.07, "sine", 0.05);
+      syncUI();
+    }
+
+    function repeatBets() {
+      if (state.phase !== "betting") return;
+      const totalNeeded = state.lastBets.reduce((a, b) => a + b, 0);
+      if (!totalNeeded) {
+        showToast(null, "No previous bet to repeat.");
+        return;
+      }
+      if (state.balance < totalNeeded) {
+        showToast(null, "Not enough coins to repeat!");
+        return;
+      }
+      state.balance -= totalNeeded;
+      state.bets = [...state.lastBets];
+      playTone(700, 0.08, "triangle", 0.07);
+      syncUI();
+    }
+
+    function pickWeightedWinner() {
+      const totalWeight = FRUITS.reduce((sum, f) => sum + f.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (let i = 0; i < FRUITS.length; i++) {
+        r -= FRUITS[i].weight;
+        if (r <= 0) return i;
+      }
+      return 0;
+    }
+
+    function runFastSpin5Seconds(winnerIdx, onDone) {
+      state.phase = "spinning";
+      const phaseLabel = document.getElementById("phaseLabel");
+      if (phaseLabel) phaseLabel.textContent = "SPINNING";
+      statusText.textContent = "Fast spin in progress (5s)...";
+
+      const durationMs = 5000;
+      const start = performance.now();
+      let step = state.pointerIndex;
+      let lastTick = 0;
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / durationMs, 1);
+        const interval = 65 + Math.pow(progress, 2.4) * 260;
+
+        if (now - lastTick >= interval) {
+          lastTick = now;
+          step = (step + 1) % FRUITS.length;
+          state.pointerIndex = step;
+          movePointerTo(step, progress < 0.75);
+          playTone(420 + (step * 45), 0.035, "square", 0.025);
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          state.pointerIndex = winnerIdx;
+          movePointerTo(winnerIdx, false);
+          finishRound(winnerIdx);
+          onDone();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function finishRound(winnerIdx) {
+      const winner = FRUITS[winnerIdx];
+      const winCell = boardGrid.querySelector(`.cell[data-fruit-idx="${winnerIdx}"]`);
+      if (winCell) winCell.classList.add("winner");
+
+      const totalBet = state.bets.reduce((a, b) => a + b, 0);
+      const userBetOnWinner = state.bets[winnerIdx];
+      const payout = userBetOnWinner * winner.mult;
+      const net = payout - totalBet;
+
+      if (payout > 0) {
+        state.balance += payout;
+        playWinFanfare();
+        showToast(winner.id, `${winner.name} (${winner.mult}x) — Won +${formatShort(payout)}!`);
+      } else {
+        playTone(220, 0.2, "sawtooth", 0.04);
+        showToast(winner.id, `Result: ${winner.name} (${winner.mult}x)`);
+      }
+
+      state.profit += net;
+      if (totalBet > 0) {
+        state.lastBets = [...state.bets];
+      }
+
+      state.history.unshift({
+        round: state.round,
+        fruitId: winner.id,
+        name: winner.name,
+        mult: winner.mult,
+        bet: totalBet,
+        payout
+      });
+      state.history = state.history.slice(0, 14);
+
+      state.records.unshift({
+        round: state.round,
+        fruitId: winner.id,
+        name: winner.name,
+        mult: winner.mult,
+        bet: totalBet,
+        payout
+      });
+
+      state.round += 1;
+      state.bets.fill(0);
+      syncUI();
+    }
+
+    function startCountdownLoop() {
+      state.timeLeft = 30;
+      setInterval(() => {
+        if (state.phase !== "betting") return;
+
+        state.timeLeft -= 1;
+        const timerDigits = document.getElementById("timerDigits");
+        const phaseLabel = document.getElementById("phaseLabel");
+        if (timerDigits) timerDigits.textContent = String(Math.max(0, state.timeLeft));
+        if (phaseLabel) phaseLabel.textContent = "BETTING";
+
+        state.pointerIndex = (state.pointerIndex + 1) % FRUITS.length;
+        movePointerTo(state.pointerIndex, false);
+        playTone(540, 0.03, "sine", 0.02);
+
+        if (state.timeLeft <= 0) {
+          const winnerIdx = pickWeightedWinner();
+          runFastSpin5Seconds(winnerIdx, () => {
+            setTimeout(() => {
+              boardGrid.querySelectorAll(".cell").forEach(c => c.classList.remove("winner"));
+              state.timeLeft = 30;
+              state.phase = "betting";
+              statusText.textContent = "Select the amount of coins > Select fruit";
+              syncUI();
+            }, 2600);
+          });
+        }
+      }, 1000);
+    }
+
+    function syncUI() {
+      balanceDisplay.textContent = state.balance.toLocaleString("en-US");
+      profitDisplay.textContent = state.profit.toLocaleString("en-US");
+      roundDisplay.textContent = String(state.round);
+
+      document.getElementById("btnClear").disabled = state.phase !== "betting";
+      document.getElementById("btnRepeat").disabled = state.phase !== "betting";
+
+      for (let i = 0; i < FRUITS.length; i++) {
+        const cell = boardGrid.querySelector(`.cell[data-fruit-idx="${i}"]`);
+        const tag = document.getElementById(`betTag_${i}`);
+        if (!cell || !tag) continue;
+        const amt = state.bets[i];
+        cell.classList.toggle("has-bet", amt > 0);
+        tag.textContent = formatShort(amt);
+      }
+
+      if (state.history.length === 0) {
+        resultBar.innerHTML = `<span class="result-empty">No rounds finished yet</span>`;
+      } else {
+        resultBar.innerHTML = state.history.map((item, idx) => `
+          <div class="result-pill" title="Round #${item.round}: ${item.name} (${item.mult}x)">
+            ${idx === 0 ? `<span class="new-tag">New</span>` : ""}
+            ${getFruitSvg(item.fruitId)}
+          </div>
+        `).join("");
+      }
+    }
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalBackdrop.classList.add("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("btnSettings").addEventListener("click", () => {
+      openModal("Settings", `
+        <div class="setting-item">
+          <span>Sound Effects</span>
+          <button class="close-btn" id="toggleSoundBtn">${state.soundEnabled ? "ON" : "OFF"}</button>
+        </div>
+      `);
+      document.getElementById("toggleSoundBtn").addEventListener("click", (e) => {
+        state.soundEnabled = !state.soundEnabled;
+        e.target.textContent = state.soundEnabled ? "ON" : "OFF";
+      });
+    });
+
+    document.getElementById("btnRecords").addEventListener("click", () => {
+      if (state.records.length === 0) {
+        openModal("Records", `<p style="font-size:12px;color:#c9dfd5;">No round records yet.</p>`);
+        return;
+      }
+      const rows = state.records.slice(0, 30).map(r => `
+        <div class="record-row">
+          <span>#${r.round}</span>
+          ${getFruitSvg(r.fruitId)}
+          <span>${r.mult}x</span>
+          <span>Bet: ${formatShort(r.bet)}</span>
+          <span>Win: ${formatShort(r.payout)}</span>
+        </div>
+      `).join("");
+      openModal("Records", rows);
+    });
+
+    document.getElementById("btnTop").addEventListener("click", () => {
+      const wins = state.records.filter(r => r.payout > 0).sort((a, b) => b.payout - a.payout).slice(0, 10);
+      if (wins.length === 0) {
+        openModal("Top Wins", `<p style="font-size:12px;color:#c9dfd5;">No winning records yet.</p>`);
+        return;
+      }
+      const rows = wins.map((r, i) => `
+        <div class="record-row">
+          <span>#${i + 1}</span>
+          ${getFruitSvg(r.fruitId)}
+          <span>Round ${r.round}</span>
+          <span>+${formatShort(r.payout)}</span>
+        </div>
+      `).join("");
+      openModal("Top Wins", rows);
+    });
+
+    document.getElementById("btnInfo").addEventListener("click", () => {
+      const rows = FRUITS.map(f => `
+        <div class="record-row">
+          ${getFruitSvg(f.id)}
+          <span>${f.name}</span>
+          <span>${f.mult} times</span>
+        </div>
+      `).join("");
+      openModal("Fruit Multipliers", rows);
+    });
+
+    document.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedChip = Number(btn.dataset.chip);
+        playTone(480, 0.04, "sine", 0.04);
+      });
+    });
+
+    document.getElementById("btnClear").addEventListener("click", clearBets);
+    document.getElementById("btnRepeat").addEventListener("click", repeatBets);
+
+    // AppBridge hooks (Dart থেকে কল করা হয়)
+    window.setGameBalance = function (coins) {
+      if (typeof coins === "number") {
+        state.balance = coins;
+        syncUI();
+      }
+    };
+
+    buildBoard();
+    syncUI();
+    movePointerTo(0, false);
+    startCountdownLoop();
+  </script>
+</body>
+</html>

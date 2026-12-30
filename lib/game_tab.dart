@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'leaderboard_screen.dart';
 import 'royal_food_wheel_game.dart';
 import 'seafood_wheel_game.dart';
+import 'fruit_game.dart';
 
 class GameTab extends StatelessWidget {
   const GameTab({Key? key}) : super(key: key);
@@ -58,7 +59,7 @@ class GameTab extends StatelessWidget {
                     mainAxisSpacing: 15,
                     childAspectRatio: 1.0,
                   ),
-                  itemCount: 2,
+                  itemCount: 3,
                   itemBuilder: (context, index) => _buildGameCard(context, index),
                 ),
               ],
@@ -71,11 +72,12 @@ class GameTab extends StatelessWidget {
 
   Widget _buildGameCard(BuildContext context, int index) {
     final bool isSeafood = index == 1;
+    final bool isFruit = index == 2;
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : const RoyalFoodWheelGame()),
+          MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame())),
         );
       },
       child: Container(
@@ -98,10 +100,12 @@ class GameTab extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   child: isSeafood
                         ? const Icon(Icons.waves, size: 90, color: Colors.cyanAccent)
-                        : CustomPaint(
+                        : (isFruit
+                            ? const Icon(Icons.apple, size: 90, color: Colors.redAccent)
+                            : CustomPaint(
                             size: const Size(140, 140),
                             painter: _RoyalFoodWheelIconPainter(),
-                          ),
+                          )),
                 ),
               ),
             ),
@@ -113,7 +117,7 @@ class GameTab extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
               ),
               child: Text(
-                        isSeafood ? 'SeaFood' : 'Royal Food Wheel',
+                        isSeafood ? 'SeaFood' : (isFruit ? 'Fruit Game' : 'Royal Food Wheel'),
                         style: const TextStyle(
                             fontWeight: FontWeight.bold, fontSize: 15, color: Colors.black87),
                         textAlign: TextAlign.center,
