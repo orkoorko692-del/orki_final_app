@@ -164,9 +164,9 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 4px;
+      gap: 2px;
       background: transparent;
-      padding: 16px 14px;
+      padding: 12px 10px;
       border-radius: 14px;
       border: none;
     }
@@ -208,9 +208,6 @@
 
     .cell.active-pointer {
       border-color: #ffffff;
-      box-shadow:
-        0 0 0 3px #ffd54f,
-        0 0 22px rgba(255, 235, 130, 0.95);
       transform: scale(1.03);
       z-index: 4;
     }
@@ -329,8 +326,8 @@
     /* Animated Pointer Hand */
     .pointer-hand {
       position: absolute;
-      width: 52px;
-      height: 52px;
+      width: 68px;
+      height: 68px;
       z-index: 20;
       pointer-events: none;
       background: url("fg_hand.png") center / contain no-repeat;
