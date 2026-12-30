@@ -355,10 +355,10 @@
     /* Chips Dock */
     .chips-dock {
       position: relative;
-      background: url("fg_chip_tray.png") center / 100% 100% no-repeat;
+      background: url("fg_chip_tray_full.png") center / 100% 100% no-repeat;
       border: none;
       border-radius: 12px;
-      padding: 10px 12px 26px;
+      padding: 4px 6px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -381,14 +381,8 @@
       font-size: 0;
       color: transparent;
     }
-    .chip-btn[data-chip="100000"]  { background-image: url("fg_chip_100k.png"); }
-    .chip-btn[data-chip="500000"]  { background-image: url("fg_chip_500k.png"); }
-    .chip-btn[data-chip="1000000"] { background-image: url("fg_chip_1m.png"); }
-    .chip-btn[data-chip="5000000"] { background-image: url("fg_chip_5m.png"); }
-    .chip-btn[data-chip="10000000"]{ background-image: url("fg_chip_10m.png"); }
 
     .chip-btn.selected {
-      transform: translateY(-4px) scale(1.08);
     }
 
     .action-row {
