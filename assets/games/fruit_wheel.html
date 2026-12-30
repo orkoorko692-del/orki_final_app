@@ -164,11 +164,23 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 5px;
-      background: url("fg_grid_frame.png") center / 100% 100% no-repeat;
-      padding: 12px;
+      gap: 4px;
+      background: transparent;
+      padding: 16px 14px;
       border-radius: 14px;
       border: none;
+    }
+    .board-grid::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      background: url("fg_grid_frame.png") center / 100% 100% no-repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .board-grid > * {
+      position: relative;
+      z-index: 1;
     }
 
     .cell {
@@ -375,12 +387,6 @@
     .chip-btn[data-chip="1000000"] { background-image: url("fg_chip_1m.png"); }
     .chip-btn[data-chip="5000000"] { background-image: url("fg_chip_5m.png"); }
     .chip-btn[data-chip="10000000"]{ background-image: url("fg_chip_10m.png"); }
-
-    .chip-btn[data-chip="100000"] { background: radial-gradient(circle, #ffbe3b 0%, #b86600 100%); }
-    .chip-btn[data-chip="500000"] { background: radial-gradient(circle, #48cae4 0%, #0077b6 100%); }
-    .chip-btn[data-chip="1000000"] { background: radial-gradient(circle, #4cc9f0 0%, #274c77 100%); }
-    .chip-btn[data-chip="5000000"] { background: radial-gradient(circle, #52b788 0%, #1b4332 100%); }
-    .chip-btn[data-chip="10000000"] { background: radial-gradient(circle, #ff5d8f 0%, #9d0208 100%); }
 
     .chip-btn.selected {
       transform: translateY(-4px) scale(1.08);
@@ -604,10 +610,6 @@
         <button class="chip-btn" data-chip="1000000">1M</button>
         <button class="chip-btn" data-chip="5000000">5M</button>
         <button class="chip-btn" data-chip="10000000">10M</button>
-      </div>
-      <div class="action-row">
-        <button class="action-btn secondary" id="btnClear">Clear</button>
-        <button class="action-btn" id="btnRepeat" style="display:none;">Repeat</button>
       </div>
     </div>
 
@@ -937,8 +939,7 @@
       profitDisplay.textContent = state.profit.toLocaleString("en-US");
       roundDisplay.textContent = String(state.round);
 
-      document.getElementById("btnClear").disabled = state.phase !== "betting";
-      document.getElementById("btnRepeat").disabled = state.phase !== "betting";
+      // (Clear/Repeat buttons removed — Repeat is in tray image)
 
       for (let i = 0; i < FRUITS.length; i++) {
         const cell = boardGrid.querySelector(`.cell[data-fruit-idx="${i}"]`);
@@ -1038,8 +1039,7 @@
       });
     });
 
-    document.getElementById("btnClear").addEventListener("click", clearBets);
-    document.getElementById("btnRepeat").addEventListener("click", repeatBets);
+    // (Clear/Repeat button listeners removed)
 
     // AppBridge hooks (Dart থেকে কল করা হয়)
     window.setGameBalance = function (coins) {
