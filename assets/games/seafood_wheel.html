@@ -990,10 +990,10 @@
       balance += prize;
       playTone(900, 0.25, "triangle");
       statusBox.textContent = `WON +${formatMoney(prize)}!`;
-      showToast(`${winItem.icon} ${winItem.name} (x${winItem.mult})<br>YOU WON +${formatMoney(prize)}!`, 2600);
+      // (win toast removed — result board shows it)
     } else {
       statusBox.textContent = `Result: ${winItem.icon} x${winItem.mult}`;
-      showToast(`Winner: ${winItem.icon} ${winItem.name} (x${winItem.mult})`, 2200);
+      // (winner toast removed — result board shows it)
     }
 
     // === Round Result Board show ===
