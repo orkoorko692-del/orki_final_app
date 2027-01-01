@@ -14,6 +14,11 @@ import 'room_details_popup.dart';
 import 'floating_room_bubble.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lottie/lottie.dart';
+import 'fruit_game.dart';
+import 'seafood_wheel_game.dart';
+import 'royal_food_wheel_game.dart';
+import 'web_game_screen.dart';
+import 'lucky77_game.dart';
 import 'package:flutter/material.dart';
 
 
@@ -1284,6 +1289,88 @@ if (sel != null) {
     ).then((_) { if (mounted) _fetchMicCount(); });
   }
 
+  void _showGamesSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.black.withOpacity(0.6),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        final List<Map<String, dynamic>> games = [
+          {'name': 'Royal Food Wheel', 'icon': 'assets/game_royal_food_wheel.png'},
+          {'name': 'SeaFood', 'icon': 'assets/game_seafood.png'},
+          {'name': 'Fruit Game', 'icon': 'assets/game_fruit.png'},
+          {'name': 'Carrom', 'icon': 'assets/game_carrom.png'},
+          {'name': 'Snakes & Ladders', 'icon': 'assets/game_snakes_ladders.png'},
+          {'name': 'Ludo', 'icon': 'assets/game_ludo.png'},
+          {'name': 'Chess', 'icon': 'assets/game_chess.png'},
+          {'name': 'Lucky 77', 'icon': 'assets/game_lucky77.png'},
+        ];
+        return Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Games', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 15),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.85,
+                ),
+                itemCount: games.length,
+                itemBuilder: (context, index) {
+                  final g = games[index];
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                      if (index == 7) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const Lucky77Game()));
+                      } else if (index >= 3) {
+                        final names = ['Carrom', 'Snakes & Ladders', 'Ludo', 'Chess'];
+                        final htmls = ['assets/games/carrom_game.html', 'assets/games/snakes_ladders.html', 'assets/games/ludo_game.html', 'assets/games/chess_game.html'];
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => WebGameScreen(title: names[index - 3], htmlPath: htmls[index - 3])));
+                      } else if (index == 1) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const SeafoodWheelGame()));
+                      } else if (index == 2) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const FruitGame()));
+                      } else {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const RoyalFoodWheelGame()));
+                      }
+                    },
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(),
+                          child: Image.asset(g['icon'] as String, width: 56, height: 56),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          g['name'] as String,
+                          style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   void _showPartyTools(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -1679,7 +1766,7 @@ ConstrainedBox(
                       _buildGlassIcon('assets/icons/new_chat.png', 34, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
                         _buildGlassIcon('assets/icons/new_emoji.png', 30, onTap: () => _showEmojiMenu(context)),
-                      _buildGlassIcon('assets/icons/new_game.png', 40),
+                      _buildGlassIcon('assets/icons/new_game.png', 40, onTap: () => _showGamesSheet(context)),
                       _buildGlassIcon('assets/icons/new_gift.png', 44, onTap: () => _showGiftSheet(context)),
                     ],
                   ),
