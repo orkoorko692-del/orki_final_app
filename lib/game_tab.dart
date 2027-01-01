@@ -84,57 +84,49 @@ class GameTab extends StatelessWidget {
   Widget _buildGameCard(BuildContext context, int index) {
     final bool isSeafood = index == 1;
     final bool isFruit = index == 2;
+    final String imgPath = index == 0
+        ? 'assets/game_royal_food_wheel.png'
+        : index == 1
+            ? 'assets/game_seafood.png'
+            : index == 2
+                ? 'assets/game_fruit.png'
+                : index == 3
+                    ? 'assets/game_carrom.png'
+                    : index == 4
+                        ? 'assets/game_snakes_ladders.png'
+                        : index == 5
+                            ? 'assets/game_ludo.png'
+                            : index == 6
+                                ? 'assets/game_chess.png'
+                                : 'assets/game_lucky77.png';
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          (index == 7 ? MaterialPageRoute(builder: (_) => const Lucky77Game()) : index >= 3 ? MaterialPageRoute(builder: (_) => WebGameScreen(title: _extraGames[index-3]["name"]!, htmlPath: _extraGames[index-3]["html"]!)) : MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame()))),
+          (index == 7
+              ? MaterialPageRoute(builder: (_) => const Lucky77Game())
+              : index >= 3
+                  : MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame()))),
         );
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFFF5F5F5),
+          color: const Color(0xFF1A0F30),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Colors.amber.withOpacity(0.5), width: 2),
           boxShadow: [
             BoxShadow(
-                color: Colors.amber.withOpacity(0.2), blurRadius: 10, spreadRadius: 1),
+              color: Colors.amber.withOpacity(0.2), blurRadius: 10, spreadRadius: 1),
           ],
         ),
-        child: Column(
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                child: Container(
-                  color: const Color(0xFF1A0F30),
-                  padding: const EdgeInsets.all(12),
-                  child: index >= 3 ? Text(_extraGames[index-3]["icon"]!, style: const TextStyle(fontSize: 60)) : isSeafood
-                        ? const Icon(Icons.waves, size: 90, color: Colors.cyanAccent)
-                        : (isFruit
-                            ? const Icon(Icons.apple, size: 90, color: Colors.redAccent)
-                            : CustomPaint(
-                            size: const Size(140, 140),
-                            painter: _RoyalFoodWheelIconPainter(),
-                          )),
-                ),
-              ),
-            ),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.amber.withOpacity(0.3),
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
-              ),
-              child: Text(
-                        index >= 3 ? _extraGames[index-3]['name']! : (isSeafood ? 'SeaFood' : (isFruit ? 'Fruit Game' : 'Royal Food Wheel')),
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 15, color: Colors.black87),
-                        textAlign: TextAlign.center,
-              ),
-            ),
-          ],
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: Image.asset(
+            imgPath,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+          ),
         ),
       ),
     );
