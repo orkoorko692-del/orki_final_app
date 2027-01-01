@@ -4,8 +4,17 @@ import 'leaderboard_screen.dart';
 import 'royal_food_wheel_game.dart';
 import 'seafood_wheel_game.dart';
 import 'fruit_game.dart';
+import 'web_game_screen.dart';
 
 class GameTab extends StatelessWidget {
+
+  static const List<Map<String, String>> _extraGames = [
+    {'name': 'Carrom', 'icon': '⚪', 'html': 'assets/games/carrom_game.html'},
+    {'name': 'Snakes & Ladders', 'icon': '🐍', 'html': 'assets/games/snakes_ladders.html'},
+    {'name': 'Ludo', 'icon': '🎲', 'html': 'assets/games/ludo_game.html'},
+    {'name': 'Chess', 'icon': '♟', 'html': 'assets/games/chess_game.html'},
+  ];
+
   const GameTab({Key? key}) : super(key: key);
 
   @override
@@ -59,7 +68,7 @@ class GameTab extends StatelessWidget {
                     mainAxisSpacing: 15,
                     childAspectRatio: 1.0,
                   ),
-                  itemCount: 3,
+                  itemCount: 7,
                   itemBuilder: (context, index) => _buildGameCard(context, index),
                 ),
               ],
@@ -77,7 +86,7 @@ class GameTab extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame())),
+          (index >= 3 ? MaterialPageRoute(builder: (_) => WebGameScreen(title: _extraGames[index-3]["name"]!, htmlPath: _extraGames[index-3]["html"]!)) : MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame()))),
         );
       },
       child: Container(
@@ -98,7 +107,7 @@ class GameTab extends StatelessWidget {
                 child: Container(
                   color: const Color(0xFF1A0F30),
                   padding: const EdgeInsets.all(12),
-                  child: isSeafood
+                  child: index >= 3 ? Text(_extraGames[index-3]["icon"]!, style: const TextStyle(fontSize: 60)) : isSeafood
                         ? const Icon(Icons.waves, size: 90, color: Colors.cyanAccent)
                         : (isFruit
                             ? const Icon(Icons.apple, size: 90, color: Colors.redAccent)
@@ -117,7 +126,7 @@ class GameTab extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
               ),
               child: Text(
-                        isSeafood ? 'SeaFood' : (isFruit ? 'Fruit Game' : 'Royal Food Wheel'),
+                        index >= 3 ? _extraGames[index-3]['name']! : (isSeafood ? 'SeaFood' : (isFruit ? 'Fruit Game' : 'Royal Food Wheel')),
                         style: const TextStyle(
                             fontWeight: FontWeight.bold, fontSize: 15, color: Colors.black87),
                         textAlign: TextAlign.center,

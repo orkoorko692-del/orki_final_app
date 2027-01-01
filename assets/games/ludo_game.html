@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cosmic Ludo</title>
+  <style>
+    :root {
+      --red: #e53935;
+      --red-light: #ff6f60;
+      --red-dark: #ab000d;
+      --green: #2ecc71;
+      --green-light: #69f0ae;
+      --green-dark: #1b8a49;
+      --yellow: #f9b920;
+      --yellow-light: #ffe57f;
+      --yellow-dark: #c48b00;
+      --blue: #2980b9;
+      --blue-light: #5dade2;
+      --blue-dark: #1a5276;
+      --bg-top: #0c1445;
+      --bg-mid: #1b1d5e;
+      --bg-bot: #0f0c29;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 18%, #283593 0%, #14194d 45%, #090a24 100%);
+      color: #ffffff;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 10px 10px 12px;
+    }
+
+    /* Cosmic Background Effects */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 3s infinite ease-in-out alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.25; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .swoosh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.35;
+    }
+    .swoosh.gold {
+      width: 340px;
+      height: 120px;
+      top: 12%;
+      left: -60px;
+      background: linear-gradient(90deg, transparent, #ffca28, transparent);
+      transform: rotate(-18deg);
+    }
+    .swoosh.cyan {
+      width: 360px;
+      height: 110px;
+      top: 10%;
+      right: -80px;
+      background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+      transform: rotate(15deg);
+    }
+
+    .bg-die {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(140, 120, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(2px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 7px;
+      gap: 2px;
+      animation: floatDie 6s infinite ease-in-out;
+    }
+    .bg-die span {
+      background: rgba(255,255,255,0.45);
+      border-radius: 50%;
+      width: 6px;
+      height: 6px;
+      margin: auto;
+    }
+    @keyframes floatDie {
+      0%, 100% { transform: translateY(0) rotate(-14deg); }
+      50% { transform: translateY(-10px) rotate(-6deg); }
+    }
+
+    /* Top Header */
+    .header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 4px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(180deg, #5c6bc0 0%, #303f9f 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+      transition: transform 0.12s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .header-right { display: flex; gap: 8px; }
+
+    /* Player Corner Badges */
+    .players-row {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+      margin: 4px 0;
+    }
+
+    .player-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      opacity: 0.72;
+      transition: transform 0.2s, opacity 0.2s, filter 0.2s;
+    }
+    .player-card.active {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    .player-card.disabled {
+      opacity: 0.22;
+      filter: grayscale(0.8);
+    }
+
+    .avatar {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 2.5px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .player-card.active .avatar {
+      animation: avatarPulse 1.2s infinite alternate;
+    }
+    @keyframes avatarPulse {
+      from { box-shadow: 0 0 8px currentColor; }
+      to { box-shadow: 0 0 20px currentColor, 0 0 28px rgba(255,255,255,0.6); }
+    }
+
+    .p0 .avatar { background: linear-gradient(135deg, #ff5252, #b71c1c); color: #ff5252; }
+    .p1 .avatar { background: linear-gradient(135deg, #2ecc71, #145a32); color: #2ecc71; }
+    .p2 .avatar { background: linear-gradient(135deg, #f9b920, #b77900); color: #f9b920; }
+    .p3 .avatar { background: linear-gradient(135deg, #3498db, #154360); color: #3498db; }
+
+    .p-badge {
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      background: rgba(15, 20, 60, 0.85);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+    .p0 .p-badge { border-color: #ff6f60; }
+    .p1 .p-badge { border-color: #69f0ae; }
+    .p2 .p-badge { border-color: #ffe57f; }
+    .p3 .p-badge { border-color: #5dade2; }
+
+    /* Ludo Board */
+    .board-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(255, 255, 255, 0.18);
+    }
+
+    .board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      grid-template-rows: repeat(15, 1fr);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8f9fa;
+    }
+
+    .cell {
+      position: relative;
+      border: 0.5px solid rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .cell.safe::after {
+      content: '★';
+      position: absolute;
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .cell.c-red { background: var(--red); border-color: rgba(255,255,255,0.25); }
+    .cell.c-green { background: var(--green); border-color: rgba(255,255,255,0.25); }
+    .cell.c-yellow { background: var(--yellow); border-color: rgba(255,255,255,0.25); }
+    .cell.c-blue { background: var(--blue); border-color: rgba(255,255,255,0.25); }
+
+    /* Home Bases */
+    .base {
+      position: absolute;
+      width: 40%;
+      height: 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10%;
+      z-index: 2;
+    }
+    .base.red { top: 0; left: 0; background: var(--red); }
+    .base.green { top: 0; right: 0; background: var(--green); }
+    .base.blue { bottom: 0; left: 0; background: var(--blue); }
+    .base.yellow { bottom: 0; right: 0; background: var(--yellow); }
+
+    .base-inner {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 16%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      padding: 12%;
+      gap: 14%;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .spot {
+      position: relative;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .base.red .spot { background: rgba(229, 57, 53, 0.2); border: 2px solid var(--red); }
+    .base.green .spot { background: rgba(46, 204, 113, 0.2); border: 2px solid var(--green); }
+    .base.yellow .spot { background: rgba(249, 185, 32, 0.25); border: 2px solid var(--yellow); }
+    .base.blue .spot { background: rgba(41, 128, 185, 0.2); border: 2px solid var(--blue); }
+
+    /* Center Finish Triangles */
+    .center-home {
+      position: absolute;
+      top: 40%;
+      left: 40%;
+      width: 20%;
+      height: 20%;
+      z-index: 2;
+      background: conic-gradient(
+        from -45deg,
+        var(--red) 0deg 90deg,
+        var(--green) 90deg 180deg,
+        var(--yellow) 180deg 270deg,
+        var(--blue) 270deg 360deg
+      );
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    /* Tokens */
+    .tokens-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .token {
+      position: absolute;
+      width: 5.8%;
+      height: 5.8%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.45), inset 0 2px 3px rgba(255,255,255,0.6);
+      transition: left 0.16s linear, top 0.16s linear, transform 0.15s;
+      pointer-events: none;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .token::after {
+      content: '';
+      width: 42%;
+      height: 42%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+    }
+
+    .token.t-0 { background: radial-gradient(circle at 35% 30%, #ff7961, #c62828); }
+    .token.t-1 { background: radial-gradient(circle at 35% 30%, #69f0ae, #1e8449); }
+    .token.t-2 { background: radial-gradient(circle at 35% 30%, #ffe57f, #d49600); }
+    .token.t-3 { background: radial-gradient(circle at 35% 30%, #5dade2, #1b4f72); }
+
+    .token.movable {
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 40;
+      animation: tokenBounce 0.7s infinite alternate ease-in-out;
+      box-shadow: 0 0 0 3px #fff, 0 0 14px #fff, 0 4px 10px rgba(0,0,0,0.55);
+    }
+
+    @keyframes tokenBounce {
+      from { transform: translate(-50%, -50%) scale(1.06); }
+      to { transform: translate(-50%, -62%) scale(1.22); }
+    }
+
+    /* Bottom Dice Pedestal Area (Compact Dice) */
+    .bottom-area {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      gap: 4px;
+    }
+
+    .status-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #ffe082;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      min-height: 16px;
+    }
+
+    .dice-row {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pedestal {
+      position: relative;
+      width: 112px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pedestal-ring {
+      position: absolute;
+      bottom: 2px;
+      width: 104px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(103, 58, 183, 0.7) 0%, rgba(26, 35, 126, 0.4) 60%, transparent 100%);
+      border: 2px solid rgba(255, 213, 79, 0.65);
+      box-shadow: 0 0 18px rgba(103, 58, 183, 0.8), 0 0 10px rgba(255, 213, 79, 0.4);
+    }
+
+    .dice-btn {
+      position: relative;
+      z-index: 5;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(145deg, #ffffff 0%, #dcdde1 100%);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 0 -3px 5px rgba(0,0,0,0.18);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 6px;
+      gap: 2px;
+      transition: transform 0.12s;
+    }
+    .dice-btn:active { transform: scale(0.9); }
+    .dice-btn.rolling {
+      animation: diceShake 0.42s linear infinite;
+    }
+    .dice-btn.pulse {
+      animation: diceReady 1s infinite alternate;
+    }
+    @keyframes diceReady {
+      from { box-shadow: 0 0 8px #ffe082, 0 6px 14px rgba(0,0,0,0.5); }
+      to { box-shadow: 0 0 22px #ffe082, 0 6px 14px rgba(0,0,0,0.5); }
+    }
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(16deg) scale(1.1); }
+      50% { transform: rotate(-16deg) scale(1.05); }
+      75% { transform: rotate(10deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1.05); }
+    }
+
+    .pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #1e272e;
+      margin: auto;
+      opacity: 0;
+    }
+    .pip.on { opacity: 1; }
+
+    .pass-btn {
+      position: absolute;
+      right: 6px;
+      bottom: 10px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #ffd54f;
+      background: linear-gradient(180deg, #ff7043 0%, #d84315 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      display: none;
+    }
+    .pass-btn.show { display: inline-block; }
+
+    /* Modals & Start Screen */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 25%, rgba(40,53,147,0.96) 0%, rgba(10,12,38,0.98) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.hidden { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(180deg, rgba(35, 43, 110, 0.95), rgba(18, 22, 64, 0.98));
+      border: 2px solid rgba(255, 213, 79, 0.5);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    }
+
+    .game-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #fff59d, #ffb300);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #b0bec5;
+      margin-bottom: 18px;
+    }
+
+    .option-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .option-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ffe082;
+      margin-bottom: 6px;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+    .seg-btn.selected {
+      background: linear-gradient(180deg, #5c6bc0, #283593);
+      border-color: #ffd54f;
+      box-shadow: 0 0 12px rgba(255, 213, 79, 0.4);
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(180deg, #ffca28 0%, #f57c00 100%);
+      color: #1a1a2e;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(245, 124, 0, 0.45);
+    }
+    .primary-btn:active { transform: scale(0.97); }
+
+    .secondary-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-height: 670px) {
+      .dice-btn { width: 44px; height: 44px; padding: 5px; }
+      .pip { width: 8px; height: 8px; }
+      .avatar { width: 38px; height: 38px; font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cosmos-bg" id="cosmosBg">
+    <div class="swoosh gold"></div>
+    <div class="swoosh cyan"></div>
+    <div class="bg-die" style="top:14%; left:6%;"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="bg-die" style="top:16%; right:7%; animation-delay:-2s;"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- START / SETUP MENU -->
+  <div class="overlay" id="startOverlay">
+    <div class="modal-card">
+      <div class="game-title">COSMIC LUDO</div>
+      <div class="subtitle">Select players and game mode to begin</div>
+
+      <div class="option-group">
+        <div class="option-label">Players</div>
+        <div class="seg-row">
+          <button class="seg-btn" data-players="2" onclick="selectPlayers(2)">
+            2 PLAYERS
+            <small>Red vs Yellow</small>
+          </button>
+          <button class="seg-btn selected" data-players="4" onclick="selectPlayers(4)">
+            4 PLAYERS
+            <small>All 4 Corners</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-label">Game Mode</div>
+        <div class="seg-row">
+          <button class="seg-btn selected" data-mode="normal" onclick="selectMode('normal')">
+            NORMAL MODE
+            <small>Classic Rules</small>
+          </button>
+          <button class="seg-btn" data-mode="pass" onclick="selectMode('pass')">
+            PASS MODE
+            <small>Quick Start + Pass</small>
+          </button>
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="startGame()">PLAY NOW</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="overlay hidden" id="settingsOverlay" style="background: rgba(5,8,28,0.78);">
+    <div class="modal-card">
+      <h2 style="margin-bottom:14px; color:#ffe082;">SETTINGS</h2>
+      <button class="secondary-btn" onclick="toggleSound()" id="soundToggleBtn">Sound: ON</button>
+      <button class="secondary-btn" onclick="restartGame()">Restart Match</button>
+      <button class="secondary-btn" onclick="backToMenu()">Main Menu</button>
+      <button class="primary-btn" onclick="closeSettings()">RESUME</button>
+    </div>
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div class="overlay hidden" id="winOverlay" style="background: rgba(5,8,28,0.84);">
+    <div class="modal-card">
+      <div style="font-size:48px; margin-bottom:6px;">🏆</div>
+      <div class="game-title" id="winTitle" style="font-size:24px;">PLAYER 1 WINS!</div>
+      <div class="subtitle">Congratulations on conquering the board!</div>
+      <button class="primary-btn" onclick="restartGame()">PLAY AGAIN</button>
+      <button class="secondary-btn" onclick="backToMenu()">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- MAIN GAME UI -->
+  <div class="app">
+    <div class="header">
+      <button class="icon-btn" onclick="backToMenu()" title="Back to Menu">&#10094;</button>
+      <div class="header-right">
+        <button class="icon-btn" onclick="openSettings()" title="Settings">&#9881;</button>
+        <button class="icon-btn" onclick="toggleSound()" id="headerSoundBtn" title="Sound">&#128266;</button>
+      </div>
+    </div>
+
+    <!-- Top Players (Player 1 Red, Player 2 Green) -->
+    <div class="players-row">
+      <div class="player-card p0" id="card-0">
+        <div class="avatar">&#128100;</div>
+        <div class="p-badge">Player 1</div>
+      </div>
+      <div class="player-card p1" id="card-1">
+        <div class="avatar">&#128100;</div>
+        <div class="p-badge">Player 2</div>
+      </div>
+    </div>
+
+    <!-- Ludo Board -->
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+
+      <div class="base red"><div class="base-inner">
+        <div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="spot"></div>
+      </div></div>
+      <div class="base green"><div class="base-inner">
+        <div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="spot"></div>
+      </div></div>
+      <div class="base blue"><div class="base-inner">
+        <div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="spot"></div>
+      </div></div>
+      <div class="base yellow"><div class="base-inner">
+        <div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="spot"></div>
+      </div></div>
+
+      <div class="center-home"></div>
+      <div class="tokens-layer" id="tokensLayer"></div>
+    </div>
+
+    <!-- Bottom Players (Player 3 Blue, Player 4 Yellow) -->
+    <div class="players-row">
+      <div class="player-card p3" id="card-3">
+        <div class="avatar">&#128100;</div>
+        <div class="p-badge">Player 3</div>
+      </div>
+      <div class="player-card p2" id="card-2">
+        <div class="avatar">&#128100;</div>
+        <div class="p-badge">Player 4</div>
+      </div>
+    </div>
+
+    <!-- Dice Area -->
+    <div class="bottom-area">
+      <div class="status-text" id="statusText">PLAYER 1 - ROLL</div>
+      <div class="dice-row">
+        <div class="pedestal">
+          <div class="pedestal-ring"></div>
+          <button class="dice-btn pulse" id="diceBtn" onclick="onRollDice()">
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+          </button>
+        </div>
+        <button class="pass-btn" id="passBtn" onclick="onPassTurn()">PASS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate starry background
+    const cosmos = document.getElementById('cosmosBg');
+    for (let i = 0; i < 45; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 2.5 + 1;
+      s.style.width = sz + 'px';
+      s.style.height = sz + 'px';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      cosmos.appendChild(s);
+    }
+
+    // Audio Synthesizer
+    let soundOn = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, dur = 0.08, type = 'sine', vol = 0.1) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.value = vol;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundToggleBtn').textContent = 'Sound: ' + (soundOn ? 'ON' : 'OFF');
+      document.getElementById('headerSoundBtn').innerHTML = soundOn ? '&#128266;' : '&#128263;';
+    }
+
+    // 52-cell main loop coordinates [row, col] (0-indexed 15x15)
+    const MAIN_PATH = [
+      [6,1],[6,2],[6,3],[6,4],[6,5],
+      [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+      [0,7],
+      [0,8],[1,8],[2,8],[3,8],[4,8],[5,8],
+      [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+      [7,14],
+      [8,14],[8,13],[8,12],[8,11],[8,10],[8,9],
+      [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+      [14,7],
+      [14,6],[13,6],[12,6],[11,6],[10,6],[9,6],
+      [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+      [7,0],
+      [6,0]
+    ];
+
+    const HOME_PATHS = {
+      0: [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],       // Red
+      1: [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],       // Green
+      2: [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],   // Yellow
+      3: [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]    // Blue
+    };
+
+    const START_INDEX = { 0: 0, 1: 13, 2: 26, 3: 39 };
+    const SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+
+    const BASE_SPOTS = {
+      0: [[2.1,2.1],[2.1,3.9],[3.9,2.1],[3.9,3.9]],
+      1: [[2.1,11.1],[2.1,12.9],[3.9,11.1],[3.9,12.9]],
+      2: [[11.1,11.1],[11.1,12.9],[12.9,11.1],[12.9,12.9]],
+      3: [[11.1,2.1],[11.1,3.9],[12.9,2.1],[12.9,3.9]]
+    };
+
+    const PLAYER_NAMES = { 0: 'PLAYER 1', 1: 'PLAYER 2', 2: 'PLAYER 4', 3: 'PLAYER 3' };
+
+    // Build Board Grid
+    function buildBoard() {
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          // Safe stars
+          const pathIdx = MAIN_PATH.findIndex(p => p[0] === r && p[1] === c);
+          if (pathIdx !== -1 && SAFE_INDICES.has(pathIdx)) {
+            cell.classList.add('safe');
+          }
+          // Starting colored squares
+          if (r === 6 && c === 1) cell.classList.add('c-red');
+          if (r === 1 && c === 8) cell.classList.add('c-green');
+          if (r === 8 && c === 13) cell.classList.add('c-yellow');
+          if (r === 13 && c === 6) cell.classList.add('c-blue');
+          // Home stretches
+          if (r === 7 && c >= 1 && c <= 5) cell.classList.add('c-red');
+          if (c === 7 && r >= 1 && r <= 5) cell.classList.add('c-green');
+          if (r === 7 && c >= 9 && c <= 13) cell.classList.add('c-yellow');
+          if (c === 7 && r >= 9 && r <= 13) cell.classList.add('c-blue');
+          board.appendChild(cell);
+        }
+      }
+    }
+
+    // Dice Rendering
+    const PIP_MAPS = {
+      1: [4],
+      2: [0, 8],
+      3: [0, 4, 8],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8]
+    };
+
+    function renderDice(val) {
+      const pips = document.querySelectorAll('#diceBtn .pip');
+      const map = PIP_MAPS[val] || [];
+      pips.forEach((p, idx) => {
+        p.classList.toggle('on', map.includes(idx));
+      });
+    }
+
+    // Game State
+    let selectedPlayersCount = 4;
+    let selectedMode = 'normal';
+    let activePlayers = [0, 1, 2, 3];
+    let currentPlayerIdx = 0;
+    let currentDice = 6;
+    let isRolling = false;
+    let isMoving = false;
+    let hasRolled = false;
+    let tokens = {}; // { pId: [step0, step1, step2, step3] } where -1 = base, 0..50 = main path offset, 51..56 = home path (56 = finish)
+
+    function selectPlayers(n) {
+      selectedPlayersCount = n;
+      document.querySelectorAll('[data-players]').forEach(b => {
+        b.classList.toggle('selected', Number(b.dataset.players) === n);
+      });
+    }
+
+    function selectMode(m) {
+      selectedMode = m;
+      document.querySelectorAll('[data-mode]').forEach(b => {
+        b.classList.toggle('selected', b.dataset.mode === m);
+      });
+    }
+
+    function startGame() {
+      document.getElementById('startOverlay').classList.add('hidden');
+      initMatch();
+    }
+
+    function backToMenu() {
+      closeSettings();
+      document.getElementById('winOverlay').classList.add('hidden');
+      document.getElementById('startOverlay').classList.remove('hidden');
+    }
+
+    function openSettings() {
+      document.getElementById('settingsOverlay').classList.remove('hidden');
+    }
+    function closeSettings() {
+      document.getElementById('settingsOverlay').classList.add('hidden');
+    }
+
+    function restartGame() {
+      closeSettings();
+      document.getElementById('winOverlay').classList.add('hidden');
+      initMatch();
+    }
+
+    function initMatch() {
+      // 2 Players = Diagonal opposite: Player 1 (Red, 0) vs Player 4 (Yellow, 2)
+      activePlayers = selectedPlayersCount === 2 ? [0, 2] : [0, 1, 2, 3];
+      currentPlayerIdx = 0;
+      hasRolled = false;
+      isRolling = false;
+      isMoving = false;
+      tokens = {};
+
+      [0, 1, 2, 3].forEach(p => {
+        const card = document.getElementById('card-' + p);
+        const isActive = activePlayers.includes(p);
+        card.classList.toggle('disabled', !isActive);
+        card.classList.remove('active');
+        if (isActive) {
+          tokens[p] = selectedMode === 'pass' ? [0, -1, -1, -1] : [-1, -1, -1, -1];
+        }
+      });
+
+      document.getElementById('passBtn').classList.toggle('show', selectedMode === 'pass');
+      renderDice(6);
+      renderTokens();
+      updateTurnUI();
+    }
+
+    function getCurrentPlayer() {
+      return activePlayers[currentPlayerIdx];
+    }
+
+    function getTokenCoords(pId, tIdx, step) {
+      if (step === -1) {
+        const [r, c] = BASE_SPOTS[pId][tIdx];
+        return { r, c };
+      }
+      if (step <= 50) {
+        const mainIdx = (START_INDEX[pId] + step) % 52;
+        const [r, c] = MAIN_PATH[mainIdx];
+        return { r: r + 0.5, c: c + 0.5 };
+      }
+      const homeIdx = Math.min(step - 51, 5);
+      const [r, c] = HOME_PATHS[pId][homeIdx];
+      return { r: r + 0.5, c: c + 0.5 };
+    }
+
+    function renderTokens(movableIndices = []) {
+      const layer = document.getElementById('tokensLayer');
+      layer.innerHTML = '';
+      const curP = getCurrentPlayer();
+
+      activePlayers.forEach(pId => {
+        tokens[pId].forEach((step, tIdx) => {
+          const { r, c } = getTokenCoords(pId, tIdx, step);
+          const el = document.createElement('div');
+          el.className = `token t-${pId}`;
+          el.style.top = (r / 15 * 100) + '%';
+          el.style.left = (c / 15 * 100) + '%';
+
+          if (pId === curP && hasRolled && movableIndices.includes(tIdx)) {
+            el.classList.add('movable');
+            el.addEventListener('click', (e) => {
+              e.stopPropagation();
+              moveToken(pId, tIdx);
+            });
+          }
+          layer.appendChild(el);
+        });
+      });
+    }
+
+    function updateTurnUI(customMsg = null) {
+      const curP = getCurrentPlayer();
+      [0, 1, 2, 3].forEach(p => {
+        document.getElementById('card-' + p).classList.toggle('active', p === curP);
+      });
+      const status = document.getElementById('statusText');
+      status.textContent = customMsg || `${PLAYER_NAMES[curP]} - ${hasRolled ? 'PICK TOKEN' : 'ROLL'}`;
+      document.getElementById('diceBtn').classList.toggle('pulse', !hasRolled && !isRolling && !isMoving);
+    }
+
+    function getMovableTokens(pId, diceVal) {
+      const list = [];
+      tokens[pId].forEach((step, idx) => {
+        if (step === -1 && diceVal === 6) list.push(idx);
+        else if (step >= 0 && step + diceVal <= 56) list.push(idx);
+      });
+      return list;
+    }
+
+    function sleep(ms) {
+      return new Promise(res => setTimeout(res, ms));
+    }
+
+    async function onRollDice() {
+      if (isRolling || isMoving || hasRolled) return;
+      isRolling = true;
+      const diceBtn = document.getElementById('diceBtn');
+      diceBtn.classList.add('rolling');
+      diceBtn.classList.remove('pulse');
+      playTone(320, 0.08, 'square', 0.07);
+
+      try {
+        for (let i = 0; i < 6; i++) {
+          renderDice(Math.floor(Math.random() * 6) + 1);
+          await sleep(60);
+        }
+        currentDice = Math.floor(Math.random() * 6) + 1;
+        renderDice(currentDice);
+        playTone(520, 0.1, 'sine', 0.1);
+        hasRolled = true;
+
+        const curP = getCurrentPlayer();
+        const movable = getMovableTokens(curP, currentDice);
+
+        if (movable.length === 0) {
+          updateTurnUI(`${PLAYER_NAMES[curP]} - NO MOVES`);
+          await sleep(800);
+          nextTurn();
+        } else if (movable.length === 1) {
+          renderTokens(movable);
+          await sleep(250);
+          await moveToken(curP, movable[0]);
+        } else {
+          renderTokens(movable);
+          updateTurnUI(`${PLAYER_NAMES[curP]} - PICK TOKEN`);
+        }
+      } finally {
+        diceBtn.classList.remove('rolling');
+        isRolling = false;
+      }
+    }
+
+    async function moveToken(pId, tIdx) {
+      if (isMoving || !hasRolled) return;
+      isMoving = true;
+
+      try {
+        const startStep = tokens[pId][tIdx];
+        let bonusTurn = currentDice === 6;
+
+        if (startStep === -1) {
+          tokens[pId][tIdx] = 0;
+          playTone(440, 0.09, 'triangle', 0.12);
+          renderTokens();
+          await sleep(180);
+        } else {
+          for (let s = 1; s <= currentDice; s++) {
+            tokens[pId][tIdx] = startStep + s;
+            playTone(380 + s * 30, 0.07, 'sine', 0.1);
+            renderTokens();
+            await sleep(165);
+          }
+        }
+
+        const newStep = tokens[pId][tIdx];
+        // Check finish
+        if (newStep === 56) {
+          bonusTurn = true;
+          playTone(760, 0.25, 'triangle', 0.14);
+        }
+
+        // Check capture on main path
+        if (newStep >= 0 && newStep <= 50) {
+          const landedIdx = (START_INDEX[pId] + newStep) % 52;
+          if (!SAFE_INDICES.has(landedIdx)) {
+            activePlayers.forEach(oppId => {
+              if (oppId === pId) return;
+              tokens[oppId].forEach((oppStep, oIdx) => {
+                if (oppStep >= 0 && oppStep <= 50) {
+                  const oppIdx = (START_INDEX[oppId] + oppStep) % 52;
+                  if (oppIdx === landedIdx) {
+                    tokens[oppId][oIdx] = -1;
+                    bonusTurn = true;
+                    playTone(180, 0.22, 'sawtooth', 0.12);
+                  }
+                }
+              });
+            });
+          }
+        }
+
+        renderTokens();
+
+        // Check win
+        if (tokens[pId].every(s => s === 56)) {
+          document.getElementById('winTitle').textContent = `${PLAYER_NAMES[pId]} WINS!`;
+          document.getElementById('winOverlay').classList.remove('hidden');
+          playTone(880, 0.4, 'triangle', 0.15);
+          return;
+        }
+
+        hasRolled = false;
+        if (!bonusTurn) {
+          nextTurn();
+        } else {
+          updateTurnUI(`${PLAYER_NAMES[pId]} - BONUS ROLL!`);
+        }
+      } finally {
+        isMoving = false;
+      }
+    }
+
+    function nextTurn() {
+      hasRolled = false;
+      currentPlayerIdx = (currentPlayerIdx + 1) % activePlayers.length;
+      renderTokens();
+      updateTurnUI();
+    }
+
+    function onPassTurn() {
+      if (isRolling || isMoving) return;
+      nextTurn();
+    }
+
+    buildBoard();
+    renderDice(6);
+  </script>
+</body>
+</html>
