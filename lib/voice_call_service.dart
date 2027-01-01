@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class VoiceCallService {
@@ -18,6 +20,14 @@ class VoiceCallService {
     required String userName,
   }) async {
     try {
+      // মাইক পারমিশন — একবারই চাইবে, granted থাকলে ডায়ালগ আসবে না
+      if (!await Permission.microphone.isGranted) {
+        final status = await Permission.microphone.request();
+        if (!status.isGranted) {
+          lastError = 'Microphone permission denied';
+          return false;
+        }
+      }
       // ১. Supabase RPC থেকে LiveKit token নাও
       final response = await Supabase.instance.client.rpc(
         'get_livekit_token',
@@ -38,10 +48,10 @@ class VoiceCallService {
       _listener = room.createListener();
 
       // ৪. Connect
-      await room.connect(url, token);
+      await room.connect(url, token).timeout(const Duration(seconds: 15));
 
       // ৫. মাইক enable করো
-      await room.localParticipant?.setMicrophoneEnabled(true);
+      unawaited(room.localParticipant?.setMicrophoneEnabled(true) ?? Future.value());
 
       _room = room;
       _isConnected = true;
