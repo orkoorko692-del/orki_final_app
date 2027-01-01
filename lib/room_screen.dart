@@ -180,6 +180,7 @@ void _cleanRoomMessages(BuildContext context) {
 
 
   int? _mySeatNumber;
+  Map<int, Map<String, dynamic>> _seatMembers = {};
   final VoiceCallService _voiceService = VoiceCallService();
   bool _isVoiceConnected = false;   // কোন মাইকে বসেছে (1-20 বা null)
   String _myName = 'YOU';
@@ -275,6 +276,26 @@ void _cleanRoomMessages(BuildContext context) {
       }
     } catch (e) {
       print('Room data error: $e');
+    }
+  }
+
+  Future<void> _fetchRoomMembers() async {
+    try {
+      final members = await Supabase.instance.client
+          .from('room_members')
+          .select('user_id, seat_number, users(name, avatar_url)')
+          .eq('room_id', widget.roomId)
+          .not('seat_number', 'is', null);
+      if (members is List && mounted) {
+        final map = <int, Map<String, dynamic>>{};
+        for (final m in members) {
+          final seat = m['seat_number'];
+          if (seat is int) map[seat] = Map<String, dynamic>.from(m);
+        }
+        setState(() => _seatMembers = map);
+      }
+    } catch (e) {
+      print('Fetch room members error: $e');
     }
   }
 
@@ -379,6 +400,18 @@ void _cleanRoomMessages(BuildContext context) {
     // যদি এই seat এ নিজে بالفই বসে থাকি → নামব
     if (_mySeatNumber == seatNumber) {
       setState(() => _mySeatNumber = null);
+      try {
+        final uid = Supabase.instance.client.auth.currentUser?.id;
+        if (uid != null) {
+          await Supabase.instance.client.from('room_members')
+            .update({'seat_number': null})
+            .eq('user_id', uid)
+            .eq('room_id', widget.roomId);
+          await _fetchRoomMembers();
+        }
+      } catch (e) {
+        print('Seat clear error: $e');
+      }
       return;
     }
 
@@ -438,6 +471,19 @@ void _cleanRoomMessages(BuildContext context) {
       }
     } catch (e) {
       print('Voice join error: $e');
+    }
+    // Update seat_number in Supabase
+    try {
+      final uid = Supabase.instance.client.auth.currentUser?.id;
+      if (uid != null) {
+        await Supabase.instance.client.from('room_members')
+          .update({'seat_number': seatNumber})
+          .eq('user_id', uid)
+          .eq('room_id', widget.roomId);
+        await _fetchRoomMembers();
+      }
+    } catch (e) {
+      print('Seat update error: $e');
     }
   }
 
@@ -642,6 +688,7 @@ void _cleanRoomMessages(BuildContext context) {
             ),
             callback: (payload) {
               _fetchRoomVisitorsAndMembers();
+              _fetchRoomMembers();
             },
           )
           .subscribe();
@@ -1924,17 +1971,31 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     final int count = _micCount;
     final List<Widget> rows = [];
 
-    Widget seat(int seatNum) {
-      final isMe = _mySeatNumber == seatNum;
-      return GestureDetector(
-        onTap: () => _onSeatTap(seatNum, true),
-        child: _buildSeat(
-          isMe ? _myAvatarUrl : null,
-          isMe ? _myName : '$seatNum',
-          isActive: isMe,
-        ),
-      );
+  Widget seat(int seatNum) {
+    final isMe = _mySeatNumber == seatNum;
+    final member = _seatMembers[seatNum];
+    String? avatarUrl;
+    String name;
+    bool active;
+    if (isMe) {
+      avatarUrl = _myAvatarUrl;
+      name = _myName;
+      active = true;
+    } else if (member != null) {
+      final userData = member['users'];
+      avatarUrl = userData != null ? userData['avatar_url'] as String? : null;
+      name = userData != null ? (userData['name'] ?? '$seatNum') : '$seatNum';
+      active = true;
+    } else {
+      avatarUrl = null;
+      name = '$seatNum';
+      active = false;
     }
+    return GestureDetector(
+      onTap: () => _onSeatTap(seatNum, true),
+      child: _buildSeat(avatarUrl, name, isActive: active),
+    );
+  }
 
     // Row with evenly spaced seats + horizontal padding so gaps look like reference
     Widget spacedRow(List<int> nums) {
