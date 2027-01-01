@@ -5,6 +5,7 @@ import 'royal_food_wheel_game.dart';
 import 'seafood_wheel_game.dart';
 import 'fruit_game.dart';
 import 'web_game_screen.dart';
+import 'lucky77_game.dart';
 
 class GameTab extends StatelessWidget {
 
@@ -13,6 +14,7 @@ class GameTab extends StatelessWidget {
     {'name': 'Snakes & Ladders', 'icon': '🐍', 'html': 'assets/games/snakes_ladders.html'},
     {'name': 'Ludo', 'icon': '🎲', 'html': 'assets/games/ludo_game.html'},
     {'name': 'Chess', 'icon': '♟', 'html': 'assets/games/chess_game.html'},
+    {'name': 'Lucky 77', 'icon': '🎰', 'html': 'assets/games/lucky77_game.html'},
   ];
 
   const GameTab({Key? key}) : super(key: key);
@@ -68,7 +70,7 @@ class GameTab extends StatelessWidget {
                     mainAxisSpacing: 15,
                     childAspectRatio: 1.0,
                   ),
-                  itemCount: 7,
+                  itemCount: 8,
                   itemBuilder: (context, index) => _buildGameCard(context, index),
                 ),
               ],
@@ -86,7 +88,7 @@ class GameTab extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          (index >= 3 ? MaterialPageRoute(builder: (_) => WebGameScreen(title: _extraGames[index-3]["name"]!, htmlPath: _extraGames[index-3]["html"]!)) : MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame()))),
+          (index == 7 ? MaterialPageRoute(builder: (_) => const Lucky77Game()) : index >= 3 ? MaterialPageRoute(builder: (_) => WebGameScreen(title: _extraGames[index-3]["name"]!, htmlPath: _extraGames[index-3]["html"]!)) : MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame()))),
         );
       },
       child: Container(
