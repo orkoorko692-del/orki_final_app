@@ -1644,7 +1644,7 @@ if (sel != null) {
                                 if (_activeMembers.isNotEmpty)
                                   Container(
                                     height: 32,
-                                    constraints: const BoxConstraints(maxWidth: 42),
+                                    constraints: const BoxConstraints(maxWidth: 260),
                                     child: ListView.builder(
                                       scrollDirection: Axis.horizontal,
                                       itemCount: _activeMembers.length,
