@@ -1744,7 +1744,7 @@ ConstrainedBox(
                         ),
                         Container(
                           height: chatH,
-                          margin: const EdgeInsets.only(bottom: 40),
+                          margin: const EdgeInsets.only(bottom: 80),
                           padding: const EdgeInsets.only(left: 20, right: 100),
                           child: ListView.builder(
                             reverse: true,
