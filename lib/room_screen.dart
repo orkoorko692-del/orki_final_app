@@ -753,7 +753,7 @@ void _cleanRoomMessages(BuildContext context) {
         return DefaultTabController(
           length: 2,
           child: Container(
-            height: MediaQuery.of(context).size.height * 0.45,
+            height: MediaQuery.of(context).size.height * 0.30,
             decoration: BoxDecoration(
               color: Colors.black.withOpacity(0.85),
               borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
@@ -2029,7 +2029,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
         return Padding(
           padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
           child: Container(
-            height: MediaQuery.of(context).size.height * 0.45, // চ্যাট বক্সের উচ্চতা
+            height: MediaQuery.of(context).size.height * 0.30, // চ্যাট বক্সের উচ্চতা
             decoration: const BoxDecoration(
               color: Color(0xFF1E1E2C), // ডার্ক থিম
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
