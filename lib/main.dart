@@ -1,14 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:livekit_client/livekit_client.dart' as lk;
 import 'auth_screen.dart';
 import 'main_screen.dart';
 import 'local_service.dart'; // আপনার লগইন বা শুরু করার স্ক্রিন
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await lk.LiveKitClient.initialize();
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
