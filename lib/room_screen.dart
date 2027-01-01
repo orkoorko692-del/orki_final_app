@@ -394,7 +394,7 @@ void _cleanRoomMessages(BuildContext context) {
   }
 
   // === মাইক সিটে ট্যাপ করলে ===
-  void _onSeatTap(int seatNumber, bool isSeatEmpty) {
+  void _onSeatTap(int seatNumber, bool isSeatEmpty) async {
     if (!isSeatEmpty) return;
 
     // যদি এই seat এ নিজে بالفই বসে থাকি → নামব
