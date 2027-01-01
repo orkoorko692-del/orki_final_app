@@ -1744,7 +1744,7 @@ ConstrainedBox(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _buildGlassIcon('assets/icons/new_grid.png', 30, onTap: () => _showPartyTools(context)),
+                      _buildGlassIcon('assets/icons/new_grid.png', 24, onTap: () => _showPartyTools(context)),
                       GestureDetector(
                         onTap: () => setState(() => _isRoomMuted = !_isRoomMuted),
                         child: Stack(
@@ -1752,7 +1752,7 @@ ConstrainedBox(
                           children: [
                             Opacity(
                               opacity: _isRoomMuted ? 0.45 : 1.0,
-                              child: _buildGlassIcon('assets/icons/new_volume.png', 30),
+                              child: _buildGlassIcon('assets/icons/new_volume.png', 24),
                             ),
                             if (_isRoomMuted)
                               const Positioned(
@@ -1762,12 +1762,12 @@ ConstrainedBox(
                           ],
                         ),
                       ),
-                      _buildGlassIcon('assets/icons/new_wand.png', 30, onTap: () => _showSoundEffectSheet(context)),
-                      _buildGlassIcon('assets/icons/new_chat.png', 30, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
+                      _buildGlassIcon('assets/icons/new_wand.png', 24, onTap: () => _showSoundEffectSheet(context)),
+                      _buildGlassIcon('assets/icons/new_chat.png', 24, onTap: () { showDialog(context: context, builder: (context) => ChatSystem(autoFocus: true, onSendMessage: (msg) { _sendMessage(msg); })); }),
                       if (_mySeatNumber != null)
-                        _buildGlassIcon('assets/icons/new_emoji.png', 26, onTap: () => _showEmojiMenu(context)),
-                      _buildGlassIcon('assets/icons/new_game.png', 34, onTap: () => _showGamesSheet(context)),
-                      _buildGlassIcon('assets/icons/new_gift.png', 38, onTap: () => _showGiftSheet(context)),
+                        _buildGlassIcon('assets/icons/new_emoji.png', 20, onTap: () => _showEmojiMenu(context)),
+                      _buildGlassIcon('assets/icons/new_game.png', 28, onTap: () => _showGamesSheet(context)),
+                      _buildGlassIcon('assets/icons/new_gift.png', 30, onTap: () => _showGiftSheet(context)),
                     ],
                   ),
                 ),
@@ -1860,7 +1860,7 @@ Widget _buildGlassIcon(String imagePath, double size, {VoidCallback? onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(6),
+        padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Colors.white.withOpacity(0.10),
