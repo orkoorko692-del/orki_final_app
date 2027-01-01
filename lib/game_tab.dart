@@ -112,7 +112,7 @@ class GameTab extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1A0F30),
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Colors.amber.withOpacity(0.5), width: 2),
           boxShadow: [
@@ -125,11 +125,12 @@ class GameTab extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(18),
-          child: Image.asset(
-            imgPath,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Image.asset(
+              imgPath,
+              fit: BoxFit.contain,
+            ),
           ),
         ),
       ),
