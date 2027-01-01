@@ -1721,7 +1721,7 @@ ConstrainedBox(
                     double chatH = _chatExpanded
                         ? MediaQuery.of(context).size.height * 0.60
                         : 320;
-                    return Align(alignment: Alignment.bottomCenter, child: Column(
+                    return Align(alignment: Alignment.topCenter, child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         GestureDetector(
