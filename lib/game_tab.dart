@@ -82,32 +82,33 @@ class GameTab extends StatelessWidget {
   }
 
   Widget _buildGameCard(BuildContext context, int index) {
-    final bool isSeafood = index == 1;
-    final bool isFruit = index == 2;
-    final String imgPath = index == 0
-        ? 'assets/game_royal_food_wheel.png'
-        : index == 1
-            ? 'assets/game_seafood.png'
-            : index == 2
-                ? 'assets/game_fruit.png'
-                : index == 3
-                    ? 'assets/game_carrom.png'
-                    : index == 4
-                        ? 'assets/game_snakes_ladders.png'
-                        : index == 5
-                            ? 'assets/game_ludo.png'
-                            : index == 6
-                                ? 'assets/game_chess.png'
-                                : 'assets/game_lucky77.png';
+    const imgPaths = [
+      'assets/game_royal_food_wheel.png',
+      'assets/game_seafood.png',
+      'assets/game_fruit.png',
+      'assets/game_carrom.png',
+      'assets/game_snakes_ladders.png',
+      'assets/game_ludo.png',
+      'assets/game_chess.png',
+      'assets/game_lucky77.png',
+    ];
+    final String imgPath = imgPaths[index];
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-          context,
-          (index == 7
-              ? MaterialPageRoute(builder: (_) => const Lucky77Game())
-              : index >= 3
-                  : MaterialPageRoute(builder: (_) => isSeafood ? const SeafoodWheelGame() : (isFruit ? const FruitGame() : const RoyalFoodWheelGame()))),
-        );
+        late Widget page;
+        if (index == 7) {
+          page = const Lucky77Game();
+        } else if (index >= 3) {
+          page = WebGameScreen(title: _extraGames[index - 3]["name"]!, htmlPath: _extraGames[index - 3]["html"]!
+          );
+        } else if (index == 1) {
+          page = const SeafoodWheelGame();
+        } else if (index == 2) {
+          page = const FruitGame();
+        } else {
+          page = const RoyalFoodWheelGame();
+        }
+        Navigator.push(context, MaterialPageRoute(builder: (_) => page));
       },
       child: Container(
         decoration: BoxDecoration(
@@ -116,7 +117,10 @@ class GameTab extends StatelessWidget {
           border: Border.all(color: Colors.amber.withOpacity(0.5), width: 2),
           boxShadow: [
             BoxShadow(
-              color: Colors.amber.withOpacity(0.2), blurRadius: 10, spreadRadius: 1),
+              color: Colors.amber.withOpacity(0.2),
+              blurRadius: 10,
+              spreadRadius: 1,
+            ),
           ],
         ),
         child: ClipRRect(
