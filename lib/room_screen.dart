@@ -1852,6 +1852,7 @@ ConstrainedBox(
       roomId: widget.roomId,
       roomName: widget.roomName,
       isHost: widget.isHost,
+      avatarUrl: _roomCoverImage,
     );
     Navigator.of(context).pop();
   }

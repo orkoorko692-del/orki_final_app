@@ -11,7 +11,7 @@ class FloatingRoomBubble {
     required String roomId,
     required String roomName,
     required bool isHost,
-    String avatarAsset = 'assets/icon_fruity.png',
+    String avatarUrl = '',
   }) {
     if (_entry != null) return;
     final overlay = Overlay.of(context, rootOverlay: true);
@@ -20,7 +20,7 @@ class FloatingRoomBubble {
         roomId: roomId,
         roomName: roomName,
         isHost: isHost,
-        avatarAsset: avatarAsset,
+        avatarUrl: avatarUrl,
         onClose: hide,
       ),
     );
@@ -37,14 +37,14 @@ class _FloatingBubble extends StatefulWidget {
   final String roomId;
   final String roomName;
   final bool isHost;
-  final String avatarAsset;
+  final String avatarUrl;
   final VoidCallback onClose;
 
   const _FloatingBubble({
     required this.roomId,
     required this.roomName,
     required this.isHost,
-    required this.avatarAsset,
+    required this.avatarUrl,
     required this.onClose,
   });
 
@@ -59,8 +59,8 @@ class _FloatingBubbleState extends State<_FloatingBubble> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    const double bubbleSize = 60;
-    const double closeSize = 22;
+    const double bubbleSize = 48;
+    const double closeSize = 18;
 
     if (!_init) {
       _pos = Offset(size.width - bubbleSize - 16, size.height * 0.55);
@@ -113,14 +113,23 @@ class _FloatingBubbleState extends State<_FloatingBubble> {
                   ],
                 ),
                 child: ClipOval(
-                  child: Image.asset(
-                    widget.avatarAsset,
-                    fit: BoxFit.cover,
-                    errorBuilder: (c, e, s) => Container(
-                      color: const Color(0xFF2A1454),
-                      child: const Icon(Icons.headphones, color: Colors.white, size: 28),
-                    ),
-                  ),
+                  child: widget.avatarUrl.startsWith('http')
+                      ? Image.network(
+                          widget.avatarUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (c, e, s) => Container(
+                            color: const Color(0xFF2A1454),
+                            child: const Icon(Icons.headphones, color: Colors.white, size: 22),
+                          ),
+                        )
+                      : Image.asset(
+                          widget.avatarUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (c, e, s) => Container(
+                            color: const Color(0xFF2A1454),
+                            child: const Icon(Icons.headphones, color: Colors.white, size: 22),
+                          ),
+                        ),
                 ),
               ),
               Positioned(
