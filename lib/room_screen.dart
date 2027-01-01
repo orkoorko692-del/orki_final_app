@@ -54,6 +54,7 @@ class RoomScreen extends StatefulWidget {
 
 class _RoomScreenState extends State<RoomScreen> {
   List<RoomMessage> _roomMessages = [];
+  bool _chatExpanded = false;
   // রোল সিস্টেম: owner / manager / admin / member
   String _currentUserRole = 'owner';
   String _roomName = '';
@@ -1715,17 +1716,47 @@ ConstrainedBox(
                 ),
               // === চ্যাট মেসেজ লিস্ট ===
               if (_roomMessages.isNotEmpty)
-                Container(
-                  height: 320,
-                  margin: const EdgeInsets.only(top: 10, bottom: 40),
-                  padding: const EdgeInsets.only(left: 20, right: 100),
-                  child: ListView.builder(
-                    reverse: true,
-                    itemCount: _roomMessages.length,
-                    itemBuilder: (context, index) {
-                      return _buildPremiumMessage(index);
-                    },
-                  ),
+                StatefulBuilder(
+                  builder: (context, setChatState) {
+                    double chatH = _chatExpanded
+                        ? MediaQuery.of(context).size.height * 0.60
+                        : 320;
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            setChatState(() {
+                              _chatExpanded = !_chatExpanded;
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Icon(
+                              _chatExpanded
+                                  ? Icons.keyboard_arrow_down
+                                  : Icons.keyboard_arrow_up,
+                              color: Colors.white70,
+                              size: 24,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          height: chatH,
+                          margin: const EdgeInsets.only(bottom: 40),
+                          padding: const EdgeInsets.only(left: 20, right: 100),
+                          child: ListView.builder(
+                            reverse: true,
+                            itemCount: _roomMessages.length,
+                            itemBuilder: (context, index) {
+                              return _buildPremiumMessage(index);
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
 
                       ],
